@@ -15,6 +15,7 @@
     --text: #f2f5fa;
     --muted: #8b96aa;
     --accent: #7aa7ff;
+    --red: #ff3b30;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -30,9 +31,34 @@
   a { color: inherit; }
   .wrap { max-width: 520px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 2; }
 
-  #snowCanvas {
-    position: fixed; inset: 0; width: 100%; height: 100%;
-    pointer-events: none; z-index: 20;
+  /* Top ticker */
+  .ticker {
+    background: rgba(10, 16, 29, 0.94);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden; white-space: nowrap; padding: 9px 0;
+  }
+  .ticker-track {
+    display: inline-flex;
+    animation: slideTicker 18s linear infinite;
+  }
+  .ticker-group { display: inline-flex; gap: 24px; padding-right: 24px; }
+  .t-item {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: #dce6f7; font-weight: 600;
+    padding: 3px 12px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    text-decoration: none;
+  }
+  .live-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--red); box-shadow: 0 0 8px var(--red);
+  }
+  .t-item svg { width: 13px; height: 13px; fill: currentColor; }
+  @keyframes slideTicker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
   }
 
   /* Top bar */
@@ -169,7 +195,19 @@
   .notice strong { display: block; font-size: 1.05rem; margin-bottom: 6px; }
   .notice span { color: var(--muted); font-size: 0.94rem; }
 
-  .about p { color: #d6dfee; font-size: 1.02rem; margin-bottom: 12px; }
+  .about-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 22px;
+  }
+  .about-card p { color: #d6dfee; font-size: 1.02rem; margin-bottom: 14px; }
+  .about-card p:last-child { margin-bottom: 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .tag {
+    font-size: 0.8rem; color: #cfe0ff;
+    background: rgba(122, 167, 255, 0.1);
+    border: 1px solid rgba(122, 167, 255, 0.25);
+    padding: 5px 11px; border-radius: 999px;
+  }
 
   /* Footer */
   footer { padding: 56px 0 40px; }
@@ -183,17 +221,37 @@
     text-decoration: none; font-size: 0.92rem;
     padding: 10px 14px; border-radius: 12px;
     background: var(--card); border: 1px solid var(--border);
+    display: inline-flex; align-items: center; gap: 8px;
   }
+  .chip svg { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; }
   .foot-bottom {
     display: flex; justify-content: space-between; align-items: center; gap: 12px;
     color: var(--muted); font-size: 0.84rem;
     border-top: 1px solid var(--border); padding-top: 16px;
   }
+  .link-muted { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
 </style>
 </head>
 <body>
 
-<canvas id="snowCanvas" aria-hidden="true"></canvas>
+<div class="ticker" aria-label="Developer highlight">
+  <div class="ticker-track">
+    <div class="ticker-group">
+      <span class="t-item"><span class="live-dot"></span> Developer : Ayaan Assad</span>
+      <a class="t-item" href="https://instagram.com/sugarrdaddyyy111" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
+        @sugarrdaddyyy111
+      </a>
+    </div>
+    <div class="ticker-group" aria-hidden="true">
+      <span class="t-item"><span class="live-dot"></span> Developer : Ayaan Assad</span>
+      <a class="t-item" href="https://instagram.com/sugarrdaddyyy111" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
+        @sugarrdaddyyy111
+      </a>
+    </div>
+  </div>
+</div>
 
 <header class="topbar">
   <div class="wrap">
@@ -258,9 +316,18 @@
     </div>
   </section>
 
-  <section id="about" class="about">
+  <section id="about">
     <div class="section-head"><h2>About me</h2></div>
-    <p>I'm Ayaan Assad, 21 years old. I have worked with Java, C, HTML and more, and I keep learning and building.</p>
+    <div class="about-card">
+      <p>Hi, I'm Ayaan Assad, a 21-year-old developer from Kashmir. I'm pursuing my BA in Political Science while teaching myself to build things for the web.</p>
+      <p>I work with Java, C and HTML, and I enjoy turning rough ideas into clean, working projects. Every line of code is a step toward something bigger, and I'm always learning, always building.</p>
+      <p>Open to freelance work, collaborations, and new challenges.</p>
+      <div class="tags">
+        <span class="tag">Java</span>
+        <span class="tag">C</span>
+        <span class="tag">HTML</span>
+      </div>
+    </div>
   </section>
 
   <section id="services">
@@ -275,7 +342,10 @@
     <a class="big-cta" href="mailto:Sugarrdaddyyy111@gmail.com">Let's work together ↗</a>
     <div class="chips">
       <a class="chip" href="mailto:Sugarrdaddyyy111@gmail.com">Sugarrdaddyyy111@gmail.com</a>
-      <a class="chip" href="https://instagram.com/sugarrdaddyyy111" target="_blank" rel="noopener">Instagram</a>
+      <a class="chip" href="https://instagram.com/sugarrdaddyyy111" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
+        @sugarrdaddyyy111
+      </a>
     </div>
     <div class="foot-bottom">
       <span>© 2026 Ayaan Assad</span>
@@ -349,40 +419,6 @@
         soundLabel.textContent = 'Tap again';
       }
     });
-
-    // Snow effect
-    var canvas = document.getElementById('snowCanvas');
-    if (canvas && canvas.getContext) {
-      var ctx = canvas.getContext('2d');
-      var flakes = [];
-      function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-      resize();
-      window.addEventListener('resize', resize);
-      for (var i = 0; i < 42; i++) {
-        flakes.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          r: 1.2 + Math.random() * 2.2,
-          s: 0.6 + Math.random() * 1.2,
-          d: Math.random() * Math.PI * 2
-        });
-      }
-      function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = 'rgba(242, 245, 250, 0.65)';
-        flakes.forEach(function (f) {
-          f.y += f.s;
-          f.d += 0.015;
-          f.x += Math.sin(f.d) * 0.45;
-          if (f.y > canvas.height) { f.y = -6; f.x = Math.random() * canvas.width; }
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fill();
-        });
-        requestAnimationFrame(draw);
-      }
-      draw();
-    }
   })();
 </script>
 </body>

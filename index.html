@@ -9,66 +9,61 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #03050a;
-      --surface: #0a0f1a;
-      --border: rgba(255, 255, 255, 0.12);
-      --text: #f5f7fc;
-      --muted: #9aa4b8;
-      --accent: #4ea1ff;
+      --bg: #070b14;
+      --bg-soft: #0d1424;
+      --card: rgba(16, 24, 40, 0.72);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f4f7fc;
+      --muted: #98a4bc;
+      --accent: #58a6ff;
       --red: #ff3b30;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       background:
-        radial-gradient(ellipse 100% 45% at 50% -8%, rgba(78, 161, 255, 0.22), transparent 65%),
-        var(--bg);
+        radial-gradient(circle at 18% 0%, rgba(88, 166, 255, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 18%, rgba(255, 59, 48, 0.08), transparent 38%),
+        linear-gradient(180deg, #070b14 0%, #0a101d 55%, #060911 100%);
       color: var(--text);
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      line-height: 1.5;
+      line-height: 1.55;
       overflow-x: hidden;
     }
 
+    /* Clean top ticker */
     .flat-ticker {
       position: relative;
-      background: linear-gradient(90deg, #060a14, #0d1629 50%, #060a14);
-      border-bottom: 1px solid rgba(78, 161, 255, 0.24);
+      background: rgba(10, 16, 29, 0.92);
+      border-bottom: 1px solid var(--border);
       overflow: hidden;
       white-space: nowrap;
-      padding: 10px 0;
+      padding: 9px 0;
     }
-    .flat-ticker::before,
-    .flat-ticker::after {
-      content: "";
-      position: absolute;
-      top: 0; bottom: 0; width: 32px; z-index: 2; pointer-events: none;
-    }
-    .flat-ticker::before { left: 0; background: linear-gradient(90deg, #060a14, transparent); }
-    .flat-ticker::after { right: 0; background: linear-gradient(270deg, #060a14, transparent); }
     .flat-track {
       display: inline-flex;
-      gap: 28px;
-      animation: slideTicker 16s linear infinite;
+      gap: 24px;
+      animation: slideTicker 18s linear infinite;
     }
     .flat-item {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.78rem;
-      letter-spacing: 0.12em;
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: #eef4ff;
+      color: #dce6f7;
       font-weight: 600;
-      padding: 3px 11px;
+      padding: 3px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
     .flat-item .live-dot {
       width: 6px; height: 6px; border-radius: 50%;
       background: var(--red); box-shadow: 0 0 8px var(--red);
     }
-    .flat-item svg { width: 14px; height: 14px; fill: currentColor; }
+    .flat-item svg { width: 13px; height: 13px; fill: currentColor; }
     @keyframes slideTicker {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
@@ -76,75 +71,158 @@
 
     .container { max-width: 560px; margin: 0 auto; padding: 0 20px; }
 
+    /* Sticky Navbar */
     header {
-      position: sticky; top: 0; z-index: 20;
-      backdrop-filter: blur(14px);
-      background: rgba(3, 5, 10, 0.84);
+      position: sticky; top: 0; z-index: 30;
+      backdrop-filter: blur(16px);
+      background: rgba(7, 11, 20, 0.8);
       border-bottom: 1px solid var(--border);
     }
     .nav { display: flex; align-items: center; justify-content: space-between; height: 62px; }
-    .logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.25rem; letter-spacing: -0.05em; }
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 1.25rem; letter-spacing: -0.05em;
+      color: var(--text); text-decoration: none;
+    }
     .nav-actions { display: flex; gap: 10px; align-items: center; }
     .pill-btn {
       background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border);
-      padding: 8px 14px; border-radius: 999px; text-decoration: none; font-size: 0.88rem;
+      padding: 8px 14px; border-radius: 999px; text-decoration: none; font-size: 0.86rem; font-weight: 500;
     }
     .icon-btn {
-      width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--border);
-      color: var(--text); display: grid; place-items: center; text-decoration: none;
+      width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06); color: var(--text);
+      display: grid; place-items: center; cursor: pointer; font-size: 1.05rem;
     }
 
-    .hero { text-align: center; padding: 34px 0 18px; }
+    /* Slide-out Drawer Menu */
+    .drawer-backdrop {
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(3, 6, 12, 0.68);
+      backdrop-filter: blur(6px);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; z-index: 60;
+      width: min(84vw, 320px);
+      background: #0c1322;
+      border-left: 1px solid var(--border);
+      padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    .drawer-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.05rem; }
+    .drawer-list { display: flex; flex-direction: column; gap: 6px; margin-top: 16px; }
+    .drawer-link {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px; border-radius: 12px;
+      color: var(--text); text-decoration: none;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid transparent;
+      font-size: 0.95rem; font-weight: 500; cursor: pointer; text-align: left;
+    }
+    .drawer-link:hover { border-color: var(--border); background: rgba(255, 255, 255, 0.06); }
+    .drawer-tag {
+      font-size: 0.72rem; color: var(--accent);
+      background: rgba(88, 166, 255, 0.14);
+      padding: 2px 8px; border-radius: 999px;
+    }
+    .drawer-foot {
+      padding-top: 14px; border-top: 1px solid var(--border);
+      font-size: 0.82rem; color: var(--muted);
+    }
+    .drawer-foot a { color: var(--text); text-decoration: none; }
+
+    /* Auth Modal (Login / Sign Up) */
+    .modal-wrap {
+      position: fixed; inset: 0; z-index: 70;
+      background: rgba(3, 6, 12, 0.75);
+      backdrop-filter: blur(8px);
+      display: none; place-items: center; padding: 20px;
+    }
+    .modal-wrap.open { display: grid; }
+    .modal-box {
+      width: 100%; max-width: 380px;
+      background: #0e1628; border: 1px solid var(--border);
+      border-radius: 20px; padding: 22px;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-head h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.3rem; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; font-size: 0.86rem; color: var(--muted); }
+    .field input {
+      background: #070b14; border: 1px solid var(--border); color: var(--text);
+      padding: 11px 12px; border-radius: 10px; font-size: 0.95rem; outline: none;
+    }
+    .field input:focus { border-color: var(--accent); }
+    .modal-submit {
+      width: 100%; margin-top: 6px; padding: 12px; border: none; border-radius: 12px;
+      background: #fff; color: #060911; font-weight: 600; font-size: 0.95rem; cursor: pointer;
+    }
+    .modal-note { margin-top: 10px; font-size: 0.82rem; color: var(--accent); text-align: center; min-height: 18px; }
+
+    /* Hero */
+    .hero { text-align: center; padding: 36px 0 10px; }
     .status {
       display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
-      background: rgba(78, 161, 255, 0.12); border: 1px solid rgba(78, 161, 255, 0.35);
-      color: #d6e8ff; font-size: 0.84rem; margin-bottom: 20px;
+      background: rgba(88, 166, 255, 0.12); border: 1px solid rgba(88, 166, 255, 0.3);
+      color: #d8e9ff; font-size: 0.82rem; margin-bottom: 18px;
     }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
     h1 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.9rem, 12vw, 4.3rem);
-      line-height: 0.95; letter-spacing: -0.045em; font-weight: 700;
+      font-size: clamp(2.8rem, 11.5vw, 4.1rem);
+      line-height: 0.96; letter-spacing: -0.045em; font-weight: 700;
     }
-    .subtitle { color: var(--muted); margin-top: 16px; font-size: 1.12rem; }
+    .subtitle { color: var(--muted); margin-top: 14px; font-size: 1.08rem; }
     .subtitle strong { color: var(--text); font-weight: 600; }
-    .cta-row { display: flex; gap: 12px; justify-content: center; margin-top: 24px; flex-wrap: wrap; }
+    .cta-row { display: flex; gap: 12px; justify-content: center; margin-top: 22px; flex-wrap: wrap; }
     .btn-primary {
-      background: #fff; color: #04060b; text-decoration: none;
-      padding: 12px 18px; border-radius: 12px; font-weight: 600;
+      background: #fff; color: #060911; text-decoration: none;
+      padding: 12px 18px; border-radius: 12px; font-weight: 600; font-size: 0.95rem;
     }
     .btn-secondary {
-      background: var(--surface); color: var(--text); text-decoration: none;
-      padding: 12px 18px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); text-decoration: none;
+      padding: 12px 18px; border-radius: 12px; border: 1px solid var(--border); font-size: 0.95rem;
     }
 
+    /* Clean Framed Kashmir Banner */
     .banner {
-      position: relative; margin-top: 26px; border-radius: 20px; overflow: hidden;
-      border: 1px solid rgba(125, 190, 255, 0.25); min-height: 270px;
-      background:
-        radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.14), transparent 62%),
-        linear-gradient(180deg, #0b1322 0%, #050811 100%);
-      display: flex; flex-direction: column; justify-content: space-between;
+      margin-top: 28px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
     }
     .map-stage {
-      flex: 1;
+      padding: 16px 16px 10px;
+    }
+    .map-frame {
+      background: #f5f7fb;
+      border-radius: 16px;
+      padding: 14px;
       display: grid;
       place-items: center;
-      padding: 18px 16px 8px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
     }
     .map-img {
-      width: min(100%, 360px);
-      max-height: 215px;
+      width: 100%;
+      max-width: 340px;
+      max-height: 205px;
       object-fit: contain;
-      border-radius: 14px;
-      filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.65));
+      display: block;
     }
-
     .banner-bar {
-      position: relative; z-index: 2; width: 100%;
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 13px 16px;
-      background: linear-gradient(180deg, transparent, rgba(3, 5, 10, 0.96));
+      padding: 12px 16px 14px;
       font-size: 0.95rem; font-variant-numeric: tabular-nums;
     }
     .clock-box { font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: 0.02em; }
@@ -153,8 +231,8 @@
 
     .sound-btn {
       display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(255,255,255,0.12); border: 1px solid var(--border);
-      color: var(--text); padding: 7px 14px; border-radius: 999px; cursor: pointer; font-size: 0.85rem;
+      background: rgba(255,255,255,0.08); border: 1px solid var(--border);
+      color: var(--text); padding: 7px 14px; border-radius: 999px; cursor: pointer; font-size: 0.84rem;
     }
     .bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
     .bars i {
@@ -162,63 +240,73 @@
       transition: height 0.18s ease;
     }
     .sound-btn.active {
-      border-color: rgba(78, 161, 255, 0.65);
-      background: rgba(78, 161, 255, 0.18);
+      border-color: rgba(88, 166, 255, 0.65);
+      background: rgba(88, 166, 255, 0.18);
     }
     .sound-btn.active .bars i:nth-child(1) { height: 11px; }
     .sound-btn.active .bars i:nth-child(2) { height: 6px; }
     .sound-btn.active .bars i:nth-child(3) { height: 12px; }
 
-    section { padding: 54px 0 0; }
-    .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 20px; }
-    h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.85rem; letter-spacing: -0.035em; }
-    .link-muted { color: var(--muted); text-decoration: none; font-size: 0.92rem; white-space: nowrap; }
+    /* Sections */
+    section { padding: 48px 0 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 18px; }
+    h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.75rem; letter-spacing: -0.03em; }
+    .link-muted { color: var(--muted); text-decoration: none; font-size: 0.9rem; white-space: nowrap; }
 
-    .project-card { margin-bottom: 30px; }
+    .project-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 14px; margin-bottom: 20px;
+    }
     .thumb {
-      border-radius: 18px; overflow: hidden; border: 1px solid var(--border);
-      background: linear-gradient(145deg, #0d1629, #060911); aspect-ratio: 16 / 10;
-      display: flex; align-items: center; justify-content: center; padding: 20px;
+      border-radius: 14px; overflow: hidden; border: 1px solid var(--border);
+      background: linear-gradient(145deg, #101b32, #080d19); aspect-ratio: 16 / 9;
+      display: flex; align-items: center; justify-content: center; padding: 18px;
     }
     .thumb-light {
-      background: radial-gradient(circle at top, #ffffff, #e6e0d4);
-      color: #121316; text-align: center; flex-direction: column;
+      background: linear-gradient(145deg, #f8fafc, #e5eaf3);
+      color: #0f172a; text-align: center; flex-direction: column;
     }
-    .project-title { display: flex; justify-content: space-between; margin-top: 12px; font-size: 1.32rem; font-weight: 600; }
-    .project-meta { color: var(--muted); font-size: 0.94rem; margin-top: 2px; }
+    .project-title { display: flex; justify-content: space-between; margin-top: 12px; font-size: 1.18rem; font-weight: 600; }
+    .project-meta { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
 
-    .about p { color: #d6dce8; font-size: 1.12rem; margin-bottom: 14px; }
+    .about-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 20px;
+    }
+    .about-card p { color: #d6dfee; font-size: 1.02rem; margin-bottom: 12px; }
 
+    .services-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 6px 18px;
+    }
     .service-item { border-top: 1px solid var(--border); }
-    .service-item:last-child { border-bottom: 1px solid var(--border); }
+    .service-item:first-child { border-top: none; }
     .service-trigger {
       width: 100%; background: none; border: none; color: var(--text);
       display: flex; justify-content: space-between; align-items: center;
-      padding: 19px 0; font-size: 1.3rem; cursor: pointer; text-align: left;
+      padding: 16px 0; font-size: 1.12rem; font-weight: 500; cursor: pointer; text-align: left;
     }
-    .service-num { color: var(--muted); font-size: 0.92rem; margin-right: 12px; font-variant-numeric: tabular-nums; }
-    .service-body { display: none; padding-bottom: 18px; color: var(--muted); }
+    .service-num { color: var(--muted); font-size: 0.86rem; margin-right: 10px; font-variant-numeric: tabular-nums; }
+    .service-body { display: none; padding-bottom: 16px; color: var(--muted); font-size: 0.94rem; }
     .service-item.open .service-body { display: block; }
 
-    footer { padding: 60px 0 40px; }
+    footer { padding: 52px 0 38px; }
     .big-cta {
       display: inline-block; font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2rem, 8vw, 2.7rem); font-weight: 700; letter-spacing: -0.03em;
-      color: var(--text); text-decoration: none; margin-bottom: 20px;
+      font-size: clamp(1.85rem, 7.5vw, 2.5rem); font-weight: 700; letter-spacing: -0.03em;
+      color: var(--text); text-decoration: none; margin-bottom: 18px;
     }
-    .contact-row {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-bottom: 26px;
-    }
+    .contact-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
     .contact-chip {
       display: inline-flex; align-items: center; gap: 8px;
-      color: #e8eef9; text-decoration: none; font-size: 1rem;
+      color: #eaf0fb; text-decoration: none; font-size: 0.94rem;
       padding: 10px 14px; border-radius: 12px;
-      background: var(--surface); border: 1px solid var(--border);
+      background: var(--card); border: 1px solid var(--border);
     }
-    .contact-chip svg { width: 17px; height: 17px; fill: currentColor; flex-shrink: 0; }
+    .contact-chip svg { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; }
     .foot-bottom {
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); padding-top: 18px;
+      color: var(--muted); font-size: 0.84rem; border-top: 1px solid var(--border); padding-top: 16px;
     }
   </style>
 </head>
@@ -245,13 +333,63 @@
 
   <header id="top">
     <div class="container nav">
-      <div class="logo">AA</div>
+      <a class="logo" href="#top">AA</a>
       <div class="nav-actions">
         <a class="pill-btn" href="#contact">Let's talk ↗</a>
-        <a class="icon-btn" href="#services">☰</a>
+        <button class="icon-btn" id="menuBtn" type="button" aria-label="Open menu">☰</button>
       </div>
     </div>
   </header>
+
+  <!-- Slide-out Navigation Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="navDrawer" aria-label="Site menu">
+    <div>
+      <div class="drawer-head">
+        <span class="drawer-title">Menu</span>
+        <button class="icon-btn" id="closeDrawerBtn" type="button" aria-label="Close menu">✕</button>
+      </div>
+      <nav class="drawer-list">
+        <a class="drawer-link" href="#top"><span>Home</span><span>↗</span></a>
+        <a class="drawer-link" href="#work"><span>Selected Work</span><span>↗</span></a>
+        <a class="drawer-link" href="#services"><span>Services</span><span class="drawer-tag">4</span></a>
+        <a class="drawer-link" href="#about"><span>About Me</span><span>↗</span></a>
+        <button class="drawer-link" type="button" data-auth="login"><span>Login</span><span class="drawer-tag">Portal</span></button>
+        <button class="drawer-link" type="button" data-auth="signup"><span>Sign Up</span><span class="drawer-tag">New</span></button>
+        <a class="drawer-link" href="mailto:Sugarrdaddyyy111@gmail.com?subject=Support%20Request"><span>Help &amp; Support</span><span>✉</span></a>
+      </nav>
+    </div>
+    <div class="drawer-foot">
+      <div>Need direct help?</div>
+      <a href="mailto:Sugarrdaddyyy111@gmail.com">Sugarrdaddyyy111@gmail.com</a>
+    </div>
+  </aside>
+
+  <!-- Login / Sign Up Modal -->
+  <div class="modal-wrap" id="authModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalTitle">Login</h3>
+        <button class="icon-btn" id="closeModalBtn" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <form id="authForm">
+        <div class="field" id="nameField" style="display:none;">
+          <label for="userName">Full name</label>
+          <input id="userName" type="text" placeholder="Ayaan Assad" />
+        </div>
+        <div class="field">
+          <label for="userEmail">Email</label>
+          <input id="userEmail" type="email" required placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label for="userPass">Password</label>
+          <input id="userPass" type="password" required placeholder="••••••••" />
+        </div>
+        <button class="modal-submit" id="modalSubmitBtn" type="submit">Continue</button>
+        <div class="modal-note" id="modalNote"></div>
+      </form>
+    </div>
+  </div>
 
   <main class="container">
     <div class="hero">
@@ -265,11 +403,13 @@
 
       <div class="banner">
         <div class="map-stage">
-          <img class="map-img" src="./kashmir.png?v=4" alt="Kashmir Chinar emblem" />
+          <div class="map-frame">
+            <img class="map-img" src="./kashmir.png?v=6" alt="Kashmir Chinar emblem" />
+          </div>
         </div>
         <div class="banner-bar">
           <div class="clock-box">
-            <span id="clockLead" class="clock-lead">7</span><span id="clockRest" class="clock-rest">:27:00PM</span>
+            <span id="clockLead" class="clock-lead">7</span><span id="clockRest" class="clock-rest">:40:00PM</span>
           </div>
           <button class="sound-btn" id="soundBtn" type="button">
             <span class="bars"><i></i><i></i><i></i></span>
@@ -287,8 +427,8 @@
 
       <article class="project-card">
         <div class="thumb thumb-light">
-          <div style="font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;">Project One</div>
-          <div style="font-size:0.85rem;opacity:0.7;margin-top:8px;">Short summary goes here</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-size:1.45rem;font-weight:700;">Project One</div>
+          <div style="font-size:0.85rem;opacity:0.72;margin-top:6px;">Short summary goes here</div>
         </div>
         <div class="project-title"><span>Project One</span><span>↗</span></div>
         <div class="project-meta">Web · Product · UI</div>
@@ -296,7 +436,7 @@
 
       <article class="project-card">
         <div class="thumb">
-          <div style="width:100%;background:rgba(4,6,11,0.88);border:1px solid var(--border);border-radius:12px;padding:16px;font-family:ui-monospace,monospace;font-size:0.85rem;color:#93c5fd;">
+          <div style="width:100%;background:rgba(7,11,20,0.9);border:1px solid var(--border);border-radius:12px;padding:15px;font-family:ui-monospace,monospace;font-size:0.84rem;color:#93c5fd;">
             const app = createApp({ mode: "production" });
           </div>
         </div>
@@ -305,142 +445,6 @@
       </article>
     </section>
 
-    <section id="about" class="about">
-      <h2>About me</h2>
-      <p style="margin-top:16px;">Write a short two-line intro about what you build and your focus.</p>
-      <p>Replace this line with your current project or milestone.</p>
-      <a class="link-muted" href="#services">My services ↗</a>
-    </section>
-
-    <section id="services">
-      <h2>Services</h2>
-      <div style="margin-top:14px;">
-        <div class="service-item open">
-          <button class="service-trigger" type="button"><span><span class="service-num">01</span>Websites</span><span>−</span></button>
-          <div class="service-body">Fast, responsive websites and portfolios.</div>
-        </div>
-        <div class="service-item">
-          <button class="service-trigger" type="button"><span><span class="service-num">02</span>Mobile apps</span><span>+</span></button>
-          <div class="service-body">Cross-platform apps built for everyday use.</div>
-        </div>
-        <div class="service-item">
-          <button class="service-trigger" type="button"><span><span class="service-num">03</span>UI &amp; systems</span><span>+</span></button>
-          <div class="service-body">Clean component libraries and product interfaces.</div>
-        </div>
-        <div class="service-item">
-          <button class="service-trigger" type="button"><span><span class="service-num">04</span>Support</span><span>+</span></button>
-          <div class="service-body">Ongoing updates, fixes, and optimization.</div>
-        </div>
-      </div>
-    </section>
-
-    <footer id="contact">
-      <a class="big-cta" href="mailto:Sugarrdaddyyy111@gmail.com">Let's work together ↗</a>
-      <div class="contact-row">
-        <a class="contact-chip" href="https://instagram.com/sugarrdadddyyy111" target="_blank" rel="noreferrer">
-          <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
-          Sugarrdadddyyy111
-        </a>
-        <a class="contact-chip" href="mailto:Sugarrdaddyyy111@gmail.com">
-          <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
-          Sugarrdaddyyy111@gmail.com
-        </a>
-      </div>
-      <div class="foot-bottom">
-        <span>Developer: Ayaan Assad</span>
-        <a class="link-muted" href="#top">Back to top ↑</a>
-      </div>
-    </footer>
-  </main>
-
-  <script>
-    const clockLead = document.getElementById('clockLead');
-    const clockRest = document.getElementById('clockRest');
-    const updateClock = () => {
-      try {
-        const parts = new Intl.DateTimeFormat('en-US', {
-          timeZone: 'Asia/Kolkata',
-          hour: 'numeric',
-          minute: '2-digit',
-          second: '2-digit',
-          hour12: true
-        }).formatToParts(new Date());
-        const hour = parts.find((p) => p.type === 'hour')?.value || '1';
-        const minute = parts.find((p) => p.type === 'minute')?.value || '00';
-        const second = parts.find((p) => p.type === 'second')?.value || '00';
-        const period = (parts.find((p) => p.type === 'dayPeriod')?.value || 'PM').toUpperCase();
-        clockLead.textContent = hour[0];
-        clockRest.textContent = `${hour.slice(1)}:${minute}:${second}${period}`;
-      } catch {
-        const now = new Date();
-        let h = now.getHours();
-        const period = h >= 12 ? 'PM' : 'AM';
-        h = h % 12 || 12;
-        const m = String(now.getMinutes()).padStart(2, '0');
-        const s = String(now.getSeconds()).padStart(2, '0');
-        const hs = String(h);
-        clockLead.textContent = hs[0];
-        clockRest.textContent = `${hs.slice(1)}:${m}:${s}${period}`;
-      }
-    };
-    updateClock();
-    setInterval(updateClock, 500);
-
-    document.querySelectorAll('.service-trigger').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const item = btn.parentElement;
-        const open = item.classList.toggle('open');
-        btn.lastElementChild.textContent = open ? '−' : '+';
-      });
-    });
-
-    let audioCtx = null, oscA = null, oscB = null, masterGain = null, playing = false;
-    const soundBtn = document.getElementById('soundBtn');
-    const soundLabel = document.getElementById('soundLabel');
-
-    soundBtn.addEventListener('click', async () => {
-      try {
-        if (!playing) {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (!audioCtx) audioCtx = new AudioContextClass();
-          if (audioCtx.state === 'suspended') await audioCtx.resume();
-
-          masterGain = audioCtx.createGain();
-          masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-          masterGain.gain.exponentialRampToValueAtTime(0.11, audioCtx.currentTime + 0.15);
-
-          oscA = audioCtx.createOscillator();
-          oscB = audioCtx.createOscillator();
-          oscA.type = 'sine';
-          oscB.type = 'triangle';
-          oscA.frequency.value = 130.81;
-          oscB.frequency.value = 196.0;
-
-          oscA.connect(masterGain);
-          oscB.connect(masterGain);
-          masterGain.connect(audioCtx.destination);
-          oscA.start();
-          oscB.start();
-
-          playing = true;
-          soundBtn.classList.add('active');
-          soundLabel.textContent = 'Sound on';
-        } else {
-          if (masterGain && audioCtx) {
-            masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.04);
-          }
-          setTimeout(() => {
-            try { oscA?.stop(); oscB?.stop(); } catch {}
-            oscA = null; oscB = null;
-          }, 120);
-          playing = false;
-          soundBtn.classList.remove('active');
-          soundLabel.textContent = 'Sound off';
-        }
-      } catch {
-        soundLabel.textContent = 'Tap again';
-      }
-    });
-  </script>
-</body>
-</html>
+    <section id="about">
+      <div class="section-head"><h2>About me</h2></div>
+      <div class

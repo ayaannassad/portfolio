@@ -1,678 +1,489 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ayaan Assad — Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #070b14;
-      --card: rgba(16, 24, 40, 0.78);
-      --border: rgba(255, 255, 255, 0.11);
-      --text: #f4f7fc;
-      --muted: #98a4bc;
-      --accent: #58a6ff;
-      --red: #ff3b30;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background:
-        radial-gradient(circle at 18% 0%, rgba(88, 166, 255, 0.16), transparent 42%),
-        radial-gradient(circle at 85% 18%, rgba(255, 59, 48, 0.08), transparent 38%),
-        linear-gradient(180deg, #070b14 0%, #0a101d 55%, #060911 100%);
-      color: var(--text);
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      line-height: 1.55;
-      overflow-x: hidden;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ayaan Assad — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #05080f;
+    --card: #0d1420;
+    --border: rgba(255, 255, 255, 0.08);
+    --text: #f2f5fa;
+    --muted: #8b96aa;
+    --accent: #7aa7ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  a { color: inherit; }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 2; }
 
-    #snowCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 40;
-    }
+  #snowCanvas {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 20;
+  }
 
-    .flat-ticker {
-      position: relative;
-      background: rgba(10, 16, 29, 0.94);
-      border-bottom: 1px solid var(--border);
-      overflow: hidden;
-      white-space: nowrap;
-      padding: 9px 0;
-      z-index: 5;
-    }
-    .flat-track {
-      display: inline-flex;
-      gap: 24px;
-      animation: slideTicker 18s linear infinite;
-    }
-    .flat-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.76rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #dce6f7;
-      font-weight: 600;
-      padding: 3px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      text-decoration: none;
-    }
-    .flat-item .live-dot {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--red); box-shadow: 0 0 8px var(--red);
-    }
-    .flat-item svg { width: 13px; height: 13px; fill: currentColor; }
-    @keyframes slideTicker {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
+  /* Top bar */
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(5, 8, 15, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar .wrap {
+    display: flex; justify-content: space-between; align-items: center; height: 60px;
+  }
+  .logo { font-weight: 700; letter-spacing: -0.02em; text-decoration: none; font-size: 1.15rem; }
+  .nav-right { display: flex; align-items: center; gap: 8px; }
+  .pill {
+    font-size: 0.85rem; text-decoration: none;
+    border: 1px solid var(--border); background: rgba(255, 255, 255, 0.04);
+    padding: 7px 14px; border-radius: 999px;
+  }
+  .icon-btn {
+    width: 36px; height: 36px; border-radius: 999px;
+    border: 1px solid var(--border); background: rgba(255, 255, 255, 0.04);
+    color: var(--text); font-size: 1rem; cursor: pointer;
+    display: grid; place-items: center; font-family: inherit;
+  }
 
-    .container { max-width: 560px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 5; }
+  /* Drawer */
+  .backdrop {
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(2, 4, 9, 0.72); display: none;
+  }
+  .backdrop.open { display: block; }
+  .drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 60;
+    width: min(82vw, 310px); background: #0a101b;
+    border-left: 1px solid var(--border); padding: 20px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    transform: translateX(100%); transition: transform 0.2s ease;
+  }
+  .drawer.open { transform: translateX(0); }
+  .drawer-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 14px; border-bottom: 1px solid var(--border); font-weight: 600;
+  }
+  .drawer-list { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
+  .drawer-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 14px; border-radius: 12px; text-decoration: none;
+    background: rgba(255, 255, 255, 0.03); border: 1px solid transparent;
+    color: var(--text); font-size: 0.94rem; cursor: pointer; font-family: inherit; text-align: left;
+  }
+  .drawer-item:hover { border-color: var(--border); }
+  .drawer-foot {
+    padding-top: 14px; border-top: 1px solid var(--border);
+    font-size: 0.82rem; color: var(--muted); display: flex; flex-direction: column; gap: 4px;
+  }
 
-    header {
-      position: sticky; top: 0; z-index: 30;
-      backdrop-filter: blur(16px);
-      background: rgba(7, 11, 20, 0.84);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 62px; }
-    .logo {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700; font-size: 1.25rem; letter-spacing: -0.05em;
-      color: var(--text); text-decoration: none;
-    }
-    .nav-actions { display: flex; gap: 10px; align-items: center; }
-    .pill-btn {
-      background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border);
-      padding: 8px 14px; border-radius: 999px; text-decoration: none; font-size: 0.86rem; font-weight: 500;
-    }
-    .icon-btn {
-      width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--border);
-      background: rgba(255,255,255,0.08); color: var(--text);
-      display: grid; place-items: center; cursor: pointer; font-size: 1.05rem;
-      touch-action: manipulation;
-    }
+  /* Auth modal */
+  .modal {
+    position: fixed; inset: 0; z-index: 70;
+    background: rgba(2, 4, 9, 0.78); display: none; place-items: center; padding: 20px;
+  }
+  .modal.open { display: grid; }
+  .modal-card {
+    width: 100%; max-width: 370px; background: #0d1420;
+    border: 1px solid var(--border); border-radius: 20px; padding: 20px;
+  }
+  .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; font-size: 0.85rem; color: var(--muted); }
+  .field input {
+    background: #05080f; border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 12px; color: var(--text); font-size: 0.94rem; outline: none;
+  }
+  .submit-btn {
+    width: 100%; padding: 11px; border: 0; border-radius: 12px;
+    background: #fff; color: #05080f; font-weight: 600; cursor: pointer; font-family: inherit;
+  }
+  .modal-msg { margin-top: 10px; font-size: 0.82rem; color: var(--accent); text-align: center; min-height: 18px; }
 
-    .drawer-backdrop {
-      position: fixed; inset: 0; z-index: 90;
-      background: rgba(3, 6, 12, 0.72);
-      backdrop-filter: blur(6px);
-      display: none;
-    }
-    .drawer-backdrop.open { display: block; }
-    .drawer {
-      position: fixed; top: 0; right: 0; bottom: 0; z-index: 100;
-      width: min(84vw, 320px);
-      background: #0c1322;
-      border-left: 1px solid var(--border);
-      padding: 20px;
-      display: flex; flex-direction: column; justify-content: space-between;
-      transform: translateX(100%);
-      transition: transform 0.22s ease;
-    }
-    .drawer.open { transform: translateX(0); }
-    .drawer-head {
-      display: flex; justify-content: space-between; align-items: center;
-      padding-bottom: 14px; border-bottom: 1px solid var(--border);
-    }
-    .drawer-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.05rem; }
-    .drawer-list { display: flex; flex-direction: column; gap: 6px; margin-top: 16px; }
-    .drawer-link {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 14px; border-radius: 12px;
-      color: var(--text); text-decoration: none;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid transparent;
-      font-size: 0.95rem; font-weight: 500; cursor: pointer; text-align: left;
-    }
-    .drawer-link:hover { border-color: var(--border); background: rgba(255, 255, 255, 0.08); }
-    .drawer-tag {
-      font-size: 0.72rem; color: var(--accent);
-      background: rgba(88, 166, 255, 0.14);
-      padding: 2px 8px; border-radius: 999px;
-    }
-    .drawer-foot {
-      padding-top: 14px; border-top: 1px solid var(--border);
-      font-size: 0.82rem; color: var(--muted);
-      display: flex; flex-direction: column; gap: 4px;
-    }
-    .drawer-foot a { color: var(--text); text-decoration: none; }
+  /* Hero */
+  .hero { text-align: center; padding: 52px 0 0; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.8rem; color: #cfe0ff;
+    background: rgba(122, 167, 255, 0.1);
+    border: 1px solid rgba(122, 167, 255, 0.3);
+    padding: 6px 14px; border-radius: 999px;
+  }
+  .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 10px var(--accent);
+  }
+  h1 {
+    font-size: clamp(2.6rem, 11vw, 4rem);
+    line-height: 1; letter-spacing: -0.04em; font-weight: 700;
+    margin-top: 20px;
+  }
+  .lead { color: var(--muted); margin-top: 14px; font-size: 1.05rem; }
+  .lead strong { color: var(--text); font-weight: 600; }
+  .cta { display: flex; gap: 10px; justify-content: center; margin-top: 24px; flex-wrap: wrap; }
+  .btn {
+    text-decoration: none; padding: 12px 18px;
+    border-radius: 12px; font-weight: 600; font-size: 0.95rem;
+  }
+  .btn-light { background: #fff; color: #05080f; }
+  .btn-ghost { background: var(--card); border: 1px solid var(--border); }
 
-    .modal-wrap {
-      position: fixed; inset: 0; z-index: 120;
-      background: rgba(3, 6, 12, 0.78);
-      backdrop-filter: blur(8px);
-      display: none; place-items: center; padding: 20px;
-    }
-    .modal-wrap.open { display: grid; }
-    .modal-box {
-      width: 100%; max-width: 380px;
-      background: #0e1628; border: 1px solid var(--border);
-      border-radius: 20px; padding: 22px;
-    }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .modal-head h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.3rem; }
-    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; font-size: 0.86rem; color: var(--muted); }
-    .field input {
-      background: #070b14; border: 1px solid var(--border); color: var(--text);
-      padding: 11px 12px; border-radius: 10px; font-size: 0.95rem; outline: none;
-    }
-    .field input:focus { border-color: var(--accent); }
-    .modal-submit {
-      width: 100%; margin-top: 6px; padding: 12px; border: none; border-radius: 12px;
-      background: #fff; color: #060911; font-weight: 600; font-size: 0.95rem; cursor: pointer;
-    }
-    .modal-note { margin-top: 10px; font-size: 0.82rem; color: var(--accent); text-align: center; min-height: 18px; }
+  /* Scene */
+  .scene {
+    position: relative; overflow: hidden;
+    margin-top: 34px; height: 260px;
+    border-radius: 22px; border: 1px solid var(--border);
+    background: radial-gradient(ellipse at 50% 100%, #1d3a7a 0%, #0b1530 45%, #05080f 100%);
+    display: flex; align-items: center; justify-content: center; padding: 16px 16px 54px;
+  }
+  .scene img {
+    max-width: 100%; max-height: 100%; object-fit: contain;
+    border-radius: 14px; background: #f4f6fb; padding: 10px;
+  }
+  .scene-bar {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 16px; font-size: 0.85rem; color: #dbe6ff;
+    background: rgba(5, 8, 15, 0.72); border-top: 1px solid var(--border);
+    font-variant-numeric: tabular-nums;
+  }
+  .sound-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255, 255, 255, 0.1); border: 1px solid var(--border);
+    color: var(--text); padding: 7px 13px; border-radius: 999px;
+    font-size: 0.82rem; cursor: pointer; font-family: inherit;
+  }
+  .bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+  .bars i { display: block; width: 2px; height: 4px; background: currentColor; border-radius: 2px; transition: height 0.2s; }
+  .sound-btn.active { background: rgba(122, 167, 255, 0.22); border-color: rgba(122, 167, 255, 0.7); }
+  .sound-btn.active .bars i:nth-child(1) { height: 11px; }
+  .sound-btn.active .bars i:nth-child(2) { height: 6px; }
+  .sound-btn.active .bars i:nth-child(3) { height: 12px; }
 
-    .hero { text-align: center; padding: 36px 0 10px; }
-    .status {
-      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
-      background: rgba(88, 166, 255, 0.12); border: 1px solid rgba(88, 166, 255, 0.3);
-      color: #d8e9ff; font-size: 0.82rem; margin-bottom: 18px;
-    }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
-    h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.8rem, 11.5vw, 4.1rem);
-      line-height: 0.96; letter-spacing: -0.045em; font-weight: 700;
-      color: var(--text);
-    }
-    .subtitle { color: var(--muted); margin-top: 14px; font-size: 1.08rem; }
-    .subtitle strong { color: var(--text); font-weight: 600; }
-    .cta-row { display: flex; gap: 12px; justify-content: center; margin-top: 22px; flex-wrap: wrap; }
-    .btn-primary {
-      background: #fff; color: #060911; text-decoration: none;
-      padding: 12px 18px; border-radius: 12px; font-weight: 600; font-size: 0.95rem;
-    }
-    .btn-secondary {
-      background: var(--card); color: var(--text); text-decoration: none;
-      padding: 12px 18px; border-radius: 12px; border: 1px solid var(--border); font-size: 0.95rem;
-    }
+  /* Sections */
+  section { padding: 56px 0 0; }
+  .section-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 18px;
+  }
+  h2 { font-size: 1.75rem; letter-spacing: -0.03em; font-weight: 700; }
+  .link-muted { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
 
-    .banner {
-      margin-top: 28px;
-      border-radius: 22px;
-      overflow: hidden;
-      background: var(--card);
-      border: 1px solid var(--border);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-    }
-    .map-stage { padding: 16px 16px 10px; }
-    .map-frame {
-      background: #f5f7fb;
-      border-radius: 16px;
-      padding: 14px;
-      display: grid;
-      place-items: center;
-    }
-    .map-img {
-      width: 100%;
-      max-width: 340px;
-      max-height: 205px;
-      object-fit: contain;
-      display: block;
-    }
-    .banner-bar {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 12px 16px 14px;
-      font-size: 0.95rem; font-variant-numeric: tabular-nums;
-    }
-    .clock-box { font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: 0.02em; }
-    .clock-lead { color: var(--red); }
-    .clock-rest { color: var(--text); }
+  .project {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 14px; margin-bottom: 18px;
+  }
+  .thumb {
+    aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(145deg, #1b2d52, #080d19);
+    font-weight: 700; font-size: 1.3rem; color: #dbe6ff;
+  }
+  .thumb.alt { background: linear-gradient(145deg, #2a1f3d, #0a0814); }
+  .project-title {
+    display: flex; justify-content: space-between; margin-top: 12px;
+    font-size: 1.15rem; font-weight: 600;
+  }
+  .project-meta { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
 
-    .sound-btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(255,255,255,0.1); border: 1px solid var(--border);
-      color: var(--text); padding: 8px 14px; border-radius: 999px; cursor: pointer; font-size: 0.84rem;
-      touch-action: manipulation;
-    }
-    .bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
-    .bars i {
-      display: block; width: 2px; height: 4px; background: currentColor; border-radius: 2px;
-      transition: height 0.18s ease;
-    }
-    .sound-btn.active {
-      border-color: rgba(88, 166, 255, 0.7);
-      background: rgba(88, 166, 255, 0.22);
-    }
-    .sound-btn.active .bars i:nth-child(1) { height: 11px; }
-    .sound-btn.active .bars i:nth-child(2) { height: 6px; }
-    .sound-btn.active .bars i:nth-child(3) { height: 12px; }
+  .about p { color: #d6dfee; font-size: 1.02rem; margin-bottom: 12px; }
 
-    section { padding: 48px 0 0; }
-    .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 18px; }
-    h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.75rem; letter-spacing: -0.03em; }
-    .link-muted { color: var(--muted); text-decoration: none; font-size: 0.9rem; white-space: nowrap; }
+  .services {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 6px 18px;
+  }
+  .service { border-top: 1px solid var(--border); }
+  .service:first-child { border-top: none; }
+  .service-trigger {
+    width: 100%; background: none; border: none; color: var(--text);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 0; font-size: 1.08rem; font-weight: 500;
+    cursor: pointer; text-align: left; font-family: inherit;
+  }
+  .num { color: var(--muted); font-size: 0.85rem; margin-right: 12px; font-variant-numeric: tabular-nums; }
+  .service-body { display: none; padding-bottom: 16px; color: var(--muted); font-size: 0.94rem; }
+  .service.open .service-body { display: block; }
 
-    .project-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 20px; padding: 14px; margin-bottom: 20px;
-    }
-    .thumb {
-      border-radius: 14px; overflow: hidden; border: 1px solid var(--border);
-      background: linear-gradient(145deg, #101b32, #080d19); aspect-ratio: 16 / 9;
-      display: flex; align-items: center; justify-content: center; padding: 18px;
-    }
-    .thumb-light {
-      background: linear-gradient(145deg, #f8fafc, #e5eaf3);
-      color: #0f172a; text-align: center; flex-direction: column;
-    }
-    .project-title { display: flex; justify-content: space-between; margin-top: 12px; font-size: 1.18rem; font-weight: 600; }
-    .project-meta { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
-
-    .about-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 20px; padding: 20px;
-    }
-    .about-card p { color: #d6dfee; font-size: 1.02rem; margin-bottom: 12px; }
-
-    .services-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 20px; padding: 6px 18px;
-    }
-    .service-item { border-top: 1px solid var(--border); }
-    .service-item:first-child { border-top: none; }
-    .service-trigger {
-      width: 100%; background: none; border: none; color: var(--text);
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 16px 0; font-size: 1.12rem; font-weight: 500; cursor: pointer; text-align: left;
-    }
-    .service-num { color: var(--muted); font-size: 0.86rem; margin-right: 10px; font-variant-numeric: tabular-nums; }
-    .service-body { display: none; padding-bottom: 16px; color: var(--muted); font-size: 0.94rem; }
-    .service-item.open .service-body { display: block; }
-
-    footer { padding: 52px 0 38px; }
-    .big-cta {
-      display: inline-block; font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.85rem, 7.5vw, 2.5rem); font-weight: 700; letter-spacing: -0.03em;
-      color: var(--text); text-decoration: none; margin-bottom: 18px;
-    }
-    .contact-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
-    .contact-chip {
-      display: inline-flex; align-items: center; gap: 8px;
-      color: #eaf0fb; text-decoration: none; font-size: 0.94rem;
-      padding: 10px 14px; border-radius: 12px;
-      background: var(--card); border: 1px solid var(--border);
-    }
-    .contact-chip svg { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; }
-    .foot-bottom {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      color: var(--muted); font-size: 0.84rem; border-top: 1px solid var(--border); padding-top: 16px;
-    }
-  </style>
+  footer { padding: 56px 0 40px; }
+  .big-cta {
+    display: inline-block; font-size: clamp(1.8rem, 7.5vw, 2.4rem);
+    font-weight: 700; letter-spacing: -0.03em; text-decoration: none;
+    margin-bottom: 20px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+  .chip {
+    text-decoration: none; font-size: 0.92rem;
+    padding: 10px 14px; border-radius: 12px;
+    background: var(--card); border: 1px solid var(--border);
+  }
+  .foot-bottom {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    color: var(--muted); font-size: 0.84rem;
+    border-top: 1px solid var(--border); padding-top: 16px;
+  }
+</style>
 </head>
 <body>
-  <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
-  <div class="flat-ticker" aria-label="Developer highlight">
-    <div class="flat-track">
-      <span class="flat-item"><span class="live-dot"></span> Developer : Ayaan Assad</span>
-      <a class="flat-item" href="https://instagram.com/sugarrdaddyyy111" target="_blank" rel="noreferrer">
-        <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
-        @sugarrdaddyyy111
-      </a>
-      <span class="flat-item"><span class="live-dot"></span> Developer : Ayaan Assad</span>
-      <a class="flat-item" href="https://instagram.com/sugarrdaddyyy111" target="_blank" rel="noreferrer">
-        <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
-        @sugarrdaddyyy111
-      </a>
-      <span class="flat-item"><span class="live-dot"></span> Developer : Ayaan Assad</span>
-      <a class="flat-item" href="https://instagram.com/sugarrdaddyyy111" target="_blank" rel="noreferrer">
-        <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
-        @sugarrdaddyyy111
-      </a>
+<canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="#top">AA</a>
+    <div class="nav-right">
+      <a class="pill" href="#contact">Let's talk ↗</a>
+      <button class="icon-btn" id="menuBtn" type="button" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<div class="backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer" aria-label="Navigation menu">
+  <div>
+    <div class="drawer-head">
+      <span>Menu</span>
+      <button class="icon-btn" id="closeDrawer" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <nav class="drawer-list">
+      <a class="drawer-item" href="#top"><span>Home</span><span>↗</span></a>
+      <a class="drawer-item" href="#work"><span>Selected work</span><span>↗</span></a>
+      <a class="drawer-item" href="#services"><span>Services</span><span>↗</span></a>
+      <a class="drawer-item" href="#about"><span>About me</span><span>↗</span></a>
+      <button class="drawer-item" type="button" data-auth="login"><span>Login</span><span>→</span></button>
+      <button class="drawer-item" type="button" data-auth="signup"><span>Sign up</span><span>→</span></button>
+      <a class="drawer-item" href="https://instagram.com/sugarrdaddyyy111" target="_blank" rel="noopener"><span>Instagram</span><span>↗</span></a>
+      <a class="drawer-item" href="mailto:Sugarrdaddyyy111@gmail.com?subject=Support"><span>Help &amp; Support</span><span>✉</span></a>
+    </nav>
+  </div>
+  <div class="drawer-foot">
+    <a href="mailto:Sugarrdaddyyy111@gmail.com">Sugarrdaddyyy111@gmail.com</a>
+    <span>@sugarrdaddyyy111</span>
+  </div>
+</aside>
+
+<div class="modal" id="authModal">
+  <div class="modal-card">
+    <div class="modal-top">
+      <strong id="authTitle">Login</strong>
+      <button class="icon-btn" id="closeAuth" type="button" aria-label="Close">✕</button>
+    </div>
+    <form id="authForm">
+      <div class="field" id="nameWrap" style="display:none;">
+        <label for="nameInput">Name</label>
+        <input id="nameInput" type="text" placeholder="Your name">
+      </div>
+      <div class="field">
+        <label for="emailInput">Email</label>
+        <input id="emailInput" type="email" required placeholder="you@example.com">
+      </div>
+      <div class="field">
+        <label for="passInput">Password</label>
+        <input id="passInput" type="password" required placeholder="••••••••">
+      </div>
+      <button class="submit-btn" type="submit">Continue</button>
+      <div class="modal-msg" id="authMsg"></div>
+    </form>
+  </div>
+</div>
+
+<main class="wrap" id="top">
+
+  <div class="hero">
+    <div class="badge"><span class="dot"></span> Available for work</div>
+    <h1>Ayaan<br>Assad</h1>
+    <p class="lead">Developer &amp; builder from <strong>Kashmir</strong></p>
+    <div class="cta">
+      <a class="btn btn-light" href="#work">View my work ↓</a>
+      <a class="btn btn-ghost" href="#about">About me</a>
+    </div>
+
+    <div class="scene">
+      <img src="./kashmir.png?v=10" alt="Kashmir">
+      <div class="scene-bar">
+        <span id="place">Kashmir, India · <span id="clock">--:--:--</span></span>
+        <button class="sound-btn" id="soundBtn" type="button">
+          <span class="bars"><i></i><i></i><i></i></span>
+          <span id="soundLabel">Sound off</span>
+        </button>
+      </div>
     </div>
   </div>
 
-  <header id="top">
-    <div class="container nav">
-      <a class="logo" href="#top">AA</a>
-      <div class="nav-actions">
-        <a class="pill-btn" href="#contact">Let's talk ↗</a>
-        <button class="icon-btn" id="menuBtn" type="button" aria-label="Open menu" onclick="window.__aaOpenDrawer && window.__aaOpenDrawer()">☰</button>
-      </div>
-    </div>
-  </header>
-
-  <div class="drawer-backdrop" id="drawerBackdrop" onclick="window.__aaCloseDrawer && window.__aaCloseDrawer()"></div>
-  <aside class="drawer" id="navDrawer" aria-label="Site menu">
-    <div>
-      <div class="drawer-head">
-        <span class="drawer-title">Menu</span>
-        <button class="icon-btn" id="closeDrawerBtn" type="button" aria-label="Close menu" onclick="window.__aaCloseDrawer && window.__aaCloseDrawer()">✕</button>
-      </div>
-      <nav class="drawer-list">
-        <a class="drawer-link" href="#top" onclick="window.__aaCloseDrawer && window.__aaCloseDrawer()"><span>Home</span><span>↗</span></a>
-        <a class="drawer-link" href="#work" onclick="window.__aaCloseDrawer && window.__aaCloseDrawer()"><span>Selected Work</span><span>↗</span></a>
-        <a class="drawer-link" href="#services" onclick="window.__aaCloseDrawer && window.__aaCloseDrawer()"><span>Services</span><span class="drawer-tag">4</span></a>
-        <a class="drawer-link" href="#about" onclick="window.__aaCloseDrawer && window.__aaCloseDrawer()"><span>About Me</span><span>↗</span></a>
-        <button class="drawer-link" type="button" onclick="window.__aaOpenAuth && window.__aaOpenAuth('login')"><span>Login</span><span class="drawer-tag">Portal</span></button>
-        <button class="drawer-link" type="button" onclick="window.__aaOpenAuth && window.__aaOpenAuth('signup')"><span>Sign Up</span><span class="drawer-tag">New</span></button>
-        <a class="drawer-link" href="https://instagram.com/sugarrdaddyyy111" target="_blank" rel="noreferrer"><span>Instagram</span><span>↗</span></a>
-        <a class="drawer-link" href="mailto:Sugarrdaddyyy111@gmail.com?subject=Support%20Request"><span>Help &amp; Support</span><span>✉</span></a>
-      </nav>
-    </div>
-    <div class="drawer-foot">
-      <a href="mailto:Sugarrdaddyyy111@gmail.com">Sugarrdaddyyy111@gmail.com</a>
-      <a href="https://instagram.com/sugarrdaddyyy111" target="_blank" rel="noreferrer">@sugarrdaddyyy111</a>
-    </div>
-  </aside>
-
-  <div class="modal-wrap" id="authModal" onclick="if(event.target===this && window.__aaCloseAuth) window.__aaCloseAuth()">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3 id="modalTitle">Login</h3>
-        <button class="icon-btn" id="closeModalBtn" type="button" aria-label="Close modal" onclick="window.__aaCloseAuth && window.__aaCloseAuth()">✕</button>
-      </div>
-      <form id="authForm">
-        <div class="field" id="nameField" style="display:none;">
-          <label for="userName">Full name</label>
-          <input id="userName" type="text" placeholder="Ayaan Assad" />
-        </div>
-        <div class="field">
-          <label for="userEmail">Email</label>
-          <input id="userEmail" type="email" required placeholder="you@example.com" />
-        </div>
-        <div class="field">
-          <label for="userPass">Password</label>
-          <input id="userPass" type="password" required placeholder="••••••••" />
-        </div>
-        <button class="modal-submit" type="submit">Continue</button>
-        <div class="modal-note" id="modalNote"></div>
-      </form>
-    </div>
-  </div>
-
-  <main class="container">
-    <div class="hero">
-      <div class="status"><span class="dot"></span> Available for work</div>
-      <h1>Ayaan<br />Assad</h1>
-      <p class="subtitle">Developer &amp; builder <strong>from Kashmir</strong></p>
-      <div class="cta-row">
-        <a class="btn-primary" href="#work">View my work ↓</a>
-        <a class="btn-secondary" href="#about">About me</a>
-      </div>
-
-      <div class="banner">
-        <div class="map-stage">
-          <div class="map-frame">
-            <img class="map-img" src="./kashmir.png?v=9" alt="Kashmir Chinar emblem" />
-          </div>
-        </div>
-        <div class="banner-bar">
-          <div class="clock-box">
-            <span id="clockLead" class="clock-lead">8</span><span id="clockRest" class="clock-rest">:02:00PM</span>
-          </div>
-          <button class="sound-btn" id="soundBtn" type="button">
-            <span class="bars"><i></i><i></i><i></i></span>
-            <span id="soundLabel">Sound off</span>
-          </button>
-        </div>
-      </div>
+  <section id="work">
+    <div class="section-head">
+      <h2>Selected work</h2>
+      <a class="link-muted" href="#contact">All projects ↗</a>
     </div>
 
-    <section id="work">
-      <div class="section-head">
-        <h2>Selected work</h2>
-        <a class="link-muted" href="#contact">Projects (2) ↗</a>
+    <article class="project">
+      <div class="thumb">Project One</div>
+      <div class="project-title"><span>Project One</span><span>↗</span></div>
+      <div class="project-meta">Web · Product · UI</div>
+    </article>
+
+    <article class="project">
+      <div class="thumb alt">Project Two</div>
+      <div class="project-title"><span>Project Two</span><span>↗</span></div>
+      <div class="project-meta">Mobile app · Full-stack</div>
+    </article>
+  </section>
+
+  <section id="about" class="about">
+    <div class="section-head"><h2>About me</h2></div>
+    <p>Developer from Kashmir building fast web interfaces, mobile tools, and clean everyday products.</p>
+    <p>Open for freelance builds, future client services, and collaborations.</p>
+  </section>
+
+  <section id="services">
+    <div class="section-head"><h2>Services</h2></div>
+    <div class="services">
+      <div class="service open">
+        <button class="service-trigger" type="button">
+          <span><span class="num">01</span>Websites</span><span class="sign">−</span>
+        </button>
+        <div class="service-body">Fast, responsive websites and portfolios.</div>
       </div>
-
-      <article class="project-card">
-        <div class="thumb thumb-light">
-          <div style="font-family:'Space Grotesk',sans-serif;font-size:1.45rem;font-weight:700;">Project One</div>
-          <div style="font-size:0.85rem;opacity:0.72;margin-top:6px;">Short summary goes here</div>
-        </div>
-        <div class="project-title"><span>Project One</span><span>↗</span></div>
-        <div class="project-meta">Web · Product · UI</div>
-      </article>
-
-      <article class="project-card">
-        <div class="thumb">
-          <div style="width:100%;background:rgba(7,11,20,0.9);border:1px solid var(--border);border-radius:12px;padding:15px;font-family:ui-monospace,monospace;font-size:0.84rem;color:#93c5fd;">
-            const app = createApp({ mode: "production" });
-          </div>
-        </div>
-        <div class="project-title"><span>Project Two</span><span>↗</span></div>
-        <div class="project-meta">Apps · Systems · Engineering</div>
-      </article>
-    </section>
-
-    <section id="about">
-      <div class="section-head"><h2>About me</h2></div>
-      <div class="about-card">
-        <p>Write a short two-line intro about what you build and your focus.</p>
-        <p>Replace this line with your current project or milestone.</p>
-        <a class="link-muted" href="#services">Explore services ↗</a>
+      <div class="service">
+        <button class="service-trigger" type="button">
+          <span><span class="num">02</span>Mobile apps</span><span class="sign">+</span>
+        </button>
+        <div class="service-body">Android and iOS apps built for everyday use.</div>
       </div>
-    </section>
-
-    <section id="services">
-      <div class="section-head"><h2>Services</h2></div>
-      <div class="services-card">
-        <div class="service-item open">
-          <button class="service-trigger" type="button"><span><span class="service-num">01</span>Websites</span><span>−</span></button>
-          <div class="service-body">Fast, responsive websites and portfolios.</div>
-        </div>
-        <div class="service-item">
-          <button class="service-trigger" type="button"><span><span class="service-num">02</span>Mobile apps</span><span>+</span></button>
-          <div class="service-body">Cross-platform apps built for everyday use.</div>
-        </div>
-        <div class="service-item">
-          <button class="service-trigger" type="button"><span><span class="service-num">03</span>UI &amp; systems</span><span>+</span></button>
-          <div class="service-body">Clean component libraries and product interfaces.</div>
-        </div>
-        <div class="service-item">
-          <button class="service-trigger" type="button"><span><span class="service-num">04</span>Support</span><span>+</span></button>
-          <div class="service-body">Ongoing updates, fixes, and optimization.</div>
-        </div>
+      <div class="service">
+        <button class="service-trigger" type="button">
+          <span><span class="num">03</span>Web apps &amp; dashboards</span><span class="sign">+</span>
+        </button>
+        <div class="service-body">Clean interfaces and tools for your data and workflows.</div>
       </div>
-    </section>
-
-    <footer id="contact">
-      <a class="big-cta" href="mailto:Sugarrdaddyyy111@gmail.com">Let's work together ↗</a>
-      <div class="contact-row">
-        <a class="contact-chip" href="https://instagram.com/sugarrdaddyyy111" target="_blank" rel="noreferrer">
-          <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
-          Sugarrdaddyyy111
-        </a>
-        <a class="contact-chip" href="mailto:Sugarrdaddyyy111@gmail.com">
-          <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
-          Sugarrdaddyyy111@gmail.com
-        </a>
+      <div class="service">
+        <button class="service-trigger" type="button">
+          <span><span class="num">04</span>Maintenance</span><span class="sign">+</span>
+        </button>
+        <div class="service-body">Updates, fixes and performance work after launch.</div>
       </div>
-      <div class="foot-bottom">
-        <span>Developer: Ayaan Assad</span>
-        <a class="link-muted" href="#top">Back to top ↑</a>
-      </div>
-    </footer>
-  </main>
+    </div>
+  </section>
 
-  <script>
-    (function () {
-      var navDrawer = document.getElementById('navDrawer');
-      var drawerBackdrop = document.getElementById('drawerBackdrop');
-      var authModal = document.getElementById('authModal');
-      var modalTitle = document.getElementById('modalTitle');
-      var nameField = document.getElementById('nameField');
-      var modalNote = document.getElementById('modalNote');
-      var authForm = document.getElementById('authForm');
+  <footer id="contact">
+    <a class="big-cta" href="mailto:Sugarrdaddyyy111@gmail.com">Let's work together ↗</a>
+    <div class="chips">
+      <a class="chip" href="mailto:Sugarrdaddyyy111@gmail.com">Sugarrdaddyyy111@gmail.com</a>
+      <a class="chip" href="https://instagram.com/sugarrdaddyyy111" target="_blank" rel="noopener">Instagram</a>
+      <a class="chip" href="https://github.com/ayaannassad" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Ayaan Assad</span>
+      <a class="link-muted" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
 
-      window.__aaOpenDrawer = function () {
-        if (navDrawer) navDrawer.classList.add('open');
-        if (drawerBackdrop) drawerBackdrop.classList.add('open');
-      };
-      window.__aaCloseDrawer = function () {
-        if (navDrawer) navDrawer.classList.remove('open');
-        if (drawerBackdrop) drawerBackdrop.classList.remove('open');
-      };
-      window.__aaOpenAuth = function (mode) {
-        window.__aaCloseDrawer();
-        if (modalTitle) modalTitle.textContent = mode === 'signup' ? 'Create account' : 'Login';
-        if (nameField) nameField.style.display = mode === 'signup' ? 'flex' : 'none';
-        if (modalNote) modalNote.textContent = '';
-        if (authModal) authModal.classList.add('open');
-      };
-      window.__aaCloseAuth = function () {
-        if (authModal) authModal.classList.remove('open');
-      };
+</main>
 
-      if (authForm) {
-        authForm.addEventListener('submit', function (e) {
-          e.preventDefault();
-          if (modalNote) modalNote.textContent = 'Portal coming soon — email Sugarrdaddyyy111@gmail.com for help.';
-        });
+<script>
+  (function () {
+    var clock = document.getElementById('clock');
+    function tick() {
+      try {
+        clock.textContent = new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+        }).format(new Date());
+      } catch (e) {
+        clock.textContent = new Date().toLocaleTimeString();
       }
+    }
+    tick();
+    setInterval(tick, 1000);
+    window.addEventListener('pageshow', tick);
+    window.addEventListener('focus', tick);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) tick();
+    });
 
-      var clockLead = document.getElementById('clockLead');
-      var clockRest = document.getElementById('clockRest');
-      function updateClock() {
-        var now = new Date();
-        var hourStr = '12', minStr = '00', secStr = '00', period = 'AM';
-        try {
-          var parts = new Intl.DateTimeFormat('en-US', {
-            timeZone: 'Asia/Kolkata',
-            hour: 'numeric',
-            minute: '2-digit',
-            second: '2-digit',
-            hour12: true
-          }).formatToParts(now);
-          parts.forEach(function (p) {
-            if (p.type === 'hour') hourStr = p.value;
-            if (p.type === 'minute') minStr = p.value;
-            if (p.type === 'second') secStr = p.value;
-            if (p.type === 'dayPeriod') period = p.value.toUpperCase();
-          });
-        } catch (err) {
-          var h = now.getHours();
-          period = h >= 12 ? 'PM' : 'AM';
-          h = h % 12 || 12;
-          hourStr = String(h);
-          minStr = String(now.getMinutes()).padStart(2, '0');
-          secStr = String(now.getSeconds()).padStart(2, '0');
-        }
-        if (clockLead) clockLead.textContent = hourStr.charAt(0);
-        if (clockRest) clockRest.textContent = hourStr.slice(1) + ':' + minStr + ':' + secStr + period;
-      }
-      updateClock();
-      setInterval(updateClock, 250);
-      window.addEventListener('pageshow', updateClock);
-      window.addEventListener('focus', updateClock);
-      document.addEventListener('visibilitychange', function () {
-        if (!document.hidden) updateClock();
+    var drawer = document.getElementById('drawer');
+    var backdrop = document.getElementById('backdrop');
+    function openDrawer() { drawer.classList.add('open'); backdrop.classList.add('open'); }
+    function closeDrawer() { drawer.classList.remove('open'); backdrop.classList.remove('open'); }
+    document.getElementById('menuBtn').addEventListener('click', openDrawer);
+    document.getElementById('closeDrawer').addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+    drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeDrawer); });
+
+    var authModal = document.getElementById('authModal');
+    var authTitle = document.getElementById('authTitle');
+    var nameWrap = document.getElementById('nameWrap');
+    var authMsg = document.getElementById('authMsg');
+    document.querySelectorAll('[data-auth]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var isSignup = btn.getAttribute('data-auth') === 'signup';
+        closeDrawer();
+        authTitle.textContent = isSignup ? 'Sign up' : 'Login';
+        nameWrap.style.display = isSignup ? 'flex' : 'none';
+        authMsg.textContent = '';
+        authModal.classList.add('open');
       });
+    });
+    document.getElementById('closeAuth').addEventListener('click', function () { authModal.classList.remove('open'); });
+    authModal.addEventListener('click', function (e) { if (e.target === authModal) authModal.classList.remove('open'); });
+    document.getElementById('authForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      authMsg.textContent = 'Client portal coming soon — email Sugarrdaddyyy111@gmail.com.';
+    });
 
-      document.querySelectorAll('.service-trigger').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var item = btn.parentElement;
-          var open = item.classList.toggle('open');
-          if (btn.lastElementChild) btn.lastElementChild.textContent = open ? '−' : '+';
-        });
+    document.querySelectorAll('.service-trigger').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var item = btn.parentElement;
+        var open = item.classList.toggle('open');
+        btn.querySelector('.sign').textContent = open ? '−' : '+';
       });
+    });
 
-      var audioCtx = null, oscA = null, oscB = null, masterGain = null, playing = false;
-      var soundBtn = document.getElementById('soundBtn');
-      var soundLabel = document.getElementById('soundLabel');
-
-      function stopTone() {
-        try { if (oscA) oscA.stop(); } catch (e) {}
-        try { if (oscB) oscB.stop(); } catch (e) {}
-        oscA = null;
-        oscB = null;
-      }
-
-      if (soundBtn) {
-        soundBtn.addEventListener('click', function () {
-          try {
-            if (!playing) {
-              var Ctx = window.AudioContext || window.webkitAudioContext;
-              if (!Ctx) return;
-              if (!audioCtx) audioCtx = new Ctx();
-              if (audioCtx.state === 'suspended') audioCtx.resume();
-
-              masterGain = audioCtx.createGain();
-              masterGain.gain.setValueAtTime(0.12, audioCtx.currentTime);
-
-              oscA = audioCtx.createOscillator();
-              oscB = audioCtx.createOscillator();
-              oscA.type = 'sine';
-              oscB.type = 'triangle';
-              oscA.frequency.setValueAtTime(130.81, audioCtx.currentTime);
-              oscB.frequency.setValueAtTime(196.0, audioCtx.currentTime);
-
-              oscA.connect(masterGain);
-              oscB.connect(masterGain);
-              masterGain.connect(audioCtx.destination);
-
-              oscA.start();
-              oscB.start();
-
-              playing = true;
-              soundBtn.classList.add('active');
-              if (soundLabel) soundLabel.textContent = 'Sound on';
-            } else {
-              stopTone();
-              playing = false;
-              soundBtn.classList.remove('active');
-              if (soundLabel) soundLabel.textContent = 'Sound off';
-            }
-          } catch (err) {
-            if (soundLabel) soundLabel.textContent = 'Tap again';
-          }
-        });
-      }
-
-      var canvas = document.getElementById('snowCanvas');
-      if (canvas && canvas.getContext) {
-        var ctx = canvas.getContext('2d');
-        var flakes = [];
-        function resizeSnow() {
-          canvas.width = window.innerWidth;
-          canvas.height = window.innerHeight;
+    var soundBtn = document.getElementById('soundBtn');
+    var soundLabel = document.getElementById('soundLabel');
+    var audioCtx = null, osc = null, gain = null, playing = false;
+    soundBtn.addEventListener('click', function () {
+      try {
+        if (!playing) {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+          osc = audioCtx.createOscillator();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(130.81, audioCtx.currentTime);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          playing = true;
+          soundBtn.classList.add('active');
+          soundLabel.textContent = 'Sound on';
+        } else {
+          osc.stop();
+          osc = null;
+          playing = false;
+          soundBtn.classList.remove('active');
+          soundLabel.textContent = 'Sound off';
         }
-        resizeSnow();
-        window.addEventListener('resize', resizeSnow);
-
-        for (var i = 0; i < 46; i++) {
-          flakes.push({
-            x: Math.random() * canvas.width,
-            y: Math.random() * canvas.height,
-            r: 1.2 + Math.random() * 2.4,
-            s: 0.6 + Math.random() * 1.4,
-            d: Math.random() * Math.PI * 2
-          });
-        }
-        function drawSnow() {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          ctx.fillStyle = 'rgba(244, 248, 255, 0.72)';
-          flakes.forEach(function (f) {
-            f.y += f.s;
-            f.d += 0.015;
-            f.x += Math.sin(f.d) * 0.5;
-            if (f.y > canvas.height) {
-              f.y = -6;
-              f.x = Math.random() * canvas.width;
-            }
-            ctx.beginPath();
-            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-            ctx.fill();
-          });
-          requestAnimationFrame(drawSnow);
-        }
-        drawSnow();
+      } catch (e) {
+        soundLabel.textContent = 'Tap again';
       }
-    })();
-  </script>
-</body>
-</html>
+    });
+
+    var canvas = document.getElementById('snowCanvas');
+    if (canvas && canvas.getContext) {
+      var 

@@ -26,7 +26,6 @@
   }
   a { color: inherit; text-decoration: none; }
   .wrap { max-width: 520px; margin: 0 auto; padding: 0 22px; }
-  .serif { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; }
 
   /* Scroll progress */
   .progress {
@@ -57,7 +56,7 @@
   @keyframes run { to { transform: translateX(-50%); } }
 
   /* Hero */
-  .hero { padding-top: 10px; }
+  .hero { padding-top: 0; }
   .eyebrow {
     display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
     font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase;
@@ -66,10 +65,18 @@
   }
   .live { color: var(--ink); }
   .live::before { content: "● "; color: var(--red); }
+
+  .dev-tag {
+    display: flex; align-items: center; gap: 10px; margin-top: 26px;
+    font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--red);
+    animation: fade 1s 0.3s both;
+  }
+  .dev-tag::before { content: ""; width: 28px; height: 1px; background: var(--red); }
+
   h1 {
     font-family: 'Instrument Serif', Georgia, serif; font-weight: 400;
     font-size: clamp(3.8rem, 19vw, 6rem); line-height: 0.9; letter-spacing: -0.02em;
-    margin: 22px 0 14px;
+    margin: 14px 0 14px;
   }
   .ln { display: block; overflow: hidden; }
   .ln span {
@@ -79,26 +86,40 @@
   }
   .ln.red span { color: var(--red); font-style: italic; }
   @keyframes rise { to { transform: none; } }
+
   .role { color: var(--muted); max-width: 360px; animation: fade 1s 0.8s both; }
   @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
+  /* Photo with gentle float */
+  .photo-wrap { margin-top: 20px; animation: slideIn 1.2s 0.5s both; }
+  .photo-inner { animation: softFloat 6s ease-in-out 1.7s infinite; }
   .photo {
-    display: block; width: 100%; max-width: 400px; height: auto; margin: 26px auto 0;
+    display: block; width: 100%; max-width: 400px; height: auto; margin: 0 auto;
     mix-blend-mode: multiply;
-    animation: slideIn 1.2s 0.5s both;
   }
   @keyframes slideIn {
     from { opacity: 0; transform: translateX(60px); }
     to { opacity: 1; transform: none; }
   }
+  @keyframes softFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
 
+  /* Floating cards (continuous) */
   .minis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
   .card {
     background: var(--card); border: 1px solid var(--line); border-radius: 18px;
     padding: 14px 16px; box-shadow: 0 12px 26px rgba(0, 0, 0, 0.06);
+    animation: floaty 4.5s ease-in-out infinite;
   }
+  .card.b { animation-duration: 5.5s; animation-delay: -2.2s; }
   .card b { display: block; font-size: 0.92rem; font-weight: 600; }
   .card small { color: var(--muted); font-size: 0.76rem; }
+  @keyframes floaty {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
 
   .hero-cta { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
   .btn { padding: 12px 20px; border-radius: 999px; font-weight: 500; font-size: 0.94rem; }
@@ -235,20 +256,25 @@
       <span>Portfolio · 2026</span>
     </div>
 
+    <div class="dev-tag">Developer</div>
     <h1>
       <span class="ln"><span style="--d:0">Ayaan</span></span>
       <span class="ln red"><span style="--d:1">Assad</span></span>
     </h1>
-    <p class="role">Developer from Kashmir, building for the web.</p>
+    <p class="role">Building for the web, from Kashmir.</p>
 
-    <img class="photo" src="./me.png" alt="Ayaan Assad">
+    <div class="photo-wrap">
+      <div class="photo-inner">
+        <img class="photo" src="./me.png" alt="Ayaan Assad">
+      </div>
+    </div>
 
     <div class="minis">
-      <div class="card reveal l">
+      <div class="card">
         <b>Open to work</b>
         <small>Freelance & collaborations</small>
       </div>
-      <div class="card reveal r d1">
+      <div class="card b">
         <b>Kashmir, India</b>
         <small id="clock">--:--:--</small>
       </div>

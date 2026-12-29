@@ -103,17 +103,67 @@
 
     .banner {
       position: relative; margin-top: 26px; border-radius: 20px; overflow: hidden;
-      border: 1px solid rgba(125, 190, 255, 0.25); min-height: 245px;
-      background: #040914;
-      display: flex; align-items: flex-end;
+      border: 1px solid rgba(125, 190, 255, 0.25); min-height: 255px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(78, 161, 255, 0.22), transparent 65%),
+        linear-gradient(180deg, #071226 0%, #040812 100%);
+      display: flex; flex-direction: column; justify-content: space-between;
     }
-    #scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .map-stage {
+      position: relative;
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 18px 14px 6px;
+    }
+    .map-card {
+      position: relative;
+      width: min(100%, 360px);
+      aspect-ratio: 4 / 3;
+      display: grid;
+      place-items: center;
+    }
+    .map-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.65));
+    }
+    .kashmir-badge {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: 700;
+      font-size: clamp(1.05rem, 4.4vw, 1.45rem);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .k-red { color: var(--red); }
+    .k-black { color: #0b0d12; }
+    .chinar-leaf {
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 1px;
+    }
+    .chinar-leaf svg { width: 100%; height: 100%; }
+
     .banner-bar {
       position: relative; z-index: 2; width: 100%;
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       padding: 13px 16px;
-      background: linear-gradient(180deg, transparent, rgba(3, 5, 10, 0.94));
-      font-size: 0.9rem; font-variant-numeric: tabular-nums;
+      background: linear-gradient(180deg, transparent, rgba(3, 5, 10, 0.95));
+      font-size: 0.92rem; font-variant-numeric: tabular-nums;
     }
     .clock-box { font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: 0.02em; }
     .clock-lead { color: var(--red); }
@@ -229,10 +279,35 @@
       </div>
 
       <div class="banner">
-        <canvas id="scene"></canvas>
+        <div class="map-stage">
+          <div class="map-card">
+            <svg class="map-svg" viewBox="0 0 400 300" aria-label="Kashmir map">
+              <path
+                d="M42 98 L65 82 L94 87 L116 62 L144 58 L173 41 L202 48 L227 36 L256 54 L286 76 L316 86 L342 104 L362 132 L354 156 L368 179 L346 205 L319 216 L296 244 L268 253 L236 240 L205 256 L176 249 L144 263 L112 246 L94 218 L68 202 L58 174 L38 148 L48 122 Z"
+                fill="#0b1322"
+                stroke="rgba(255,255,255,0.28)"
+                stroke-width="2.5"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <div class="kashmir-badge">
+              <span class="k-red">K</span>
+              <span class="chinar-leaf" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    fill="#d93829"
+                    d="M12 2l2.2 5.4L19 5.5l-1.5 5.3L22 12l-4.2 2.4L19 19l-5-1.5L12 22l-2-4.5L5 19l1.2-4.6L2 12l4.5-1.2L5 5.5l4.8 1.9L12 2z"
+                  />
+                </svg>
+              </span>
+              <span class="k-black">SHMIR</span>
+            </div>
+          </div>
+        </div>
+
         <div class="banner-bar">
           <div class="clock-box">
-            <span id="clockLead" class="clock-lead">7</span><span id="clockRest" class="clock-rest">:06PM</span>
+            <span id="clockLead" class="clock-lead">7</span><span id="clockRest" class="clock-rest">:17PM</span>
           </div>
           <button class="sound-btn" id="soundBtn" type="button">
             <span class="bars"><i></i><i></i><i></i></span>
@@ -335,106 +410,32 @@
     updateClock();
     setInterval(updateClock, 1000);
 
-    const canvas = document.getElementById('scene');
-    const ctx = canvas.getContext('2d');
-    const stars = Array.from({ length: 42 }, (_, i) => ({
-      x: ((i * 73) % 100) / 100,
-      y: ((i * 41) % 62) / 100,
-      r: (i % 3 === 0) ? 1.5 : 0.9,
-      phase: i * 0.6
-    }));
-    let meteor = { x: 0.78, y: 0.14, active: false, t: 0 };
-
-    function resizeCanvas() {
-      const rect = canvas.parentElement.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-
-    function drawScene(time) {
-      const w = canvas.clientWidth;
-      const h = canvas.clientHeight;
-      ctx.clearRect(0, 0, w, h);
-
-      const sky = ctx.createLinearGradient(0, 0, 0, h);
-      sky.addColorStop(0, '#07142b');
-      sky.addColorStop(0.55, '#0b1f3f');
-      sky.addColorStop(1, '#040812');
-      ctx.fillStyle = sky;
-      ctx.fillRect(0, 0, w, h);
-
-      const glow = ctx.createRadialGradient(w * 0.52, h * 0.28, 10, w * 0.52, h * 0.28, w * 0.55);
-      glow.addColorStop(0, 'rgba(130, 196, 255, 0.35)');
-      glow.addColorStop(1, 'rgba(130, 196, 255, 0)');
-      ctx.fillStyle = glow;
-      ctx.fillRect(0, 0, w, h);
-
-      for (const s of stars) {
-        const alpha = 0.35 + 0.65 * Math.abs(Math.sin(time * 0.0015 + s.phase));
-        ctx.fillStyle = `rgba(225, 240, 255, ${alpha.toFixed(2)})`;
-        ctx.beginPath();
-        ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      if (!meteor.active && (time % 4200) < 40) {
-        meteor = { x: 0.86, y: 0.12, active: true, t: 0 };
-      }
-      if (meteor.active) {
-        meteor.t += 0.025;
-        const mx = (meteor.x - meteor.t * 0.26) * w;
-        const my = (meteor.y + meteor.t * 0.16) * h;
-        const grad = ctx.createLinearGradient(mx, my, mx + 52, my - 32);
-        grad.addColorStop(0, 'rgba(255,255,255,0.95)');
-        grad.addColorStop(1, 'rgba(255,255,255,0)');
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.moveTo(mx, my);
-        ctx.lineTo(mx + 52, my - 32);
-        ctx.stroke();
-        if (meteor.t > 1) meteor.active = false;
-      }
-
-      ctx.beginPath();
-      ctx.moveTo(0, h);
-      ctx.lineTo(0, h * 0.66);
-      ctx.lineTo(w * 0.16, h * 0.43);
-      ctx.lineTo(w * 0.30, h * 0.57);
-      ctx.lineTo(w * 0.51, h * 0.27);
-      ctx.lineTo(w * 0.70, h * 0.53);
-      ctx.lineTo(w * 0.85, h * 0.38);
-      ctx.lineTo(w, h * 0.58);
-      ctx.lineTo(w, h);
-      ctx.closePath();
-      const mGrad = ctx.createLinearGradient(0, h * 0.27, 0, h);
-      mGrad.addColorStop(0, '#4f7fb0');
-      mGrad.addColorStop(0.45, '#193154');
-      mGrad.addColorStop(1, '#050a14');
-      ctx.fillStyle = mGrad;
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.moveTo(0, h);
-      ctx.lineTo(0, h * 0.76);
-      ctx.lineTo(w * 0.24, h * 0.58);
-      ctx.lineTo(w * 0.50, h * 0.72);
-      ctx.lineTo(w * 0.76, h * 0.54);
-      ctx.lineTo(w, h * 0.75);
-      ctx.lineTo(w, h);
-      ctx.closePath();
-      ctx.fillStyle = '#060c18';
-      ctx.fill();
-
-      requestAnimationFrame(drawScene);
-    }
-    requestAnimationFrame(drawScene);
-
     document.querySelectorAll('.service-trigger').forEach((btn) => {
       btn.addEventListener('click', () => {
         const item = btn.parentElement;
-        const open = item.classList.to
+        const open = item.classList.toggle('open');
+        btn.lastElementChild.textContent = open ? '−' : '+';
+      });
+    });
+
+    let audioCtx, oscA, oscB, masterGain, playing = false;
+    const soundBtn = document.getElementById('soundBtn');
+    const soundLabel = document.getElementById('soundLabel');
+
+    soundBtn.addEventListener('click', async () => {
+      if (!playing) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') await audioCtx.resume();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.05;
+
+        oscA = audioCtx.createOscillator();
+        oscB = audioCtx.createOscillator();
+        oscA.type = 'sine';
+        oscB.type = 'triangle';
+        oscA.frequency.value = 110;
+        oscB.frequency.value = 164.81;
+
+        oscA.connect(masterGain);
+        oscB.connect(masterGain);
+  

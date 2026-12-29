@@ -27,6 +27,32 @@
   a { color: inherit; text-decoration: none; }
   .wrap { max-width: 520px; margin: 0 auto; padding: 0 22px; position: relative; z-index: 1; }
 
+  /* Enter overlay */
+  .enter {
+    position: fixed; inset: 0; z-index: 100; background: var(--bg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+    transition: opacity 0.8s ease, visibility 0.8s;
+  }
+  .enter.hide { opacity: 0; visibility: hidden; }
+  .enter .e-small {
+    font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted);
+  }
+  .enter .e-name {
+    font-family: 'Anton', sans-serif; text-transform: uppercase; text-align: center;
+    font-size: clamp(3.2rem, 18vw, 6rem); line-height: 0.9;
+  }
+  .enter .e-name span { color: var(--red); }
+  .enter button {
+    margin-top: 10px; background: var(--red); color: #fff; border: 0; cursor: pointer;
+    padding: 16px 32px; border-radius: 999px; font-family: inherit; font-weight: 600; font-size: 1rem;
+    animation: pulseBtn 1.6s infinite;
+  }
+  @keyframes pulseBtn {
+    0% { box-shadow: 0 0 0 0 rgba(255, 45, 61, 0.55); }
+    70% { box-shadow: 0 0 0 16px rgba(255, 45, 61, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 45, 61, 0); }
+  }
+
   /* Cursor glow and grain */
   .glow {
     position: fixed; width: 420px; height: 420px; border-radius: 50%;
@@ -53,10 +79,17 @@
   .nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
   .logo { font-family: 'Anton', sans-serif; font-size: 1.4rem; letter-spacing: 0.02em; }
   .logo span { color: var(--red); }
+  .nav-right { display: flex; align-items: center; gap: 8px; }
   .pill {
     font-size: 0.85rem; border: 1px solid var(--line);
     padding: 8px 16px; border-radius: 999px; background: var(--glass);
   }
+  .mbtn {
+    font-family: inherit; font-size: 0.8rem; color: var(--ink); cursor: pointer;
+    border: 1px solid var(--line); background: var(--glass);
+    padding: 8px 12px; border-radius: 999px;
+  }
+  .mbtn.on { border-color: var(--red); color: var(--red); }
   .magnet { display: inline-block; transition: transform 0.25s cubic-bezier(.2, .7, .2, 1); }
 
   /* Marquees */
@@ -285,6 +318,15 @@
 </head>
 <body>
 
+<!-- Enter screen: browser music ko tap ke baad hi allow karta hai -->
+<div class="enter" id="enter">
+  <span class="e-small">Welcome to my portfolio</span>
+  <div class="e-name">Ayaan<br><span>Assad</span></div>
+  <button id="enterBtn" type="button">Enter ↗</button>
+</div>
+
+<audio id="bgm" loop preload="auto" src="./music.mp3"></audio>
+
 <div class="glow" id="glow"></div>
 <div class="grain"></div>
 <div class="progress" id="progress"></div>
@@ -292,7 +334,10 @@
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="#home">AA<span>.</span></a>
-    <a class="pill magnet" href="#contact">Let's talk ↗</a>
+    <div class="nav-right">
+      <button class="mbtn" id="musicBtn" type="button">♪ Off</button>
+      <a class="pill magnet" href="#contact">Let's talk ↗</a>
+    </div>
   </div>
 </header>
 
@@ -437,6 +482,35 @@
     }
     tick();
     setInterval(tick, 1000);
+
+    // Music
+    var bgm = document.getElementById('bgm');
+    var musicBtn = document.getElementById('musicBtn');
+    var enter = document.getElementById('enter');
+    var enterBtn = document.getElementById('enterBtn');
+    bgm.volume = 0.5;
+
+    function setMusicUI(playing) {
+      musicBtn.textContent = playing ? '♪ On' : '♪ Off';
+      musicBtn.classList.toggle('on', playing);
+    }
+    function playMusic() {
+      var p = bgm.play();
+      if (p && p.then) {
+        p.then(function () { setMusicUI(true); }).catch(function () { setMusicUI(false); });
+      }
+    }
+    bgm.addEventListener('error', function () { musicBtn.textContent = '♪ No file'; });
+
+    enterBtn.addEventListener('click', function () {
+      enter.classList.add('hide');
+      playMusic();
+    });
+
+    musicBtn.addEventListener('click', function () {
+      if (bgm.paused) { playMusic(); }
+      else { bgm.pause(); setMusicUI(false); }
+    });
 
     // Reveal on scroll
     var io = new IntersectionObserver(function (entries) {

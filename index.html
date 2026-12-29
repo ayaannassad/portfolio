@@ -9,9 +9,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #04060b;
-      --surface: #0b101b;
-      --border: rgba(255, 255, 255, 0.11);
+      --bg: #03050a;
+      --surface: #0a0f1a;
+      --border: rgba(255, 255, 255, 0.12);
       --text: #f5f7fc;
       --muted: #9aa4b8;
       --accent: #4ea1ff;
@@ -21,43 +21,73 @@
     html { scroll-behavior: smooth; }
     body {
       background:
-        radial-gradient(ellipse 90% 45% at 50% -5%, rgba(78, 161, 255, 0.18), transparent 65%),
+        radial-gradient(ellipse 100% 45% at 50% -8%, rgba(78, 161, 255, 0.22), transparent 65%),
         var(--bg);
       color: var(--text);
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       line-height: 1.5;
+      overflow-x: hidden;
     }
+
+    .flat-ticker {
+      background: #070b14;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 9px 0;
+    }
+    .flat-track {
+      display: inline-flex;
+      gap: 36px;
+      animation: slideTicker 18s linear infinite;
+    }
+    .flat-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #dbe6f8;
+      font-weight: 500;
+    }
+    .flat-item svg { width: 15px; height: 15px; fill: currentColor; }
+    @keyframes slideTicker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
     .container { max-width: 560px; margin: 0 auto; padding: 0 20px; }
 
     header {
       position: sticky; top: 0; z-index: 20;
       backdrop-filter: blur(14px);
-      background: rgba(4, 6, 11, 0.78);
+      background: rgba(3, 5, 10, 0.82);
       border-bottom: 1px solid var(--border);
     }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-    .logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.25rem; letter-spacing: -0.04em; }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+    .logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.25rem; letter-spacing: -0.05em; }
     .nav-actions { display: flex; gap: 10px; align-items: center; }
     .pill-btn {
       background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border);
-      padding: 8px 14px; border-radius: 999px; text-decoration: none; font-size: 0.9rem;
+      padding: 8px 14px; border-radius: 999px; text-decoration: none; font-size: 0.88rem;
     }
     .icon-btn {
       width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--border);
       color: var(--text); display: grid; place-items: center; text-decoration: none;
     }
 
-    .hero { text-align: center; padding: 38px 0 20px; }
+    .hero { text-align: center; padding: 34px 0 18px; }
     .status {
       display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
       background: rgba(78, 161, 255, 0.12); border: 1px solid rgba(78, 161, 255, 0.35);
-      color: #d6e8ff; font-size: 0.85rem; margin-bottom: 20px;
+      color: #d6e8ff; font-size: 0.84rem; margin-bottom: 20px;
     }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
     h1 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.8rem, 11vw, 4.2rem);
-      line-height: 0.96; letter-spacing: -0.045em; font-weight: 700;
+      font-size: clamp(2.9rem, 12vw, 4.3rem);
+      line-height: 0.95; letter-spacing: -0.045em; font-weight: 700;
     }
     .subtitle { color: var(--muted); margin-top: 16px; font-size: 1.15rem; }
     .subtitle strong { color: var(--text); font-weight: 600; }
@@ -72,89 +102,112 @@
     }
 
     .banner {
-      position: relative; margin-top: 28px; border-radius: 20px; overflow: hidden;
-      border: 1px solid rgba(110, 175, 255, 0.22); min-height: 230px;
-      background:
-        radial-gradient(circle at 50% 18%, rgba(78, 161, 255, 0.42), transparent 55%),
-        radial-gradient(circle at 80% 30%, rgba(139, 92, 246, 0.18), transparent 50%),
-        linear-gradient(180deg, #091529 0%, #050811 70%, #03050a 100%);
+      position: relative; margin-top: 26px; border-radius: 20px; overflow: hidden;
+      border: 1px solid rgba(125, 190, 255, 0.25); min-height: 245px;
+      background: #040914;
       display: flex; align-items: flex-end;
     }
-    .stars {
-      position: absolute; inset: 0;
-      background-image:
-        radial-gradient(1px 1px at 18% 24%, #fff, transparent),
-        radial-gradient(1.5px 1.5px at 74% 19%, #cfe4ff, transparent),
-        radial-gradient(1px 1px at 42% 38%, #fff, transparent),
-        radial-gradient(1.2px 1.2px at 88% 42%, #93c5fd, transparent),
-        radial-gradient(1px 1px at 28% 52%, #e2e8f0, transparent);
-      opacity: 0.7;
-    }
-    .banner svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
     .banner-bar {
       position: relative; z-index: 2; width: 100%;
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 14px 16px;
-      background: linear-gradient(180deg, transparent, rgba(4, 6, 11, 0.92));
-      font-size: 0.85rem; font-variant-numeric: tabular-nums;
+      padding: 13px 16px;
+      background: linear-gradient(180deg, transparent, rgba(3, 5, 10, 0.94));
+      font-size: 0.9rem; font-variant-numeric: tabular-nums;
     }
-    .clock-wrap { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .clock-lead { color: var(--red); font-weight: 700; }
-    .clock-rest { color: var(--text); font-weight: 600; }
-    .temp-pill { color: #cfe4ff; opacity: 0.92; }
-    .sound-btn {
-      background: rgba(255,255,255,0.09); border: 1px solid var(--border);
-      color: var(--text); padding: 6px 12px; border-radius: 999px; cursor: pointer; flex-shrink: 0;
-    }
+    .clock-box { font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: 0.02em; }
+    .clock-lead { color: var(--red); }
+    .clock-rest { color: var(--text); }
 
-    section { padding: 56px 0 0; }
+    .sound-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(255,255,255,0.1); border: 1px solid var(--border);
+      color: var(--text); padding: 6px 13px; border-radius: 999px; cursor: pointer; font-size: 0.84rem;
+    }
+    .bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+    .bars i {
+      display: block; width: 2px; height: 4px; background: currentColor; border-radius: 2px;
+      transition: height 0.2s ease;
+    }
+    .sound-btn.active .bars i:nth-child(1) { height: 11px; }
+    .sound-btn.active .bars i:nth-child(2) { height: 6px; }
+    .sound-btn.active .bars i:nth-child(3) { height: 12px; }
+
+    section { padding: 54px 0 0; }
     .section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px; }
     h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.9rem; letter-spacing: -0.035em; }
     .link-muted { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
 
-    .project-card { margin-bottom: 32px; }
+    .project-card { margin-bottom: 30px; }
     .thumb {
       border-radius: 18px; overflow: hidden; border: 1px solid var(--border);
-      background: linear-gradient(145deg, #0d1424, #070a12); aspect-ratio: 16 / 10;
+      background: linear-gradient(145deg, #0d1629, #060911); aspect-ratio: 16 / 10;
       display: flex; align-items: center; justify-content: center; padding: 20px;
     }
     .thumb-light {
-      background: radial-gradient(circle at top, #ffffff, #e8e2d5);
+      background: radial-gradient(circle at top, #ffffff, #e6e0d4);
       color: #121316; text-align: center; flex-direction: column;
     }
-    .project-title { display: flex; justify-content: space-between; margin-top: 12px; font-size: 1.35rem; font-weight: 600; }
-    .project-meta { color: var(--muted); font-size: 0.95rem; margin-top: 2px; }
+    .project-title { display: flex; justify-content: space-between; margin-top: 12px; font-size: 1.32rem; font-weight: 600; }
+    .project-meta { color: var(--muted); font-size: 0.94rem; margin-top: 2px; }
 
-    .about p { color: #d6dce8; font-size: 1.15rem; margin-bottom: 16px; }
-    .about a { color: var(--text); text-underline-offset: 4px; }
+    .about p { color: #d6dce8; font-size: 1.12rem; margin-bottom: 14px; }
 
     .service-item { border-top: 1px solid var(--border); }
     .service-item:last-child { border-bottom: 1px solid var(--border); }
     .service-trigger {
       width: 100%; background: none; border: none; color: var(--text);
       display: flex; justify-content: space-between; align-items: center;
-      padding: 20px 0; font-size: 1.35rem; cursor: pointer; text-align: left;
+      padding: 19px 0; font-size: 1.3rem; cursor: pointer; text-align: left;
     }
-    .service-num { color: var(--muted); font-size: 0.95rem; margin-right: 12px; font-variant-numeric: tabular-nums; }
-    .service-body { display: none; padding-bottom: 20px; color: var(--muted); }
+    .service-num { color: var(--muted); font-size: 0.92rem; margin-right: 12px; font-variant-numeric: tabular-nums; }
+    .service-body { display: none; padding-bottom: 18px; color: var(--muted); }
     .service-item.open .service-body { display: block; }
 
-    footer { padding: 64px 0 40px; }
+    footer { padding: 60px 0 40px; }
     .big-cta {
       display: inline-block; font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2rem, 8vw, 2.8rem); font-weight: 700; letter-spacing: -0.03em;
+      font-size: clamp(2rem, 8vw, 2.7rem); font-weight: 700; letter-spacing: -0.03em;
       color: var(--text); text-decoration: none; margin-bottom: 20px;
     }
-    .contact-list a { color: #d6dce8; text-decoration: none; font-size: 1.1rem; display: inline-block; margin-bottom: 20px; }
-    .socials { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 28px; }
-    .socials a { color: var(--muted); text-decoration: none; }
+    .contact-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-bottom: 26px;
+    }
+    .contact-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: #e8eef9; text-decoration: none; font-size: 1rem;
+      padding: 10px 14px; border-radius: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .contact-chip svg { width: 17px; height: 17px; fill: currentColor; flex-shrink: 0; }
     .foot-bottom {
-      display: flex; justify-content: space-between; color: var(--muted);
-      font-size: 0.85rem; border-top: 1px solid var(--border); padding-top: 18px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); padding-top: 18px;
     }
   </style>
 </head>
 <body>
+  <div class="flat-ticker" aria-label="Developer highlight">
+    <div class="flat-track">
+      <span class="flat-item">
+        <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
+        Developer : Ayaan Assad
+      </span>
+      <span class="flat-item">
+        <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
+        Developer : Ayaan Assad
+      </span>
+      <span class="flat-item">
+        <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
+        Developer : Ayaan Assad
+      </span>
+      <span class="flat-item">
+        <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
+        Developer : Ayaan Assad
+      </span>
+    </div>
+  </div>
+
   <header id="top">
     <div class="container nav">
       <div class="logo">AA</div>
@@ -176,24 +229,15 @@
       </div>
 
       <div class="banner">
-        <div class="stars"></div>
-        <svg viewBox="0 0 600 260" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="m1" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0%" stop-color="#1b355c"/>
-              <stop offset="100%" stop-color="#070c17"/>
-            </linearGradient>
-          </defs>
-          <path d="M0,260 L0,170 L105,98 L205,155 L305,62 L415,148 L520,88 L600,158 L600,260 Z" fill="url(#m1)"/>
-          <path d="M0,260 L135,148 L265,196 L390,124 L600,212 L600,260 Z" fill="#050811"/>
-          <circle cx="305" cy="146" r="4.5" fill="#fff"/>
-        </svg>
+        <canvas id="scene"></canvas>
         <div class="banner-bar">
-          <div class="clock-wrap">
-            <span id="clockLead" class="clock-lead">-</span><span id="clockRest" class="clock-rest">--:--AM</span>
-            <span id="tempLabel" class="temp-pill">• --°C</span>
+          <div class="clock-box">
+            <span id="clockLead" class="clock-lead">7</span><span id="clockRest" class="clock-rest">:06PM</span>
           </div>
-          <button class="sound-btn" id="soundBtn">Sound off</button>
+          <button class="sound-btn" id="soundBtn" type="button">
+            <span class="bars"><i></i><i></i><i></i></span>
+            <span id="soundLabel">Sound off</span>
+          </button>
         </div>
       </div>
     </div>
@@ -215,7 +259,7 @@
 
       <article class="project-card">
         <div class="thumb">
-          <div style="width:100%;background:rgba(4,6,11,0.85);border:1px solid var(--border);border-radius:12px;padding:16px;font-family:ui-monospace,monospace;font-size:0.85rem;color:#93c5fd;">
+          <div style="width:100%;background:rgba(4,6,11,0.88);border:1px solid var(--border);border-radius:12px;padding:16px;font-family:ui-monospace,monospace;font-size:0.85rem;color:#93c5fd;">
             const app = createApp({ mode: "production" });
           </div>
         </div>
@@ -235,19 +279,19 @@
       <h2>Services</h2>
       <div style="margin-top:14px;">
         <div class="service-item open">
-          <button class="service-trigger"><span><span class="service-num">01</span>Websites</span><span>−</span></button>
+          <button class="service-trigger" type="button"><span><span class="service-num">01</span>Websites</span><span>−</span></button>
           <div class="service-body">Fast, responsive websites and portfolios.</div>
         </div>
         <div class="service-item">
-          <button class="service-trigger"><span><span class="service-num">02</span>Mobile apps</span><span>+</span></button>
+          <button class="service-trigger" type="button"><span><span class="service-num">02</span>Mobile apps</span><span>+</span></button>
           <div class="service-body">Cross-platform apps built for everyday use.</div>
         </div>
         <div class="service-item">
-          <button class="service-trigger"><span><span class="service-num">03</span>UI &amp; systems</span><span>+</span></button>
+          <button class="service-trigger" type="button"><span><span class="service-num">03</span>UI &amp; systems</span><span>+</span></button>
           <div class="service-body">Clean component libraries and product interfaces.</div>
         </div>
         <div class="service-item">
-          <button class="service-trigger"><span><span class="service-num">04</span>Support</span><span>+</span></button>
+          <button class="service-trigger" type="button"><span><span class="service-num">04</span>Support</span><span>+</span></button>
           <div class="service-body">Ongoing updates, fixes, and optimization.</div>
         </div>
       </div>
@@ -255,10 +299,15 @@
 
     <footer id="contact">
       <a class="big-cta" href="mailto:Sugarrdaddyyy111@gmail.com">Let's work together ↗</a>
-      <div class="contact-list"><a href="mailto:Sugarrdaddyyy111@gmail.com">Sugarrdaddyyy111@gmail.com</a></div>
-      <div class="socials">
-        <a href="https://instagram.com/sugarrdadddyyy111" target="_blank" rel="noreferrer">Instagram ↗</a>
-        <a href="#top">GitHub ↗</a>
+      <div class="contact-row">
+        <a class="contact-chip" href="https://instagram.com/sugarrdadddyyy111" target="_blank" rel="noreferrer">
+          <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
+          Sugarrdadddyyy111
+        </a>
+        <a class="contact-chip" href="mailto:Sugarrdaddyyy111@gmail.com">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
+          Sugarrdaddyyy111@gmail.com
+        </a>
       </div>
       <div class="foot-bottom">
         <span>Developer: Ayaan Assad</span>
@@ -270,8 +319,6 @@
   <script>
     const clockLead = document.getElementById('clockLead');
     const clockRest = document.getElementById('clockRest');
-    const tempLabel = document.getElementById('tempLabel');
-
     const updateClock = () => {
       const parts = new Intl.DateTimeFormat('en-US', {
         timeZone: 'Asia/Kolkata',
@@ -279,54 +326,115 @@
         minute: '2-digit',
         hour12: true
       }).formatToParts(new Date());
-
       const hour = parts.find((p) => p.type === 'hour')?.value || '1';
       const minute = parts.find((p) => p.type === 'minute')?.value || '00';
       const period = (parts.find((p) => p.type === 'dayPeriod')?.value || 'PM').toUpperCase();
-
       clockLead.textContent = hour[0];
       clockRest.textContent = `${hour.slice(1)}:${minute}${period}`;
     };
     updateClock();
     setInterval(updateClock, 1000);
 
-    fetch('https://api.open-meteo.com/v1/forecast?latitude=33.89&longitude=75.11&current=temperature_2m')
-      .then((r) => r.json())
-      .then((d) => {
-        const temp = d?.current?.temperature_2m;
-        if (typeof temp === 'number') {
-          tempLabel.textContent = `• ${Math.round(temp)}°C`;
-        }
-      })
-      .catch(() => {});
+    const canvas = document.getElementById('scene');
+    const ctx = canvas.getContext('2d');
+    const stars = Array.from({ length: 42 }, (_, i) => ({
+      x: ((i * 73) % 100) / 100,
+      y: ((i * 41) % 62) / 100,
+      r: (i % 3 === 0) ? 1.5 : 0.9,
+      phase: i * 0.6
+    }));
+    let meteor = { x: 0.78, y: 0.14, active: false, t: 0 };
+
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    function drawScene(time) {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      const sky = ctx.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, '#07142b');
+      sky.addColorStop(0.55, '#0b1f3f');
+      sky.addColorStop(1, '#040812');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
+
+      const glow = ctx.createRadialGradient(w * 0.52, h * 0.28, 10, w * 0.52, h * 0.28, w * 0.55);
+      glow.addColorStop(0, 'rgba(130, 196, 255, 0.35)');
+      glow.addColorStop(1, 'rgba(130, 196, 255, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, w, h);
+
+      for (const s of stars) {
+        const alpha = 0.35 + 0.65 * Math.abs(Math.sin(time * 0.0015 + s.phase));
+        ctx.fillStyle = `rgba(225, 240, 255, ${alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (!meteor.active && (time % 4200) < 40) {
+        meteor = { x: 0.86, y: 0.12, active: true, t: 0 };
+      }
+      if (meteor.active) {
+        meteor.t += 0.025;
+        const mx = (meteor.x - meteor.t * 0.26) * w;
+        const my = (meteor.y + meteor.t * 0.16) * h;
+        const grad = ctx.createLinearGradient(mx, my, mx + 52, my - 32);
+        grad.addColorStop(0, 'rgba(255,255,255,0.95)');
+        grad.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(mx, my);
+        ctx.lineTo(mx + 52, my - 32);
+        ctx.stroke();
+        if (meteor.t > 1) meteor.active = false;
+      }
+
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      ctx.lineTo(0, h * 0.66);
+      ctx.lineTo(w * 0.16, h * 0.43);
+      ctx.lineTo(w * 0.30, h * 0.57);
+      ctx.lineTo(w * 0.51, h * 0.27);
+      ctx.lineTo(w * 0.70, h * 0.53);
+      ctx.lineTo(w * 0.85, h * 0.38);
+      ctx.lineTo(w, h * 0.58);
+      ctx.lineTo(w, h);
+      ctx.closePath();
+      const mGrad = ctx.createLinearGradient(0, h * 0.27, 0, h);
+      mGrad.addColorStop(0, '#4f7fb0');
+      mGrad.addColorStop(0.45, '#193154');
+      mGrad.addColorStop(1, '#050a14');
+      ctx.fillStyle = mGrad;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      ctx.lineTo(0, h * 0.76);
+      ctx.lineTo(w * 0.24, h * 0.58);
+      ctx.lineTo(w * 0.50, h * 0.72);
+      ctx.lineTo(w * 0.76, h * 0.54);
+      ctx.lineTo(w, h * 0.75);
+      ctx.lineTo(w, h);
+      ctx.closePath();
+      ctx.fillStyle = '#060c18';
+      ctx.fill();
+
+      requestAnimationFrame(drawScene);
+    }
+    requestAnimationFrame(drawScene);
 
     document.querySelectorAll('.service-trigger').forEach((btn) => {
       btn.addEventListener('click', () => {
         const item = btn.parentElement;
-        const open = item.classList.toggle('open');
-        btn.lastElementChild.textContent = open ? '−' : '+';
-      });
-    });
-
-    let ctx, osc, gain, playing = false;
-    const soundBtn = document.getElementById('soundBtn');
-    soundBtn.addEventListener('click', () => {
-      if (!playing) {
-        ctx = new (window.AudioContext || window.webkitAudioContext)();
-        osc = ctx.createOscillator();
-        gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.value = 110;
-        gain.gain.value = 0.02;
-        osc.connect(gain).connect(ctx.destination);
-        osc.start();
-        playing = true;
-        soundBtn.textContent = 'Sound on';
-      } else {
-        osc.stop(); ctx.close(); playing = false;
-        soundBtn.textContent = 'Sound off';
-      }
-    });
-  </script>
-</body>
-</html>
+        const open = item.classList.to

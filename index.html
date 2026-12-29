@@ -30,28 +30,45 @@
     }
 
     .flat-ticker {
-      background: #070b14;
-      border-bottom: 1px solid var(--border);
+      position: relative;
+      background: linear-gradient(90deg, #060a14, #0d1629 50%, #060a14);
+      border-bottom: 1px solid rgba(78, 161, 255, 0.24);
       overflow: hidden;
       white-space: nowrap;
-      padding: 9px 0;
+      padding: 10px 0;
     }
+    .flat-ticker::before,
+    .flat-ticker::after {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; width: 32px; z-index: 2; pointer-events: none;
+    }
+    .flat-ticker::before { left: 0; background: linear-gradient(90deg, #060a14, transparent); }
+    .flat-ticker::after { right: 0; background: linear-gradient(270deg, #060a14, transparent); }
     .flat-track {
       display: inline-flex;
-      gap: 36px;
-      animation: slideTicker 18s linear infinite;
+      gap: 28px;
+      animation: slideTicker 16s linear infinite;
     }
     .flat-item {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.82rem;
-      letter-spacing: 0.04em;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #dbe6f8;
-      font-weight: 500;
+      color: #eef4ff;
+      font-weight: 600;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
     }
-    .flat-item svg { width: 15px; height: 15px; fill: currentColor; }
+    .flat-item .live-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--red); box-shadow: 0 0 8px var(--red);
+    }
+    .flat-item svg { width: 14px; height: 14px; fill: currentColor; }
     @keyframes slideTicker {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
@@ -62,7 +79,7 @@
     header {
       position: sticky; top: 0; z-index: 20;
       backdrop-filter: blur(14px);
-      background: rgba(3, 5, 10, 0.82);
+      background: rgba(3, 5, 10, 0.84);
       border-bottom: 1px solid var(--border);
     }
     .nav { display: flex; align-items: center; justify-content: space-between; height: 62px; }
@@ -89,7 +106,7 @@
       font-size: clamp(2.9rem, 12vw, 4.3rem);
       line-height: 0.95; letter-spacing: -0.045em; font-weight: 700;
     }
-    .subtitle { color: var(--muted); margin-top: 16px; font-size: 1.15rem; }
+    .subtitle { color: var(--muted); margin-top: 16px; font-size: 1.12rem; }
     .subtitle strong { color: var(--text); font-weight: 600; }
     .cta-row { display: flex; gap: 12px; justify-content: center; margin-top: 24px; flex-wrap: wrap; }
     .btn-primary {
@@ -103,90 +120,59 @@
 
     .banner {
       position: relative; margin-top: 26px; border-radius: 20px; overflow: hidden;
-      border: 1px solid rgba(125, 190, 255, 0.25); min-height: 255px;
+      border: 1px solid rgba(125, 190, 255, 0.25); min-height: 270px;
       background:
-        radial-gradient(circle at 50% 35%, rgba(78, 161, 255, 0.22), transparent 65%),
-        linear-gradient(180deg, #071226 0%, #040812 100%);
+        radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.14), transparent 62%),
+        linear-gradient(180deg, #0b1322 0%, #050811 100%);
       display: flex; flex-direction: column; justify-content: space-between;
     }
     .map-stage {
-      position: relative;
       flex: 1;
       display: grid;
       place-items: center;
-      padding: 18px 14px 6px;
+      padding: 18px 16px 8px;
     }
-    .map-card {
-      position: relative;
+    .map-img {
       width: min(100%, 360px);
-      aspect-ratio: 4 / 3;
-      display: grid;
-      place-items: center;
+      max-height: 215px;
+      object-fit: contain;
+      border-radius: 14px;
+      filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.65));
     }
-    .map-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.65));
-    }
-    .kashmir-badge {
-      position: relative;
-      z-index: 2;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 6px 12px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.94);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-      font-family: Georgia, 'Times New Roman', serif;
-      font-weight: 700;
-      font-size: clamp(1.05rem, 4.4vw, 1.45rem);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-    .k-red { color: var(--red); }
-    .k-black { color: #0b0d12; }
-    .chinar-leaf {
-      width: 22px;
-      height: 22px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 1px;
-    }
-    .chinar-leaf svg { width: 100%; height: 100%; }
 
     .banner-bar {
       position: relative; z-index: 2; width: 100%;
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       padding: 13px 16px;
-      background: linear-gradient(180deg, transparent, rgba(3, 5, 10, 0.95));
-      font-size: 0.92rem; font-variant-numeric: tabular-nums;
+      background: linear-gradient(180deg, transparent, rgba(3, 5, 10, 0.96));
+      font-size: 0.95rem; font-variant-numeric: tabular-nums;
     }
     .clock-box { font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: 0.02em; }
     .clock-lead { color: var(--red); }
     .clock-rest { color: var(--text); }
 
     .sound-btn {
-      display: inline-flex; align-items: center; gap: 7px;
-      background: rgba(255,255,255,0.1); border: 1px solid var(--border);
-      color: var(--text); padding: 6px 13px; border-radius: 999px; cursor: pointer; font-size: 0.84rem;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.12); border: 1px solid var(--border);
+      color: var(--text); padding: 7px 14px; border-radius: 999px; cursor: pointer; font-size: 0.85rem;
     }
     .bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
     .bars i {
       display: block; width: 2px; height: 4px; background: currentColor; border-radius: 2px;
-      transition: height 0.2s ease;
+      transition: height 0.18s ease;
+    }
+    .sound-btn.active {
+      border-color: rgba(78, 161, 255, 0.65);
+      background: rgba(78, 161, 255, 0.18);
     }
     .sound-btn.active .bars i:nth-child(1) { height: 11px; }
     .sound-btn.active .bars i:nth-child(2) { height: 6px; }
     .sound-btn.active .bars i:nth-child(3) { height: 12px; }
 
     section { padding: 54px 0 0; }
-    .section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px; }
-    h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.9rem; letter-spacing: -0.035em; }
-    .link-muted { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 20px; }
+    h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.85rem; letter-spacing: -0.035em; }
+    .link-muted { color: var(--muted); text-decoration: none; font-size: 0.92rem; white-space: nowrap; }
 
     .project-card { margin-bottom: 30px; }
     .thumb {
@@ -239,21 +225,20 @@
 <body>
   <div class="flat-ticker" aria-label="Developer highlight">
     <div class="flat-track">
+      <span class="flat-item"><span class="live-dot"></span> Developer : Ayaan Assad</span>
       <span class="flat-item">
         <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
-        Developer : Ayaan Assad
+        @sugarrdadddyyy111
       </span>
+      <span class="flat-item"><span class="live-dot"></span> Developer : Ayaan Assad</span>
       <span class="flat-item">
         <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
-        Developer : Ayaan Assad
+        @sugarrdadddyyy111
       </span>
+      <span class="flat-item"><span class="live-dot"></span> Developer : Ayaan Assad</span>
       <span class="flat-item">
         <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
-        Developer : Ayaan Assad
-      </span>
-      <span class="flat-item">
-        <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
-        Developer : Ayaan Assad
+        @sugarrdadddyyy111
       </span>
     </div>
   </div>
@@ -272,7 +257,7 @@
     <div class="hero">
       <div class="status"><span class="dot"></span> Available for work</div>
       <h1>Ayaan<br />Assad</h1>
-      <p class="subtitle">Developer &amp; builder<br />of <strong>BrandName</strong></p>
+      <p class="subtitle">Developer &amp; builder <strong>from Kashmir</strong></p>
       <div class="cta-row">
         <a class="btn-primary" href="#work">View my work ↓</a>
         <a class="btn-secondary" href="#about">About me</a>
@@ -280,34 +265,11 @@
 
       <div class="banner">
         <div class="map-stage">
-          <div class="map-card">
-            <svg class="map-svg" viewBox="0 0 400 300" aria-label="Kashmir map">
-              <path
-                d="M42 98 L65 82 L94 87 L116 62 L144 58 L173 41 L202 48 L227 36 L256 54 L286 76 L316 86 L342 104 L362 132 L354 156 L368 179 L346 205 L319 216 L296 244 L268 253 L236 240 L205 256 L176 249 L144 263 L112 246 L94 218 L68 202 L58 174 L38 148 L48 122 Z"
-                fill="#0b1322"
-                stroke="rgba(255,255,255,0.28)"
-                stroke-width="2.5"
-                stroke-linejoin="round"
-              />
-            </svg>
-            <div class="kashmir-badge">
-              <span class="k-red">K</span>
-              <span class="chinar-leaf" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path
-                    fill="#d93829"
-                    d="M12 2l2.2 5.4L19 5.5l-1.5 5.3L22 12l-4.2 2.4L19 19l-5-1.5L12 22l-2-4.5L5 19l1.2-4.6L2 12l4.5-1.2L5 5.5l4.8 1.9L12 2z"
-                  />
-                </svg>
-              </span>
-              <span class="k-black">SHMIR</span>
-            </div>
-          </div>
+          <img class="map-img" src="./kashmir.png?v=4" alt="Kashmir Chinar emblem" />
         </div>
-
         <div class="banner-bar">
           <div class="clock-box">
-            <span id="clockLead" class="clock-lead">7</span><span id="clockRest" class="clock-rest">:17PM</span>
+            <span id="clockLead" class="clock-lead">7</span><span id="clockRest" class="clock-rest">:27:00PM</span>
           </div>
           <button class="sound-btn" id="soundBtn" type="button">
             <span class="bars"><i></i><i></i><i></i></span>
@@ -320,7 +282,7 @@
     <section id="work">
       <div class="section-head">
         <h2>Selected work</h2>
-        <a class="link-muted" href="#contact">All projects (2) ↗</a>
+        <a class="link-muted" href="#contact">Projects (2) ↗</a>
       </div>
 
       <article class="project-card">
@@ -395,20 +357,34 @@
     const clockLead = document.getElementById('clockLead');
     const clockRest = document.getElementById('clockRest');
     const updateClock = () => {
-      const parts = new Intl.DateTimeFormat('en-US', {
-        timeZone: 'Asia/Kolkata',
-        hour: 'numeric',
-        minute: '2-digit',
-        hour12: true
-      }).formatToParts(new Date());
-      const hour = parts.find((p) => p.type === 'hour')?.value || '1';
-      const minute = parts.find((p) => p.type === 'minute')?.value || '00';
-      const period = (parts.find((p) => p.type === 'dayPeriod')?.value || 'PM').toUpperCase();
-      clockLead.textContent = hour[0];
-      clockRest.textContent = `${hour.slice(1)}:${minute}${period}`;
+      try {
+        const parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Kolkata',
+          hour: 'numeric',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: true
+        }).formatToParts(new Date());
+        const hour = parts.find((p) => p.type === 'hour')?.value || '1';
+        const minute = parts.find((p) => p.type === 'minute')?.value || '00';
+        const second = parts.find((p) => p.type === 'second')?.value || '00';
+        const period = (parts.find((p) => p.type === 'dayPeriod')?.value || 'PM').toUpperCase();
+        clockLead.textContent = hour[0];
+        clockRest.textContent = `${hour.slice(1)}:${minute}:${second}${period}`;
+      } catch {
+        const now = new Date();
+        let h = now.getHours();
+        const period = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        const m = String(now.getMinutes()).padStart(2, '0');
+        const s = String(now.getSeconds()).padStart(2, '0');
+        const hs = String(h);
+        clockLead.textContent = hs[0];
+        clockRest.textContent = `${hs.slice(1)}:${m}:${s}${period}`;
+      }
     };
     updateClock();
-    setInterval(updateClock, 1000);
+    setInterval(updateClock, 500);
 
     document.querySelectorAll('.service-trigger').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -418,24 +394,53 @@
       });
     });
 
-    let audioCtx, oscA, oscB, masterGain, playing = false;
+    let audioCtx = null, oscA = null, oscB = null, masterGain = null, playing = false;
     const soundBtn = document.getElementById('soundBtn');
     const soundLabel = document.getElementById('soundLabel');
 
     soundBtn.addEventListener('click', async () => {
-      if (!playing) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') await audioCtx.resume();
-        masterGain = audioCtx.createGain();
-        masterGain.gain.value = 0.05;
+      try {
+        if (!playing) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === 'suspended') await audioCtx.resume();
 
-        oscA = audioCtx.createOscillator();
-        oscB = audioCtx.createOscillator();
-        oscA.type = 'sine';
-        oscB.type = 'triangle';
-        oscA.frequency.value = 110;
-        oscB.frequency.value = 164.81;
+          masterGain = audioCtx.createGain();
+          masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+          masterGain.gain.exponentialRampToValueAtTime(0.11, audioCtx.currentTime + 0.15);
 
-        oscA.connect(masterGain);
-        oscB.connect(masterGain);
-  
+          oscA = audioCtx.createOscillator();
+          oscB = audioCtx.createOscillator();
+          oscA.type = 'sine';
+          oscB.type = 'triangle';
+          oscA.frequency.value = 130.81;
+          oscB.frequency.value = 196.0;
+
+          oscA.connect(masterGain);
+          oscB.connect(masterGain);
+          masterGain.connect(audioCtx.destination);
+          oscA.start();
+          oscB.start();
+
+          playing = true;
+          soundBtn.classList.add('active');
+          soundLabel.textContent = 'Sound on';
+        } else {
+          if (masterGain && audioCtx) {
+            masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.04);
+          }
+          setTimeout(() => {
+            try { oscA?.stop(); oscB?.stop(); } catch {}
+            oscA = null; oscB = null;
+          }, 120);
+          playing = false;
+          soundBtn.classList.remove('active');
+          soundLabel.textContent = 'Sound off';
+        }
+      } catch {
+        soundLabel.textContent = 'Tap again';
+      }
+    });
+  </script>
+</body>
+</html>

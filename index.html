@@ -65,7 +65,7 @@
     border-block: 1px solid var(--line); padding: 14px 0;
   }
   .marquee.hot { background: var(--red); border-color: var(--red); color: #0a0a0b; }
-  .mq { display: inline-flex; animation: mq 9s linear infinite; }
+  .mq { display: inline-flex; animation: mq 12s linear infinite; }
   .mq.rev { animation-direction: reverse; }
   .mq span {
     font-family: 'Anton', sans-serif; font-size: 1.6rem; letter-spacing: 0.04em;
@@ -76,19 +76,12 @@
   @keyframes mq { to { transform: translateX(-50%); } }
 
   /* Hero */
-  .hero { position: relative; padding-top: 18px; text-align: center; }
-  .avail {
-    display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem;
-    border: 1px solid var(--line); padding: 7px 14px; border-radius: 999px; background: var(--glass);
-  }
-  .pulse {
-    display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--red);
-    animation: pulse 1.6s infinite;
-  }
-  @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(255, 45, 61, 0.6); }
-    70% { box-shadow: 0 0 0 10px rgba(255, 45, 61, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(255, 45, 61, 0); }
+  .hero { position: relative; padding-top: 0; text-align: center; }
+  .hero-top { height: 50px; display: flex; align-items: center; justify-content: center; }
+  .role-tag {
+    font-family: 'Anton', sans-serif; text-transform: uppercase; letter-spacing: 0.3em;
+    font-size: 0.95rem; color: var(--red);
+    border: 1px solid rgba(255, 45, 61, 0.4); padding: 6px 16px; border-radius: 999px;
   }
   .big-name {
     position: absolute; left: 0; right: 0; top: 66px; z-index: 0;
@@ -98,7 +91,7 @@
   .big-name .solid { display: block; }
   .big-name .outline { display: block; color: transparent; -webkit-text-stroke: 1.5px rgba(245, 243, 238, 0.5); }
 
-  .stage { position: relative; height: 470px; margin-top: 150px; }
+  .stage { position: relative; height: 470px; margin-top: 160px; }
   .photo-wrap {
     position: absolute; left: 50%; bottom: 0; z-index: 2;
     width: min(300px, 80vw); transform: translate(-50%, 0);
@@ -140,24 +133,26 @@
   .reveal.in { opacity: 1; transform: none; }
   .d1 { transition-delay: 0.12s; }
   .d2 { transition-delay: 0.24s; }
-  .d3 { transition-delay: 0.36s; }
 
-  /* Stats */
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 50px; }
-  .stat {
-    border: 1px solid var(--line); border-radius: 18px; padding: 18px 8px;
-    text-align: center; background: var(--glass);
-  }
-  .stat b { display: block; font-family: 'Anton', sans-serif; font-weight: 400; font-size: 2.6rem; line-height: 1; }
-  .stat small { color: var(--muted); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; }
-
-  /* Sections */
-  section { padding: 80px 0 0; scroll-margin-top: 80px; position: relative; z-index: 1; }
+  /* Kicker */
   .kicker {
     font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red);
     display: flex; align-items: center; gap: 10px;
   }
   .kicker::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  /* Skills */
+  .skills-sec { padding: 60px 0 0; }
+  .skills-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+  .skill {
+    border: 1px solid var(--line); border-radius: 18px; padding: 20px 8px;
+    text-align: center; background: var(--glass);
+  }
+  .skill b { display: block; font-family: 'Anton', sans-serif; font-weight: 400; font-size: 2.4rem; text-transform: uppercase; line-height: 1; }
+  .skill small { color: var(--muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; }
+
+  /* Sections */
+  section { padding: 80px 0 0; scroll-margin-top: 80px; position: relative; z-index: 1; }
   h2 {
     font-family: 'Anton', sans-serif; font-weight: 400; text-transform: uppercase;
     font-size: clamp(2.6rem, 12vw, 3.8rem); line-height: 0.95; margin: 14px 0 22px;
@@ -180,6 +175,15 @@
   }
   .work h3 { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 2rem; text-transform: uppercase; margin-top: 14px; }
   .work p { color: var(--muted); font-size: 0.92rem; margin-top: 6px; }
+  .pulse {
+    display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--red);
+    animation: pulse 1.6s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 45, 61, 0.6); }
+    70% { box-shadow: 0 0 0 10px rgba(255, 45, 61, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 45, 61, 0); }
+  }
 
   .lede {
     font-family: 'Anton', sans-serif; font-weight: 400; text-transform: uppercase;
@@ -187,11 +191,6 @@
   }
   .lede em { font-style: normal; color: var(--red); }
   .body-txt { color: #bdbab3; font-size: 0.98rem; margin-top: 16px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-  .chips span {
-    border: 1px solid var(--line); padding: 7px 14px; border-radius: 999px;
-    font-size: 0.84rem; background: var(--glass);
-  }
 
   .svc {
     display: flex; justify-content: space-between; align-items: center; gap: 12px;
@@ -209,16 +208,35 @@
     border: 1px solid var(--line); padding: 6px 11px; border-radius: 999px; color: var(--muted);
   }
 
+  /* Contact */
   .big {
     display: inline-block; font-family: 'Anton', sans-serif; font-weight: 400;
     text-transform: uppercase; font-size: clamp(2.6rem, 14vw, 4.4rem); line-height: 0.95;
   }
   .big em { font-style: normal; color: var(--red); }
+  .crow {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 1rem;
+  }
+  .crow:first-of-type { border-top: 1px solid var(--line); margin-top: 26px; }
+  .ico {
+    width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line);
+    background: var(--glass); display: grid; place-items: center; flex-shrink: 0; color: var(--red);
+  }
+  .ico svg { width: 18px; height: 18px; fill: currentColor; }
+  .crow span.t { word-break: break-all; }
+  .crow:hover { color: var(--red); }
+
+  .closing {
+    font-family: 'Anton', sans-serif; font-weight: 400; text-transform: uppercase;
+    font-size: clamp(2.2rem, 10vw, 3.2rem); line-height: 1; margin-top: 70px;
+  }
+  .closing em { font-style: normal; color: var(--red); }
 
   .foot {
     display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
     color: var(--muted); font-size: 0.8rem;
-    margin-top: 70px; border-top: 1px solid var(--line); padding-top: 16px;
+    margin-top: 40px; border-top: 1px solid var(--line); padding-top: 16px;
   }
 
   /* Bottom nav */
@@ -235,6 +253,29 @@
     white-space: nowrap; transition: background 0.3s, color 0.3s;
   }
   .bnav a.active { background: var(--red); color: #fff; }
+
+  /* Desktop */
+  @media (min-width: 900px) {
+    .wrap { max-width: 1040px; }
+    .nav .wrap { height: 72px; }
+    .hero-top { height: 60px; }
+    .big-name { top: 80px; font-size: clamp(7rem, 15vw, 11rem); }
+    .stage { height: 620px; margin-top: 230px; }
+    .photo-wrap { width: 420px; }
+    .g1 { left: 6%; }
+    .g4 { right: 6%; }
+    .g3 { left: 10%; }
+    .g2 { right: 6%; }
+    .skills-row { gap: 16px; }
+    .skill b { font-size: 3.6rem; }
+    .lede { font-size: 2.6rem; }
+    .body-txt { font-size: 1.05rem; max-width: 640px; }
+    h2 { font-size: 5rem; }
+    .big { font-size: 6rem; }
+    .svc h3 { font-size: 2.2rem; }
+    .closing { font-size: 4.5rem; }
+    .work h3 { font-size: 2.8rem; }
+  }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -257,15 +298,15 @@
 
 <div class="marquee">
   <div class="mq">
-    <span>Developer <i>✦</i> Builder <i>✦</i> Kashmir <i>✦</i> Available for work <i>✦</i></span>
-    <span>Developer <i>✦</i> Builder <i>✦</i> Kashmir <i>✦</i> Available for work <i>✦</i></span>
+    <span>Developer <i>✦</i> Java <i>✦</i> C <i>✦</i> HTML <i>✦</i> Web &amp; apps <i>✦</i></span>
+    <span>Developer <i>✦</i> Java <i>✦</i> C <i>✦</i> HTML <i>✦</i> Web &amp; apps <i>✦</i></span>
   </div>
 </div>
 
 <main class="wrap">
 
   <section id="home" class="hero" style="padding-top:0">
-    <div class="avail"><span class="pulse"></span> Available for work</div>
+    <div class="hero-top"><span class="role-tag">Developer</span></div>
 
     <div class="big-name" aria-hidden="true">
       <span class="solid">Ayaan</span>
@@ -276,24 +317,27 @@
       <div class="photo-wrap" id="photoWrap">
         <img class="photo" src="./me.png" alt="Ayaan Assad">
       </div>
-      <div class="glass g1"><b>Developer</b><small>From Kashmir</small></div>
-      <div class="glass g2"><b>Open to work</b><small>Freelance &amp; collab</small></div>
-      <div class="glass g3"><b>Kashmir, India</b><small id="clock">--:--:--</small></div>
-      <div class="glass g4"><b>21 years</b><small>BA Political Science</small></div>
+      <div class="glass g1"><b>Developer</b><small>Web &amp; apps</small></div>
+      <div class="glass g2"><b>Coding</b><small>Java · C · HTML</small></div>
+      <div class="glass g3"><b>India</b><small id="clock">--:--:--</small></div>
+      <div class="glass g4"><b>Build</b><small>Projects coming soon</small></div>
     </div>
 
-    <p class="tagline">Developer from Kashmir, building for the web.</p>
+    <p class="tagline">Building websites and apps, one project at a time.</p>
     <div class="btns">
       <a class="btn btn-red magnet" href="#work">View my work ↓</a>
       <a class="btn btn-line magnet" href="#about">About me</a>
     </div>
   </section>
 
-  <div class="stats reveal">
-    <div class="stat"><b data-count="21">0</b><small>Years old</small></div>
-    <div class="stat"><b data-count="3">0</b><small>Languages</small></div>
-    <div class="stat"><b>∞</b><small>Ideas</small></div>
-  </div>
+  <section class="skills-sec">
+    <div class="kicker reveal">Coding skills</div>
+    <div class="skills-row">
+      <div class="skill reveal"><b>Java</b><small>Programming</small></div>
+      <div class="skill reveal d1"><b>C</b><small>Programming</small></div>
+      <div class="skill reveal d2"><b>HTML</b><small>Web structure</small></div>
+    </div>
+  </section>
 
   <section id="work">
     <div class="kicker reveal">01 — Work</div>
@@ -309,20 +353,16 @@
 
   <div class="marquee hot" style="margin-top:80px">
     <div class="mq rev">
-      <span>Open to work <i>✦</i> Freelance <i>✦</i> Projects soon <i>✦</i> Let's build <i>✦</i></span>
-      <span>Open to work <i>✦</i> Freelance <i>✦</i> Projects soon <i>✦</i> Let's build <i>✦</i></span>
+      <span>Let's build <i>✦</i> Projects soon <i>✦</i> Web <i>✦</i> Apps <i>✦</i></span>
+      <span>Let's build <i>✦</i> Projects soon <i>✦</i> Web <i>✦</i> Apps <i>✦</i></span>
     </div>
   </div>
 
   <section id="about">
     <div class="kicker reveal">02 — About</div>
     <h2 class="reveal">About <em>me</em></h2>
-    <p class="lede reveal">I'm Ayaan Assad, 21, a <em>developer</em> from Kashmir.</p>
-    <p class="body-txt reveal d1">I'm pursuing my BA in Political Science while teaching myself to build things for the web. I enjoy turning rough ideas into clean, working projects.</p>
-    <p class="body-txt reveal d2">Every line of code is a step toward something bigger. I'm always learning and always building, and I'm open to freelance work and collaborations.</p>
-    <div class="chips reveal d2">
-      <span>Java</span><span>C</span><span>HTML</span>
-    </div>
+    <p class="lede reveal">I'm Ayaan Assad, a <em>developer</em>.</p>
+    <p class="body-txt reveal d1">I build websites and apps using Java, C and HTML. I'm always learning and always building something new.</p>
   </section>
 
   <section id="services">
@@ -340,7 +380,7 @@
       <div><span class="n">03</span><h3>Web apps &amp; dashboards</h3></div>
       <span class="soon">Coming soon</span>
     </div>
-    <div class="svc reveal d3">
+    <div class="svc reveal d2">
       <div><span class="n">04</span><h3>Maintenance</h3></div>
       <span class="soon">Coming soon</span>
     </div>
@@ -350,10 +390,21 @@
     <div class="kicker reveal l">04 — Contact</div>
     <h2 class="reveal l">Let's talk</h2>
     <a class="big reveal" href="mailto:Sugarrdaddyyy111@gmail.com">Let's work <em>together</em> ↗</a>
-    <div class="btns reveal d1" style="justify-content:flex-start">
-      <a class="btn btn-red magnet" href="mailto:Sugarrdaddyyy111@gmail.com">Email me</a>
-      <a class="btn btn-line magnet" href="https://instagram.com/sugarrdaddyyy111" target="_blank" rel="noopener">Instagram</a>
-    </div>
+
+    <a class="crow reveal d1" href="mailto:Sugarrdaddyyy111@gmail.com">
+      <span class="ico">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
+      </span>
+      <span class="t">Sugarrdaddyyy111@gmail.com</span>
+    </a>
+    <a class="crow reveal d2" href="https://instagram.com/sugarrdaddyyy111" target="_blank" rel="noopener">
+      <span class="ico">
+        <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
+      </span>
+      <span class="t">@sugarrdaddyyy111</span>
+    </a>
+
+    <p class="closing reveal">Feel free for <em>any help!</em></p>
   </section>
 
   <footer class="foot">
@@ -397,23 +448,6 @@
       });
     }, { threshold: 0.15 });
     document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
-
-    // Counting numbers
-    var cio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var el = e.target, end = parseInt(el.getAttribute('data-count'), 10), start = null;
-        function step(ts) {
-          if (!start) start = ts;
-          var p = Math.min((ts - start) / 1200, 1);
-          el.textContent = Math.floor(p * end);
-          if (p < 1) requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
-        cio.unobserve(el);
-      });
-    }, { threshold: 0.5 });
-    document.querySelectorAll('[data-count]').forEach(function (el) { cio.observe(el); });
 
     // Scroll progress and photo parallax
     var progress = document.getElementById('progress');

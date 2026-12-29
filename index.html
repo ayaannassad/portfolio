@@ -6,399 +6,238 @@
 <title>Ayaan Assad — Developer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #05080f;
-    --card: rgba(13, 20, 32, 0.72);
-    --border: rgba(255, 255, 255, 0.09);
-    --text: #f2f5fa;
-    --muted: #8b96aa;
-    --accent: #7aa7ff;
-    --red: #ff3b30;
+    --ink: #0c0c0d;
+    --panel: #141415;
+    --paper: #f3efe7;
+    --muted: #8d8a84;
+    --line: rgba(243, 239, 231, 0.14);
+    --red: #c8102e;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
-    background: var(--bg);
-    color: var(--text);
+    background: var(--ink); color: var(--paper);
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-    min-height: 100vh;
+    line-height: 1.55; -webkit-font-smoothing: antialiased;
+    overflow-x: hidden; padding-bottom: env(safe-area-inset-bottom, 0px);
   }
   a { color: inherit; }
-  .wrap { max-width: 520px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 2; }
-
-  /* Animated background */
-  .bg {
-    position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
-    background: linear-gradient(180deg, #060a14 0%, #05080f 60%, #03050a 100%);
-  }
-  .blob {
-    position: absolute; border-radius: 50%;
-    filter: blur(70px); opacity: 0.55;
-    animation: drift 16s ease-in-out infinite alternate;
-  }
-  .b1 { width: 320px; height: 320px; background: #2f5fd0; top: -90px; left: -100px; }
-  .b2 { width: 260px; height: 260px; background: #ff3b30; opacity: 0.16; top: 32%; right: -110px; animation-duration: 20s; }
-  .b3 { width: 300px; height: 300px; background: #6b3fa0; opacity: 0.38; bottom: -110px; left: 8%; animation-duration: 18s; }
-  @keyframes drift {
-    0% { transform: translate(0, 0) scale(1); }
-    100% { transform: translate(40px, -30px) scale(1.12); }
-  }
-  .grid {
-    position: absolute; inset: 0;
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-    background-size: 44px 44px;
-    -webkit-mask-image: radial-gradient(ellipse at 50% 15%, #000 25%, transparent 75%);
-    mask-image: radial-gradient(ellipse at 50% 15%, #000 25%, transparent 75%);
-  }
-  .noise {
-    position: absolute; inset: 0; opacity: 0.06;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .blob { animation: none; }
-  }
-
-  /* Top ticker */
-  .ticker {
-    position: relative; z-index: 5;
-    background: rgba(10, 16, 29, 0.94);
-    border-bottom: 1px solid var(--border);
-    overflow: hidden; white-space: nowrap; padding: 9px 0;
-  }
-  .ticker-track {
-    display: inline-flex;
-    animation: slideTicker 18s linear infinite;
-  }
-  .ticker-group { display: inline-flex; gap: 24px; padding-right: 24px; }
-  .t-item {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase;
-    color: #dce6f7; font-weight: 600;
-    padding: 3px 12px; border-radius: 999px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    text-decoration: none;
-  }
-  .live-dot {
-    width: 6px; height: 6px; border-radius: 50%;
-    background: var(--red); box-shadow: 0 0 8px var(--red);
-  }
-  .t-item svg { width: 13px; height: 13px; fill: currentColor; }
-  @keyframes slideTicker {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
+  .wrap { max-width: 540px; margin: 0 auto; padding: 0 22px; }
+  .serif { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; }
 
   /* Top bar */
-  .topbar {
-    position: sticky; top: 0; z-index: 30;
-    background: rgba(5, 8, 15, 0.8);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-  }
-  .topbar .wrap {
-    display: flex; justify-content: space-between; align-items: center; height: 60px;
-  }
-  .logo { font-weight: 700; letter-spacing: -0.02em; text-decoration: none; font-size: 1.15rem; }
-  .nav-right { display: flex; align-items: center; gap: 8px; }
-  .pill {
-    font-size: 0.85rem; text-decoration: none;
-    border: 1px solid var(--border); background: rgba(255, 255, 255, 0.04);
-    padding: 7px 14px; border-radius: 999px;
-  }
-  .icon-btn {
-    width: 36px; height: 36px; border-radius: 999px;
-    border: 1px solid var(--border); background: rgba(255, 255, 255, 0.04);
-    color: var(--text); font-size: 1rem; cursor: pointer;
-    display: grid; place-items: center; font-family: inherit;
+  .top { position: sticky; top: 0; z-index: 20; background: var(--ink); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; justify-content: space-between; align-items: center; height: 58px; }
+  .mark { font-family: 'Instrument Serif', Georgia, serif; font-size: 1.5rem; text-decoration: none; }
+  .mark em { color: var(--red); font-style: italic; }
+  .menu-btn {
+    background: none; border: 1px solid var(--line); color: var(--paper);
+    width: 40px; height: 40px; border-radius: 50%; font-size: 1rem; cursor: pointer;
   }
 
   /* Drawer */
-  .backdrop {
-    position: fixed; inset: 0; z-index: 50;
-    background: rgba(2, 4, 9, 0.72); display: none;
+  .veil {
+    position: fixed; inset: 0; z-index: 40; background: rgba(0, 0, 0, 0.6);
+    opacity: 0; pointer-events: none; transition: opacity 0.25s;
   }
-  .backdrop.open { display: block; }
+  .veil.open { opacity: 1; pointer-events: auto; }
   .drawer {
-    position: fixed; top: 0; right: 0; bottom: 0; z-index: 60;
-    width: min(82vw, 310px); background: #0a101b;
-    border-left: 1px solid var(--border); padding: 20px;
-    display: flex; flex-direction: column; justify-content: space-between;
-    transform: translateX(100%); transition: transform 0.2s ease;
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 50;
+    width: min(80vw, 300px); background: var(--panel); border-left: 1px solid var(--line);
+    padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
+    transform: translateX(100%); transition: transform 0.25s ease;
   }
   .drawer.open { transform: translateX(0); }
-  .drawer-head {
-    display: flex; justify-content: space-between; align-items: center;
-    padding-bottom: 14px; border-bottom: 1px solid var(--border); font-weight: 600;
+  .drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .drawer-head span { font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .drawer nav a {
+    display: block; text-decoration: none;
+    font-family: 'Instrument Serif', Georgia, serif; font-size: 1.9rem;
+    padding: 6px 0; border-bottom: 1px solid var(--line);
   }
-  .drawer-list { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
-  .drawer-item {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 12px 14px; border-radius: 12px; text-decoration: none;
-    background: rgba(255, 255, 255, 0.03); border: 1px solid transparent;
-    color: var(--text); font-size: 0.94rem;
+  .drawer-foot { font-size: 0.82rem; color: var(--muted); line-height: 1.8; }
+  .drawer-foot a { color: var(--paper); }
+
+  /* Marquee */
+  .marquee { background: var(--red); overflow: hidden; white-space: nowrap; padding: 11px 0; }
+  .marquee-track { display: inline-flex; animation: run 24s linear infinite; }
+  .marquee-track span {
+    font-family: 'Instrument Serif', Georgia, serif; font-style: italic;
+    font-size: 1.15rem; padding-right: 26px;
   }
-  .drawer-item:hover { border-color: var(--border); }
-  .drawer-foot {
-    padding-top: 14px; border-top: 1px solid var(--border);
-    font-size: 0.82rem; color: var(--muted); display: flex; flex-direction: column; gap: 4px;
-  }
+  @keyframes run { to { transform: translateX(-50%); } }
 
   /* Hero */
-  .hero { text-align: center; padding: 52px 0 0; }
-  .badge {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-size: 0.8rem; color: #cfe0ff;
-    background: rgba(122, 167, 255, 0.1);
-    border: 1px solid rgba(122, 167, 255, 0.3);
-    padding: 6px 14px; border-radius: 999px;
+  .hero { padding: 36px 0 0; }
+  .eyebrow {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 12px;
   }
-  .dot {
-    width: 7px; height: 7px; border-radius: 50%;
-    background: var(--accent); box-shadow: 0 0 10px var(--accent);
-  }
+  .status { color: var(--paper); }
+  .status::before { content: "● "; color: var(--red); }
   h1 {
-    font-size: clamp(2.6rem, 11vw, 4rem);
-    line-height: 1; letter-spacing: -0.04em; font-weight: 700;
-    margin-top: 20px;
+    font-family: 'Instrument Serif', Georgia, serif; font-weight: 400;
+    font-size: clamp(3.6rem, 18vw, 5.8rem); line-height: 0.9; letter-spacing: -0.02em;
+    margin: 28px 0 18px;
   }
-  .lead { color: var(--muted); margin-top: 14px; font-size: 1.05rem; }
-  .lead strong { color: var(--text); font-weight: 600; }
-  .cta { display: flex; gap: 10px; justify-content: center; margin-top: 24px; flex-wrap: wrap; }
-  .btn {
-    text-decoration: none; padding: 12px 18px;
-    border-radius: 12px; font-weight: 600; font-size: 0.95rem;
+  h1 em { font-style: italic; color: var(--red); }
+  .role { color: var(--muted); font-size: 1rem; }
+  .emblem { position: relative; margin-top: 36px; max-width: 300px; }
+  .emblem .frame { position: relative; z-index: 1; background: var(--paper); padding: 18px; border-radius: 4px; }
+  .emblem img { display: block; width: 100%; height: auto; }
+  .emblem::after {
+    content: ""; position: absolute; inset: 0; z-index: 0;
+    transform: translate(10px, 10px); background: var(--red); border-radius: 4px;
   }
-  .btn-light { background: #fff; color: #05080f; }
-  .btn-ghost { background: var(--card); border: 1px solid var(--border); }
-
-  /* Scene */
-  .scene {
-    position: relative; overflow: hidden;
-    margin-top: 34px; height: 340px;
-    border-radius: 22px; border: 1px solid var(--border);
-    background:
-      radial-gradient(ellipse at 50% 0%, rgba(122, 167, 255, 0.2), transparent 60%),
-      linear-gradient(180deg, rgba(11, 21, 48, 0.85) 0%, rgba(5, 8, 15, 0.85) 100%);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    display: flex; align-items: center; justify-content: center;
-    padding: 20px 20px 70px;
-  }
-  .scene img {
-    max-width: 70%; max-height: 200px; object-fit: contain;
-    border-radius: 14px; background: #f4f6fb; padding: 10px;
-  }
-  .scene-bar {
-    position: absolute; left: 0; right: 0; bottom: 0;
+  .caption {
     display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    padding: 12px 16px; font-size: 0.85rem; color: #dbe6ff; white-space: nowrap;
-    background: rgba(5, 8, 15, 0.72); border-top: 1px solid var(--border);
-    font-variant-numeric: tabular-nums;
+    margin-top: 26px; font-size: 0.84rem; color: var(--muted); font-variant-numeric: tabular-nums;
   }
-  .sound-btn {
-    display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
-    background: rgba(255, 255, 255, 0.1); border: 1px solid var(--border);
-    color: var(--text); padding: 7px 13px; border-radius: 999px;
-    font-size: 0.82rem; cursor: pointer; font-family: inherit;
+  .sound {
+    background: none; border: 1px solid var(--line); color: var(--paper);
+    padding: 7px 14px; border-radius: 999px; font: inherit; font-size: 0.82rem; cursor: pointer;
   }
-  .bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
-  .bars i { display: block; width: 2px; height: 4px; background: currentColor; border-radius: 2px; transition: height 0.2s; }
-  .sound-btn.active { background: rgba(122, 167, 255, 0.22); border-color: rgba(122, 167, 255, 0.7); }
-  .sound-btn.active .bars i:nth-child(1) { height: 11px; }
-  .sound-btn.active .bars i:nth-child(2) { height: 6px; }
-  .sound-btn.active .bars i:nth-child(3) { height: 12px; }
+  .sound.on { border-color: var(--red); color: var(--red); }
 
   /* Sections */
-  section { padding: 56px 0 0; }
-  .section-head {
-    display: flex; justify-content: space-between; align-items: baseline;
+  section { padding: 64px 0 0; }
+  .sec-head {
+    display: flex; gap: 14px; align-items: baseline;
+    border-top: 1px solid var(--line); padding-top: 14px; margin-bottom: 24px;
+  }
+  .num { font-size: 0.75rem; color: var(--red); letter-spacing: 0.12em; }
+  .sec-head h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 2.2rem; line-height: 1; }
+  .notice { border: 1px dashed var(--line); padding: 28px 20px; text-align: center; color: var(--muted); font-size: 0.95rem; }
+  .notice b { display: block; color: var(--paper); font-weight: 600; margin-bottom: 4px; }
+  .about .lede {
+    font-family: 'Instrument Serif', Georgia, serif; font-size: 1.55rem; line-height: 1.25;
     margin-bottom: 18px;
   }
-  h2 { font-size: 1.75rem; letter-spacing: -0.03em; font-weight: 700; }
-
-  .notice {
-    background: var(--card); border: 1px dashed rgba(122, 167, 255, 0.35);
-    border-radius: 20px; padding: 26px 20px; text-align: center;
-    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  }
-  .notice strong { display: block; font-size: 1.05rem; margin-bottom: 6px; }
-  .notice span { color: var(--muted); font-size: 0.94rem; }
-
-  .about-card {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 20px; padding: 22px;
-    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  }
-  .about-card p { color: #d6dfee; font-size: 1.02rem; margin-bottom: 14px; }
-  .about-card p:last-child { margin-bottom: 0; }
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-  .tag {
-    font-size: 0.8rem; color: #cfe0ff;
-    background: rgba(122, 167, 255, 0.1);
-    border: 1px solid rgba(122, 167, 255, 0.25);
-    padding: 5px 11px; border-radius: 999px;
-  }
+  .about .lede em { color: var(--red); }
+  .about p.body { color: #cfcbc2; font-size: 0.98rem; margin-bottom: 14px; }
+  .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .skills span { border: 1px solid var(--line); padding: 6px 13px; font-size: 0.82rem; border-radius: 999px; }
 
   /* Footer */
-  footer { padding: 56px 0 40px; }
-  .big-cta {
-    display: inline-block; font-size: clamp(1.8rem, 7.5vw, 2.4rem);
-    font-weight: 700; letter-spacing: -0.03em; text-decoration: none;
-    margin-bottom: 20px;
+  footer { padding: 72px 0 36px; }
+  .big {
+    display: block; font-family: 'Instrument Serif', Georgia, serif;
+    font-size: clamp(2.3rem, 11vw, 3.4rem); line-height: 1;
+    text-decoration: none; margin-bottom: 26px;
   }
-  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
-  .chip {
-    text-decoration: none; font-size: 0.92rem;
-    padding: 10px 14px; border-radius: 12px;
-    background: var(--card); border: 1px solid var(--border);
-    display: inline-flex; align-items: center; gap: 8px;
-    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  .big em { color: var(--red); }
+  .links a {
+    display: block; padding: 13px 0; border-top: 1px solid var(--line);
+    text-decoration: none; font-size: 0.95rem;
   }
-  .chip svg { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; }
-  .foot-bottom {
-    display: flex; justify-content: space-between; align-items: center; gap: 12px;
-    color: var(--muted); font-size: 0.84rem;
-    border-top: 1px solid var(--border); padding-top: 16px;
+  .links a:last-child { border-bottom: 1px solid var(--line); }
+  .foot {
+    display: flex; justify-content: space-between; color: var(--muted);
+    font-size: 0.8rem; margin-top: 22px;
   }
-  .link-muted { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
 </style>
 </head>
 <body>
 
-<div class="bg" aria-hidden="true">
-  <div class="blob b1"></div>
-  <div class="blob b2"></div>
-  <div class="blob b3"></div>
-  <div class="grid"></div>
-  <div class="noise"></div>
-</div>
-
-<div class="ticker" aria-label="Developer highlight">
-  <div class="ticker-track">
-    <div class="ticker-group">
-      <span class="t-item"><span class="live-dot"></span> Developer : Ayaan Assad</span>
-      <a class="t-item" href="https://instagram.com/sugarrdaddyyy111" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
-        @sugarrdaddyyy111
-      </a>
-    </div>
-    <div class="ticker-group" aria-hidden="true">
-      <span class="t-item"><span class="live-dot"></span> Developer : Ayaan Assad</span>
-      <a class="t-item" href="https://instagram.com/sugarrdaddyyy111" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
-        @sugarrdaddyyy111
-      </a>
-    </div>
-  </div>
-</div>
-
-<header class="topbar">
+<header class="top">
   <div class="wrap">
-    <a class="logo" href="#top">AA</a>
-    <div class="nav-right">
-      <a class="pill" href="#contact">Let's talk ↗</a>
-      <button class="icon-btn" id="menuBtn" type="button" aria-label="Menu">☰</button>
-    </div>
+    <a class="mark" href="#top">Ayaan<em>.</em></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">☰</button>
   </div>
 </header>
 
-<div class="backdrop" id="backdrop"></div>
-<aside class="drawer" id="drawer" aria-label="Navigation menu">
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" aria-label="Menu">
   <div>
     <div class="drawer-head">
       <span>Menu</span>
-      <button class="icon-btn" id="closeDrawer" type="button" aria-label="Close menu">✕</button>
+      <button class="menu-btn" id="closeBtn" type="button" aria-label="Close menu">✕</button>
     </div>
-    <nav class="drawer-list">
-      <a class="drawer-item" href="#top"><span>Home</span><span>↗</span></a>
-      <a class="drawer-item" href="#work"><span>Selected work</span><span>↗</span></a>
-      <a class="drawer-item" href="#services"><span>Services</span><span>↗</span></a>
-      <a class="drawer-item" href="#about"><span>About me</span><span>↗</span></a>
-      <a class="drawer-item" href="https://instagram.com/sugarrdaddyyy111" target="_blank" rel="noopener"><span>Instagram</span><span>↗</span></a>
-      <a class="drawer-item" href="mailto:Sugarrdaddyyy111@gmail.com?subject=Support"><span>Help &amp; Support</span><span>✉</span></a>
+    <nav>
+      <a href="#top">Home</a>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
     </nav>
   </div>
   <div class="drawer-foot">
-    <a href="mailto:Sugarrdaddyyy111@gmail.com">Sugarrdaddyyy111@gmail.com</a>
-    <span>@sugarrdaddyyy111</span>
+    <a href="mailto:Sugarrdaddyyy111@gmail.com">Sugarrdaddyyy111@gmail.com</a><br>
+    <a href="https://instagram.com/sugarrdaddyyy111" target="_blank" rel="noopener">@sugarrdaddyyy111</a>
   </div>
 </aside>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Developer · Builder · Kashmir · Available for work ·</span>
+    <span>Developer · Builder · Kashmir · Available for work ·</span>
+  </div>
+</div>
 
 <main class="wrap" id="top">
 
   <div class="hero">
-    <div class="badge"><span class="dot"></span> Available for work</div>
-    <h1>Ayaan<br>Assad</h1>
-    <p class="lead">Developer from <strong>Kashmir</strong></p>
-    <div class="cta">
-      <a class="btn btn-light" href="#work">View my work ↓</a>
-      <a class="btn btn-ghost" href="#about">About me</a>
+    <div class="eyebrow">
+      <span class="status">Available for work</span>
+      <span>Portfolio · 2026</span>
     </div>
 
-    <div class="scene">
-      <img src="./kashmir.png?v=10" alt="Kashmir">
-      <div class="scene-bar">
-        <span>Kashmir, India · <span id="clock">--:--:--</span></span>
-        <button class="sound-btn" id="soundBtn" type="button">
-          <span class="bars"><i></i><i></i><i></i></span>
-          <span id="soundLabel">Sound off</span>
-        </button>
+    <h1>Ayaan<br><em>Assad</em></h1>
+    <p class="role">Developer from Kashmir, building for the web.</p>
+
+    <div class="emblem">
+      <div class="frame">
+        <img src="./kashmir.png?v=10" alt="Kashmir emblem">
       </div>
+    </div>
+
+    <div class="caption">
+      <span>Kashmir, India · <span id="clock">--:--:--</span></span>
+      <button class="sound" id="soundBtn" type="button">Sound off</button>
     </div>
   </div>
 
   <section id="work">
-    <div class="section-head"><h2>Selected work</h2></div>
+    <div class="sec-head"><span class="num">01</span><h2>Work</h2></div>
     <div class="notice">
-      <strong>Under maintenance</strong>
-      <span>Projects jald add honge.</span>
+      <b>Under maintenance</b>
+      Projects jald add honge.
     </div>
   </section>
 
-  <section id="about">
-    <div class="section-head"><h2>About me</h2></div>
-    <div class="about-card">
-      <p>Hi, I'm Ayaan Assad, a 21-year-old developer from Kashmir. I'm pursuing my BA in Political Science while teaching myself to build things for the web.</p>
-      <p>I work with Java, C and HTML, and I enjoy turning rough ideas into clean, working projects. Every line of code is a step toward something bigger, and I'm always learning, always building.</p>
-      <p>Open to freelance work, collaborations, and new challenges.</p>
-      <div class="tags">
-        <span class="tag">Java</span>
-        <span class="tag">C</span>
-        <span class="tag">HTML</span>
-      </div>
+  <section id="about" class="about">
+    <div class="sec-head"><span class="num">02</span><h2>About</h2></div>
+    <p class="lede">Hi, I'm Ayaan Assad, a 21-year-old <em>developer</em> from Kashmir.</p>
+    <p class="body">I'm pursuing my BA in Political Science while teaching myself to build things for the web. I enjoy turning rough ideas into clean, working projects.</p>
+    <p class="body">Every line of code is a step toward something bigger, and I'm always learning and always building. Open to freelance work, collaborations and new challenges.</p>
+    <div class="skills">
+      <span>Java</span>
+      <span>C</span>
+      <span>HTML</span>
     </div>
   </section>
 
   <section id="services">
-    <div class="section-head"><h2>Services</h2></div>
+    <div class="sec-head"><span class="num">03</span><h2>Services</h2></div>
     <div class="notice">
-      <strong>Under maintenance</strong>
-      <span>Services jald add honge.</span>
+      <b>Under maintenance</b>
+      Services jald add honge.
     </div>
   </section>
 
   <footer id="contact">
-    <a class="big-cta" href="mailto:Sugarrdaddyyy111@gmail.com">Let's work together ↗</a>
-    <div class="chips">
-      <a class="chip" href="mailto:Sugarrdaddyyy111@gmail.com">Sugarrdaddyyy111@gmail.com</a>
-      <a class="chip" href="https://instagram.com/sugarrdaddyyy111" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
-        @sugarrdaddyyy111
-      </a>
+    <a class="big" href="mailto:Sugarrdaddyyy111@gmail.com">Let's work <em>together</em> ↗</a>
+    <div class="links">
+      <a href="mailto:Sugarrdaddyyy111@gmail.com">Sugarrdaddyyy111@gmail.com</a>
+      <a href="https://instagram.com/sugarrdaddyyy111" target="_blank" rel="noopener">Instagram · @sugarrdaddyyy111</a>
     </div>
-    <div class="foot-bottom">
+    <div class="foot">
       <span>© 2026 Ayaan Assad</span>
-      <a class="link-muted" href="#top">Back to top ↑</a>
+      <a href="#top" style="text-decoration:none;">Back to top ↑</a>
     </div>
   </footer>
 
@@ -419,25 +258,19 @@
     }
     tick();
     setInterval(tick, 1000);
-    window.addEventListener('pageshow', tick);
-    window.addEventListener('focus', tick);
-    document.addEventListener('visibilitychange', function () {
-      if (!document.hidden) tick();
-    });
 
     // Side menu
     var drawer = document.getElementById('drawer');
-    var backdrop = document.getElementById('backdrop');
-    function openDrawer() { drawer.classList.add('open'); backdrop.classList.add('open'); }
-    function closeDrawer() { drawer.classList.remove('open'); backdrop.classList.remove('open'); }
-    document.getElementById('menuBtn').addEventListener('click', openDrawer);
-    document.getElementById('closeDrawer').addEventListener('click', closeDrawer);
-    backdrop.addEventListener('click', closeDrawer);
-    drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeDrawer); });
+    var veil = document.getElementById('veil');
+    function openMenu() { drawer.classList.add('open'); veil.classList.add('open'); }
+    function closeMenu() { drawer.classList.remove('open'); veil.classList.remove('open'); }
+    document.getElementById('menuBtn').addEventListener('click', openMenu);
+    document.getElementById('closeBtn').addEventListener('click', closeMenu);
+    veil.addEventListener('click', closeMenu);
+    drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeMenu); });
 
     // Sound toggle (off by default)
     var soundBtn = document.getElementById('soundBtn');
-    var soundLabel = document.getElementById('soundLabel');
     var audioCtx = null, osc = null, gain = null, playing = false;
     soundBtn.addEventListener('click', function () {
       try {
@@ -455,17 +288,17 @@
           gain.connect(audioCtx.destination);
           osc.start();
           playing = true;
-          soundBtn.classList.add('active');
-          soundLabel.textContent = 'Sound on';
+          soundBtn.classList.add('on');
+          soundBtn.textContent = 'Sound on';
         } else {
           osc.stop();
           osc = null;
           playing = false;
-          soundBtn.classList.remove('active');
-          soundLabel.textContent = 'Sound off';
+          soundBtn.classList.remove('on');
+          soundBtn.textContent = 'Sound off';
         }
       } catch (e) {
-        soundLabel.textContent = 'Tap again';
+        soundBtn.textContent = 'Tap again';
       }
     });
   })();

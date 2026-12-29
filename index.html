@@ -9,44 +9,44 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #0c0c0d;
-    --panel: #141415;
-    --paper: #f3efe7;
-    --muted: #8d8a84;
-    --line: rgba(243, 239, 231, 0.14);
+    --bg: #f4f1ea;
+    --ink: #121212;
+    --muted: #6d6a64;
+    --line: rgba(18, 18, 18, 0.1);
     --red: #c8102e;
+    --card: #ffffff;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
-    background: var(--ink); color: var(--paper);
+    background: var(--bg); color: var(--ink);
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     line-height: 1.55; -webkit-font-smoothing: antialiased;
     overflow-x: hidden; padding-bottom: env(safe-area-inset-bottom, 0px);
   }
   a { color: inherit; }
-  .wrap { max-width: 540px; margin: 0 auto; padding: 0 22px; }
   .serif { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; }
+  .wrap { max-width: 540px; margin: 0 auto; padding: 0 22px; }
 
   /* Top bar */
-  .top { position: sticky; top: 0; z-index: 20; background: var(--ink); border-bottom: 1px solid var(--line); }
-  .top .wrap { display: flex; justify-content: space-between; align-items: center; height: 58px; }
-  .mark { font-family: 'Instrument Serif', Georgia, serif; font-size: 1.5rem; text-decoration: none; }
-  .mark em { color: var(--red); font-style: italic; }
+  .top { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; justify-content: space-between; align-items: center; height: 62px; }
+  .mark { font-family: 'Instrument Serif', Georgia, serif; font-size: 1.6rem; text-decoration: none; }
+  .mark em { color: var(--red); font-style: normal; }
   .menu-btn {
-    background: none; border: 1px solid var(--line); color: var(--paper);
+    background: none; border: 1px solid var(--line); color: var(--ink);
     width: 40px; height: 40px; border-radius: 50%; font-size: 1rem; cursor: pointer;
   }
 
   /* Drawer */
   .veil {
-    position: fixed; inset: 0; z-index: 40; background: rgba(0, 0, 0, 0.6);
+    position: fixed; inset: 0; z-index: 40; background: rgba(18, 18, 18, 0.35);
     opacity: 0; pointer-events: none; transition: opacity 0.25s;
   }
   .veil.open { opacity: 1; pointer-events: auto; }
   .drawer {
     position: fixed; top: 0; right: 0; bottom: 0; z-index: 50;
-    width: min(80vw, 300px); background: var(--panel); border-left: 1px solid var(--line);
+    width: min(80vw, 300px); background: var(--bg); border-left: 1px solid var(--line);
     padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
     transform: translateX(100%); transition: transform 0.25s ease;
   }
@@ -59,11 +59,11 @@
     padding: 6px 0; border-bottom: 1px solid var(--line);
   }
   .drawer-foot { font-size: 0.82rem; color: var(--muted); line-height: 1.8; }
-  .drawer-foot a { color: var(--paper); }
+  .drawer-foot a { color: var(--ink); }
 
   /* Marquee */
-  .marquee { background: var(--red); overflow: hidden; white-space: nowrap; padding: 11px 0; }
-  .marquee-track { display: inline-flex; animation: run 24s linear infinite; }
+  .marquee { background: var(--red); color: #fff; overflow: hidden; white-space: nowrap; padding: 11px 0; }
+  .marquee-track { display: inline-flex; animation: run 26s linear infinite; }
   .marquee-track span {
     font-family: 'Instrument Serif', Georgia, serif; font-style: italic;
     font-size: 1.15rem; padding-right: 26px;
@@ -71,37 +71,68 @@
   @keyframes run { to { transform: translateX(-50%); } }
 
   /* Hero */
-  .hero { padding: 36px 0 0; }
+  .hero { padding: 34px 0 0; }
   .eyebrow {
-    display: flex; justify-content: space-between; align-items: center;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
     font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
     color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 12px;
   }
-  .status { color: var(--paper); }
+  .status { color: var(--ink); }
   .status::before { content: "● "; color: var(--red); }
   h1 {
     font-family: 'Instrument Serif', Georgia, serif; font-weight: 400;
     font-size: clamp(3.6rem, 18vw, 5.8rem); line-height: 0.9; letter-spacing: -0.02em;
-    margin: 28px 0 18px;
+    margin: 26px 0 16px;
   }
   h1 em { font-style: italic; color: var(--red); }
-  .role { color: var(--muted); font-size: 1rem; }
-  .emblem { position: relative; margin-top: 36px; max-width: 300px; }
-  .emblem .frame { position: relative; z-index: 1; background: var(--paper); padding: 18px; border-radius: 4px; }
-  .emblem img { display: block; width: 100%; height: auto; }
-  .emblem::after {
-    content: ""; position: absolute; inset: 0; z-index: 0;
-    transform: translate(10px, 10px); background: var(--red); border-radius: 4px;
+  .role { color: var(--muted); font-size: 1rem; max-width: 420px; }
+  .cta { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+  .btn {
+    text-decoration: none; padding: 12px 20px; border-radius: 999px;
+    font-weight: 500; font-size: 0.94rem;
   }
-  .caption {
-    display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    margin-top: 26px; font-size: 0.84rem; color: var(--muted); font-variant-numeric: tabular-nums;
+  .btn-dark { background: var(--ink); color: #fff; }
+  .btn-line { border: 1px solid var(--line); background: var(--card); }
+
+  /* Floating stage */
+  .stage { position: relative; height: 520px; margin-top: 36px; }
+  .photo {
+    position: absolute; left: 50%; top: 30px; transform: translateX(-50%);
+    width: 250px; height: 360px; object-fit: cover; object-position: 50% 25%;
+    border-radius: 28px; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.14);
+    background: #ddd;
   }
-  .sound {
-    background: none; border: 1px solid var(--line); color: var(--paper);
-    padding: 7px 14px; border-radius: 999px; font: inherit; font-size: 0.82rem; cursor: pointer;
+  .float {
+    position: absolute; background: var(--card);
+    border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+    padding: 12px 14px; font-size: 0.82rem; z-index: 2;
+    animation: bob 6s ease-in-out infinite alternate;
   }
-  .sound.on { border-color: var(--red); color: var(--red); }
+  .float b { display: block; font-size: 0.92rem; font-weight: 600; margin-bottom: 2px; }
+  .float small { color: var(--muted); font-size: 0.76rem; }
+  .f1 { top: 18px; left: 0; width: 150px; animation-duration: 6s; }
+  .f2 { top: 150px; right: 0; width: 140px; animation-duration: 7.5s; animation-delay: -2s; }
+  .f3 { bottom: 40px; left: 4px; width: 160px; animation-duration: 6.8s; animation-delay: -4s; }
+  .f4 { bottom: 10px; right: 6px; width: 130px; animation-duration: 8s; animation-delay: -1s; }
+  .f5 { top: 330px; left: 50%; transform: translateX(-50%); width: 170px; animation-duration: 7s; }
+  .skills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .skills span {
+    font-size: 0.72rem; border: 1px solid var(--line); padding: 3px 9px; border-radius: 999px;
+  }
+  .dot-red { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--red); margin-right: 6px; }
+  .emblem-card { display: flex; align-items: center; gap: 10px; }
+  .emblem-card img { width: 44px; height: 44px; object-fit: contain; border-radius: 8px; background: #fff; }
+  @keyframes bob {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-10px); }
+  }
+  .f5 { animation-name: bobCenter; }
+  @keyframes bobCenter {
+    0% { transform: translate(-50%, 0); }
+    100% { transform: translate(-50%, -10px); }
+  }
+  @media (prefers-reduced-motion: reduce) { .float, .marquee-track { animation: none; } }
 
   /* Sections */
   section { padding: 64px 0 0; }
@@ -111,16 +142,16 @@
   }
   .num { font-size: 0.75rem; color: var(--red); letter-spacing: 0.12em; }
   .sec-head h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 2.2rem; line-height: 1; }
-  .notice { border: 1px dashed var(--line); padding: 28px 20px; text-align: center; color: var(--muted); font-size: 0.95rem; }
-  .notice b { display: block; color: var(--paper); font-weight: 600; margin-bottom: 4px; }
+  .notice {
+    background: var(--card); border: 1px dashed rgba(18, 18, 18, 0.2);
+    border-radius: 18px; padding: 28px 20px; text-align: center; color: var(--muted); font-size: 0.95rem;
+  }
+  .notice b { display: block; color: var(--ink); font-weight: 600; margin-bottom: 4px; font-size: 1rem; }
   .about .lede {
-    font-family: 'Instrument Serif', Georgia, serif; font-size: 1.55rem; line-height: 1.25;
-    margin-bottom: 18px;
+    font-family: 'Instrument Serif', Georgia, serif; font-size: 1.6rem; line-height: 1.22; margin-bottom: 18px;
   }
   .about .lede em { color: var(--red); }
-  .about p.body { color: #cfcbc2; font-size: 0.98rem; margin-bottom: 14px; }
-  .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-  .skills span { border: 1px solid var(--line); padding: 6px 13px; font-size: 0.82rem; border-radius: 999px; }
+  .about p.body { color: #3e3c38; font-size: 0.98rem; margin-bottom: 14px; }
 
   /* Footer */
   footer { padding: 72px 0 36px; }
@@ -139,6 +170,7 @@
     display: flex; justify-content: space-between; color: var(--muted);
     font-size: 0.8rem; margin-top: 22px;
   }
+  .foot a { text-decoration: none; }
 </style>
 </head>
 <body>
@@ -189,15 +221,40 @@
     <h1>Ayaan<br><em>Assad</em></h1>
     <p class="role">Developer from Kashmir, building for the web.</p>
 
-    <div class="emblem">
-      <div class="frame">
-        <img src="./kashmir.png?v=10" alt="Kashmir emblem">
-      </div>
+    <div class="cta">
+      <a class="btn btn-dark" href="#work">View my work ↓</a>
+      <a class="btn btn-line" href="#about">About me</a>
     </div>
 
-    <div class="caption">
-      <span>Kashmir, India · <span id="clock">--:--:--</span></span>
-      <button class="sound" id="soundBtn" type="button">Sound off</button>
+    <div class="stage">
+      <img class="photo" src="./me.png" alt="Ayaan Assad">
+
+      <div class="float f1">
+        <b>Skills</b>
+        <div class="skills">
+          <span>Java</span><span>C</span><span>HTML</span>
+        </div>
+      </div>
+
+      <div class="float f2">
+        <b><span class="dot-red"></span>Kashmir, India</b>
+        <small id="clock">--:--:--</small>
+      </div>
+
+      <div class="float f3">
+        <b>Currently</b>
+        <small>BA Political Science, 21 years old</small>
+      </div>
+
+      <div class="float f4 emblem-card">
+        <img src="./kashmir.png?v=10" alt="Kashmir emblem">
+        <div><b>Kashmir</b><small>Roots</small></div>
+      </div>
+
+      <div class="float f5">
+        <b>Open to work</b>
+        <small>Freelance & collaborations</small>
+      </div>
     </div>
   </div>
 
@@ -214,17 +271,12 @@
     <p class="lede">Hi, I'm Ayaan Assad, a 21-year-old <em>developer</em> from Kashmir.</p>
     <p class="body">I'm pursuing my BA in Political Science while teaching myself to build things for the web. I enjoy turning rough ideas into clean, working projects.</p>
     <p class="body">Every line of code is a step toward something bigger, and I'm always learning and always building. Open to freelance work, collaborations and new challenges.</p>
-    <div class="skills">
-      <span>Java</span>
-      <span>C</span>
-      <span>HTML</span>
-    </div>
   </section>
 
   <section id="services">
     <div class="sec-head"><span class="num">03</span><h2>Services</h2></div>
     <div class="notice">
-      <b>Under maintenance</b>
+      <b>Coming soon</b>
       Services jald add honge.
     </div>
   </section>
@@ -237,7 +289,7 @@
     </div>
     <div class="foot">
       <span>© 2026 Ayaan Assad</span>
-      <a href="#top" style="text-decoration:none;">Back to top ↑</a>
+      <a href="#top">Back to top ↑</a>
     </div>
   </footer>
 
@@ -268,39 +320,6 @@
     document.getElementById('closeBtn').addEventListener('click', closeMenu);
     veil.addEventListener('click', closeMenu);
     drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeMenu); });
-
-    // Sound toggle (off by default)
-    var soundBtn = document.getElementById('soundBtn');
-    var audioCtx = null, osc = null, gain = null, playing = false;
-    soundBtn.addEventListener('click', function () {
-      try {
-        if (!playing) {
-          var Ctx = window.AudioContext || window.webkitAudioContext;
-          if (!Ctx) return;
-          if (!audioCtx) audioCtx = new Ctx();
-          if (audioCtx.state === 'suspended') audioCtx.resume();
-          gain = audioCtx.createGain();
-          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-          osc = audioCtx.createOscillator();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(130.81, audioCtx.currentTime);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start();
-          playing = true;
-          soundBtn.classList.add('on');
-          soundBtn.textContent = 'Sound on';
-        } else {
-          osc.stop();
-          osc = null;
-          playing = false;
-          soundBtn.classList.remove('on');
-          soundBtn.textContent = 'Sound off';
-        }
-      } catch (e) {
-        soundBtn.textContent = 'Tap again';
-      }
-    });
   })();
 </script>
 </body>

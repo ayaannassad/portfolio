@@ -25,7 +25,6 @@
     overflow-x: hidden; padding-bottom: env(safe-area-inset-bottom, 0px);
   }
   a { color: inherit; }
-  .serif { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; }
   .wrap { max-width: 540px; margin: 0 auto; padding: 0 22px; }
 
   /* Top bar */
@@ -95,12 +94,11 @@
   .btn-line { border: 1px solid var(--line); background: var(--card); }
 
   /* Floating stage */
-  .stage { position: relative; height: 520px; margin-top: 36px; }
+  .stage { position: relative; height: 540px; margin-top: 30px; }
   .photo {
-    position: absolute; left: 50%; top: 30px; transform: translateX(-50%);
-    width: 250px; height: 360px; object-fit: cover; object-position: 50% 25%;
-    border-radius: 28px; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.14);
-    background: #ddd;
+    position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+    height: 400px; width: auto; max-width: 280px;
+    background: none; box-shadow: none; border-radius: 0;
   }
   .float {
     position: absolute; background: var(--card);
@@ -111,26 +109,18 @@
   }
   .float b { display: block; font-size: 0.92rem; font-weight: 600; margin-bottom: 2px; }
   .float small { color: var(--muted); font-size: 0.76rem; }
-  .f1 { top: 18px; left: 0; width: 150px; animation-duration: 6s; }
-  .f2 { top: 150px; right: 0; width: 140px; animation-duration: 7.5s; animation-delay: -2s; }
-  .f3 { bottom: 40px; left: 4px; width: 160px; animation-duration: 6.8s; animation-delay: -4s; }
-  .f4 { bottom: 10px; right: 6px; width: 130px; animation-duration: 8s; animation-delay: -1s; }
-  .f5 { top: 330px; left: 50%; transform: translateX(-50%); width: 170px; animation-duration: 7s; }
+  .f1 { top: 16px; left: 0; width: 150px; }
+  .f2 { top: 150px; right: 0; width: 140px; animation-delay: -2s; }
+  .f3 { bottom: 60px; left: 0; width: 160px; animation-delay: -4s; }
+  .f4 { bottom: 14px; right: 0; width: 150px; animation-delay: -1s; display: flex; align-items: center; gap: 10px; }
+  .f5 { top: 330px; left: 50%; margin-left: -88px; width: 176px; animation-delay: -3s; }
   .skills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .skills span {
-    font-size: 0.72rem; border: 1px solid var(--line); padding: 3px 9px; border-radius: 999px;
-  }
+  .skills span { font-size: 0.72rem; border: 1px solid var(--line); padding: 3px 9px; border-radius: 999px; }
   .dot-red { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--red); margin-right: 6px; }
-  .emblem-card { display: flex; align-items: center; gap: 10px; }
-  .emblem-card img { width: 44px; height: 44px; object-fit: contain; border-radius: 8px; background: #fff; }
+  .f4 img { width: 42px; height: 42px; object-fit: contain; border-radius: 8px; background: #fff; flex-shrink: 0; }
   @keyframes bob {
     0% { transform: translateY(0); }
     100% { transform: translateY(-10px); }
-  }
-  .f5 { animation-name: bobCenter; }
-  @keyframes bobCenter {
-    0% { transform: translate(-50%, 0); }
-    100% { transform: translate(-50%, -10px); }
   }
   @media (prefers-reduced-motion: reduce) { .float, .marquee-track { animation: none; } }
 
@@ -246,7 +236,7 @@
         <small>BA Political Science, 21 years old</small>
       </div>
 
-      <div class="float f4 emblem-card">
+      <div class="float f4">
         <img src="./kashmir.png?v=10" alt="Kashmir emblem">
         <div><b>Kashmir</b><small>Roots</small></div>
       </div>

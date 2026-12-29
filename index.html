@@ -6,223 +6,235 @@
 <title>Ayaan Assad — Developer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f4f1ea;
-    --ink: #121212;
-    --muted: #6d6a64;
-    --line: rgba(18, 18, 18, 0.12);
-    --red: #c8102e;
-    --card: #ffffff;
+    --bg: #0a0a0b;
+    --ink: #f5f3ee;
+    --muted: #8d8a84;
+    --line: rgba(245, 243, 238, 0.12);
+    --red: #ff2d3d;
+    --glass: rgba(255, 255, 255, 0.06);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   body {
     background: var(--bg); color: var(--ink);
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     line-height: 1.55; -webkit-font-smoothing: antialiased;
-    overflow-x: hidden; padding-bottom: 100px;
+    overflow-x: hidden; padding-bottom: 90px;
   }
   a { color: inherit; text-decoration: none; }
-  .wrap { max-width: 520px; margin: 0 auto; padding: 0 22px; }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 0 22px; position: relative; z-index: 1; }
 
-  /* Scroll progress */
+  /* Cursor glow and grain */
+  .glow {
+    position: fixed; width: 420px; height: 420px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 45, 61, 0.22), transparent 65%);
+    pointer-events: none; transform: translate(-50%, -50%);
+    left: -999px; top: -999px; z-index: 0; transition: opacity 0.3s;
+  }
+  .grain {
+    position: fixed; inset: 0; pointer-events: none; opacity: 0.05; z-index: 60;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
   .progress {
     position: fixed; top: 0; left: 0; height: 3px; width: 0;
-    background: var(--red); z-index: 50;
+    background: var(--red); z-index: 70;
   }
 
-  /* Top bar */
-  .top {
+  /* Nav */
+  .nav {
     position: sticky; top: 0; z-index: 30;
-    background: var(--bg); border-bottom: 1px solid var(--line);
+    background: rgba(10, 10, 11, 0.7);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
   }
-  .top .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
-  .mark { font-family: 'Instrument Serif', Georgia, serif; font-size: 1.6rem; }
-  .mark em { color: var(--red); font-style: normal; }
+  .nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+  .logo { font-family: 'Anton', sans-serif; font-size: 1.4rem; letter-spacing: 0.02em; }
+  .logo span { color: var(--red); }
   .pill {
     font-size: 0.85rem; border: 1px solid var(--line);
-    background: var(--card); padding: 7px 14px; border-radius: 999px;
+    padding: 8px 16px; border-radius: 999px; background: var(--glass);
   }
+  .magnet { display: inline-block; transition: transform 0.25s cubic-bezier(.2, .7, .2, 1); }
 
-  /* Marquee */
-  .marquee { background: var(--red); color: #fff; overflow: hidden; white-space: nowrap; padding: 10px 0; }
-  .track { display: inline-flex; animation: run 26s linear infinite; }
-  .track span {
-    font-family: 'Instrument Serif', Georgia, serif; font-style: italic;
-    font-size: 1.1rem; padding-right: 26px;
+  /* Marquees */
+  .marquee {
+    overflow: hidden; white-space: nowrap; position: relative; z-index: 1;
+    border-block: 1px solid var(--line); padding: 14px 0;
   }
-  @keyframes run { to { transform: translateX(-50%); } }
+  .marquee.hot { background: var(--red); border-color: var(--red); color: #0a0a0b; }
+  .mq { display: inline-flex; animation: mq 9s linear infinite; }
+  .mq.rev { animation-direction: reverse; }
+  .mq span {
+    font-family: 'Anton', sans-serif; font-size: 1.6rem; letter-spacing: 0.04em;
+    text-transform: uppercase; padding-right: 28px;
+  }
+  .mq span i { font-style: normal; color: var(--red); }
+  .marquee.hot .mq span i { color: #0a0a0b; }
+  @keyframes mq { to { transform: translateX(-50%); } }
 
   /* Hero */
-  .hero { padding-top: 0; }
-  .eyebrow {
-    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
-    font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase;
-    color: var(--muted); border-bottom: 1px solid var(--line);
-    padding: 22px 0 12px; margin-top: 10px;
+  .hero { position: relative; padding-top: 18px; text-align: center; }
+  .avail {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem;
+    border: 1px solid var(--line); padding: 7px 14px; border-radius: 999px; background: var(--glass);
   }
-  .live { color: var(--ink); }
-  .live::before { content: "● "; color: var(--red); }
-
-  .dev-tag {
-    display: flex; align-items: center; gap: 10px; margin-top: 26px;
-    font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--red);
-    animation: fade 1s 0.3s both;
-  }
-  .dev-tag::before { content: ""; width: 28px; height: 1px; background: var(--red); }
-
-  h1 {
-    font-family: 'Instrument Serif', Georgia, serif; font-weight: 400;
-    font-size: clamp(3.8rem, 19vw, 6rem); line-height: 0.9; letter-spacing: -0.02em;
-    margin: 14px 0 14px;
-  }
-  .ln { display: block; overflow: hidden; }
-  .ln span {
-    display: inline-block; transform: translateY(110%);
-    animation: rise 1s cubic-bezier(.2, .7, .2, 1) forwards;
-    animation-delay: calc(var(--d) * 0.15s + 0.2s);
-  }
-  .ln.red span { color: var(--red); font-style: italic; }
-  @keyframes rise { to { transform: none; } }
-
-  .role { color: var(--muted); max-width: 360px; animation: fade 1s 0.8s both; }
-  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-
-  /* Photo with gentle float */
-  .photo-wrap { margin-top: 20px; animation: slideIn 1.2s 0.5s both; }
-  .photo-inner { animation: softFloat 6s ease-in-out 1.7s infinite; }
-  .photo {
-    display: block; width: 100%; max-width: 400px; height: auto; margin: 0 auto;
-    mix-blend-mode: multiply;
-  }
-  @keyframes slideIn {
-    from { opacity: 0; transform: translateX(60px); }
-    to { opacity: 1; transform: none; }
-  }
-  @keyframes softFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
-  }
-
-  /* Floating cards (continuous) */
-  .minis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
-  .card {
-    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
-    padding: 14px 16px; box-shadow: 0 12px 26px rgba(0, 0, 0, 0.06);
-    animation: floaty 4.5s ease-in-out infinite;
-  }
-  .card.b { animation-duration: 5.5s; animation-delay: -2.2s; }
-  .card b { display: block; font-size: 0.92rem; font-weight: 600; }
-  .card small { color: var(--muted); font-size: 0.76rem; }
-  @keyframes floaty {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-  }
-
-  .hero-cta { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
-  .btn { padding: 12px 20px; border-radius: 999px; font-weight: 500; font-size: 0.94rem; }
-  .btn-dark { background: var(--ink); color: #fff; }
-  .btn-line { border: 1px solid var(--line); background: var(--card); }
-
-  /* Scroll reveal */
-  .reveal {
-    opacity: 0; transform: translateY(34px);
-    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2, .7, .2, 1);
-  }
-  .reveal.l { transform: translateX(-50px); }
-  .reveal.r { transform: translateX(50px); }
-  .reveal.in { opacity: 1; transform: none; }
-  .d1 { transition-delay: 0.1s; }
-  .d2 { transition-delay: 0.2s; }
-  .d3 { transition-delay: 0.3s; }
-
-  /* Sections */
-  section { padding: 70px 0 0; scroll-margin-top: 70px; }
-  .sec-head {
-    display: flex; gap: 12px; align-items: baseline;
-    border-top: 1px solid var(--line); padding-top: 14px; margin-bottom: 24px;
-  }
-  .num { font-size: 0.72rem; color: var(--red); letter-spacing: 0.14em; }
-  h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 2.4rem; line-height: 1; }
-
-  .work {
-    border: 1px dashed rgba(18, 18, 18, 0.2); border-radius: 20px; padding: 34px 20px; text-align: center;
-    background:
-      repeating-linear-gradient(135deg, transparent 0 14px, rgba(18, 18, 18, 0.03) 14px 15px),
-      var(--card);
-  }
-  .work .big-t { font-family: 'Instrument Serif', Georgia, serif; font-size: 2rem; line-height: 1.1; margin: 14px 0 6px; }
-  .work small { color: var(--muted); font-size: 0.92rem; }
   .pulse {
-    display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--red);
+    display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--red);
     animation: pulse 1.6s infinite;
   }
   @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(200, 16, 46, 0.5); }
-    70% { box-shadow: 0 0 0 12px rgba(200, 16, 46, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(200, 16, 46, 0); }
+    0% { box-shadow: 0 0 0 0 rgba(255, 45, 61, 0.6); }
+    70% { box-shadow: 0 0 0 10px rgba(255, 45, 61, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 45, 61, 0); }
   }
+  .big-name {
+    position: absolute; left: 0; right: 0; top: 66px; z-index: 0;
+    font-family: 'Anton', sans-serif; text-transform: uppercase; line-height: 0.86;
+    font-size: clamp(4.6rem, 27vw, 8.5rem); letter-spacing: -0.01em; user-select: none;
+  }
+  .big-name .solid { display: block; }
+  .big-name .outline { display: block; color: transparent; -webkit-text-stroke: 1.5px rgba(245, 243, 238, 0.5); }
+
+  .stage { position: relative; height: 470px; margin-top: 150px; }
+  .photo-wrap {
+    position: absolute; left: 50%; bottom: 0; z-index: 2;
+    width: min(300px, 80vw); transform: translate(-50%, 0);
+  }
+  .photo {
+    display: block; width: 100%; height: auto;
+    filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.6));
+    animation: bob 5s ease-in-out infinite;
+  }
+  @keyframes bob { 50% { transform: translateY(-8px); } }
+
+  .glass {
+    position: absolute; z-index: 3; padding: 12px 14px; font-size: 0.8rem;
+    background: rgba(255, 255, 255, 0.07); border: 1px solid var(--line);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-radius: 18px; animation: float 6s ease-in-out infinite;
+  }
+  .glass b { display: block; font-size: 0.95rem; font-weight: 600; }
+  .glass small { color: var(--muted); font-size: 0.74rem; }
+  .g1 { top: 20px; left: 0; animation-delay: -1s; }
+  .g2 { top: 130px; right: 0; animation-delay: -3s; animation-duration: 7s; }
+  .g3 { bottom: 50px; left: 4px; animation-delay: -2s; animation-duration: 5.5s; }
+  .g4 { bottom: 14px; right: 0; animation-delay: -4s; animation-duration: 6.5s; }
+  @keyframes float { 50% { transform: translateY(-12px); } }
+
+  .tagline { color: var(--muted); margin-top: 22px; }
+  .btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+  .btn { padding: 14px 22px; border-radius: 999px; font-weight: 600; font-size: 0.95rem; display: inline-block; }
+  .btn-red { background: var(--red); color: #fff; }
+  .btn-line { border: 1px solid var(--line); background: var(--glass); }
+
+  /* Reveal */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(.2, .7, .2, 1);
+  }
+  .reveal.l { transform: translateX(-60px); }
+  .reveal.r { transform: translateX(60px); }
+  .reveal.in { opacity: 1; transform: none; }
+  .d1 { transition-delay: 0.12s; }
+  .d2 { transition-delay: 0.24s; }
+  .d3 { transition-delay: 0.36s; }
+
+  /* Stats */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 50px; }
+  .stat {
+    border: 1px solid var(--line); border-radius: 18px; padding: 18px 8px;
+    text-align: center; background: var(--glass);
+  }
+  .stat b { display: block; font-family: 'Anton', sans-serif; font-weight: 400; font-size: 2.6rem; line-height: 1; }
+  .stat small { color: var(--muted); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; }
+
+  /* Sections */
+  section { padding: 80px 0 0; scroll-margin-top: 80px; position: relative; z-index: 1; }
+  .kicker {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .kicker::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  h2 {
+    font-family: 'Anton', sans-serif; font-weight: 400; text-transform: uppercase;
+    font-size: clamp(2.6rem, 12vw, 3.8rem); line-height: 0.95; margin: 14px 0 22px;
+  }
+  h2 em { font-style: normal; color: var(--red); }
+
+  .work {
+    position: relative; overflow: hidden; border-radius: 24px; padding: 2px;
+    border: 1px solid var(--line);
+  }
+  .work::before {
+    content: ""; position: absolute; inset: -60%;
+    background: conic-gradient(from 0deg, transparent 0 70%, rgba(255, 45, 61, 0.8) 85%, transparent 100%);
+    animation: spin 5s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .work .inner {
+    position: relative; background: #0f0f11; border-radius: 22px;
+    padding: 40px 20px; text-align: center;
+  }
+  .work h3 { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 2rem; text-transform: uppercase; margin-top: 14px; }
+  .work p { color: var(--muted); font-size: 0.92rem; margin-top: 6px; }
 
   .lede {
-    font-family: 'Instrument Serif', Georgia, serif; font-size: 1.7rem; line-height: 1.22; margin-bottom: 18px;
+    font-family: 'Anton', sans-serif; font-weight: 400; text-transform: uppercase;
+    font-size: clamp(1.8rem, 8vw, 2.3rem); line-height: 1.1;
   }
-  .lede em { color: var(--red); }
-  .body-txt { color: #3e3c38; font-size: 0.98rem; margin-bottom: 14px; }
-  .tl { margin-top: 26px; border-left: 1px solid var(--line); padding-left: 22px; }
-  .tl li { list-style: none; position: relative; padding-bottom: 22px; }
-  .tl li:last-child { padding-bottom: 0; }
-  .tl li::before {
-    content: ""; position: absolute; left: -27px; top: 6px;
-    width: 9px; height: 9px; border-radius: 50%; background: var(--red);
+  .lede em { font-style: normal; color: var(--red); }
+  .body-txt { color: #bdbab3; font-size: 0.98rem; margin-top: 16px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .chips span {
+    border: 1px solid var(--line); padding: 7px 14px; border-radius: 999px;
+    font-size: 0.84rem; background: var(--glass);
   }
-  .tl li:nth-child(n+2)::before { background: var(--ink); }
-  .tl b { display: block; font-weight: 600; }
-  .tl small { color: var(--muted); font-size: 0.88rem; }
 
   .svc {
     display: flex; justify-content: space-between; align-items: center; gap: 12px;
-    padding: 18px 0; border-top: 1px solid var(--line); transition: transform 0.3s;
+    padding: 20px 0; border-top: 1px solid var(--line);
   }
   .svc:last-child { border-bottom: 1px solid var(--line); }
-  .svc:hover { transform: translateX(6px); }
-  .svc .n { font-size: 0.72rem; color: var(--muted); margin-right: 12px; }
-  .svc h3 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 1.5rem; }
-  .svc:hover h3 { color: var(--red); }
+  .svc .n { font-size: 0.72rem; color: var(--muted); margin-right: 14px; letter-spacing: 0.1em; }
+  .svc h3 {
+    font-family: 'Anton', sans-serif; font-weight: 400; font-size: 1.7rem; text-transform: uppercase;
+    display: inline-block; transition: transform 0.35s, color 0.35s;
+  }
+  .svc:hover h3 { transform: translateX(12px); color: var(--red); }
   .soon {
-    font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
-    border: 1px solid var(--line); padding: 5px 10px; border-radius: 999px; color: var(--muted);
+    font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap;
+    border: 1px solid var(--line); padding: 6px 11px; border-radius: 999px; color: var(--muted);
   }
 
   .big {
-    display: block; font-family: 'Instrument Serif', Georgia, serif;
-    font-size: clamp(2.5rem, 12vw, 3.6rem); line-height: 1; margin-bottom: 24px;
+    display: inline-block; font-family: 'Anton', sans-serif; font-weight: 400;
+    text-transform: uppercase; font-size: clamp(2.6rem, 14vw, 4.4rem); line-height: 0.95;
   }
-  .big em { color: var(--red); }
-  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .big em { font-style: normal; color: var(--red); }
 
-  /* Footer */
   .foot {
     display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
     color: var(--muted); font-size: 0.8rem;
-    margin-top: 60px; border-top: 1px solid var(--line); padding-top: 16px;
+    margin-top: 70px; border-top: 1px solid var(--line); padding-top: 16px;
   }
 
   /* Bottom nav */
   .bnav {
     position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 40;
     display: flex; gap: 2px; padding: 6px;
-    background: rgba(255, 255, 255, 0.9);
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    background: rgba(20, 20, 22, 0.85);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
     border: 1px solid var(--line); border-radius: 999px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
   }
   .bnav a {
-    font-size: 0.74rem; padding: 8px 10px; border-radius: 999px; color: var(--muted);
-    transition: background 0.3s, color 0.3s; white-space: nowrap;
+    font-size: 0.72rem; padding: 8px 10px; border-radius: 999px; color: var(--muted);
+    white-space: nowrap; transition: background 0.3s, color 0.3s;
   }
-  .bnav a.active { background: var(--ink); color: #fff; }
+  .bnav a.active { background: var(--red); color: #fff; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -232,83 +244,90 @@
 </head>
 <body>
 
+<div class="glow" id="glow"></div>
+<div class="grain"></div>
 <div class="progress" id="progress"></div>
 
-<header class="top">
+<header class="nav">
   <div class="wrap">
-    <a class="mark" href="#home">Ayaan<em>.</em></a>
-    <a class="pill" href="#contact">Let's talk ↗</a>
+    <a class="logo" href="#home">AA<span>.</span></a>
+    <a class="pill magnet" href="#contact">Let's talk ↗</a>
   </div>
 </header>
 
-<div class="marquee" aria-hidden="true">
-  <div class="track">
-    <span>Developer · Builder · Kashmir · Available for work ·</span>
-    <span>Developer · Builder · Kashmir · Available for work ·</span>
+<div class="marquee">
+  <div class="mq">
+    <span>Developer <i>✦</i> Builder <i>✦</i> Kashmir <i>✦</i> Available for work <i>✦</i></span>
+    <span>Developer <i>✦</i> Builder <i>✦</i> Kashmir <i>✦</i> Available for work <i>✦</i></span>
   </div>
 </div>
 
 <main class="wrap">
 
   <section id="home" class="hero" style="padding-top:0">
-    <div class="eyebrow">
-      <span class="live">Available for work</span>
-      <span>Portfolio · 2026</span>
+    <div class="avail"><span class="pulse"></span> Available for work</div>
+
+    <div class="big-name" aria-hidden="true">
+      <span class="solid">Ayaan</span>
+      <span class="outline">Assad</span>
     </div>
 
-    <div class="dev-tag">Developer</div>
-    <h1>
-      <span class="ln"><span style="--d:0">Ayaan</span></span>
-      <span class="ln red"><span style="--d:1">Assad</span></span>
-    </h1>
-    <p class="role">Building for the web, from Kashmir.</p>
-
-    <div class="photo-wrap">
-      <div class="photo-inner">
+    <div class="stage">
+      <div class="photo-wrap" id="photoWrap">
         <img class="photo" src="./me.png" alt="Ayaan Assad">
       </div>
+      <div class="glass g1"><b>Developer</b><small>From Kashmir</small></div>
+      <div class="glass g2"><b>Open to work</b><small>Freelance &amp; collab</small></div>
+      <div class="glass g3"><b>Kashmir, India</b><small id="clock">--:--:--</small></div>
+      <div class="glass g4"><b>21 years</b><small>BA Political Science</small></div>
     </div>
 
-    <div class="minis">
-      <div class="card">
-        <b>Open to work</b>
-        <small>Freelance & collaborations</small>
-      </div>
-      <div class="card b">
-        <b>Kashmir, India</b>
-        <small id="clock">--:--:--</small>
-      </div>
-    </div>
-
-    <div class="hero-cta">
-      <a class="btn btn-dark" href="#work">View my work ↓</a>
-      <a class="btn btn-line" href="#about">About me</a>
+    <p class="tagline">Developer from Kashmir, building for the web.</p>
+    <div class="btns">
+      <a class="btn btn-red magnet" href="#work">View my work ↓</a>
+      <a class="btn btn-line magnet" href="#about">About me</a>
     </div>
   </section>
+
+  <div class="stats reveal">
+    <div class="stat"><b data-count="21">0</b><small>Years old</small></div>
+    <div class="stat"><b data-count="3">0</b><small>Languages</small></div>
+    <div class="stat"><b>∞</b><small>Ideas</small></div>
+  </div>
 
   <section id="work">
-    <div class="sec-head reveal"><span class="num">01</span><h2>Work</h2></div>
+    <div class="kicker reveal">01 — Work</div>
+    <h2 class="reveal">Selected <em>work</em></h2>
     <div class="work reveal d1">
-      <span class="pulse"></span>
-      <div class="big-t">Projects coming soon</div>
-      <small>Under maintenance. Jald add honge.</small>
+      <div class="inner">
+        <span class="pulse"></span>
+        <h3>Under maintenance</h3>
+        <p>Projects jald add honge.</p>
+      </div>
     </div>
   </section>
 
+  <div class="marquee hot" style="margin-top:80px">
+    <div class="mq rev">
+      <span>Open to work <i>✦</i> Freelance <i>✦</i> Projects soon <i>✦</i> Let's build <i>✦</i></span>
+      <span>Open to work <i>✦</i> Freelance <i>✦</i> Projects soon <i>✦</i> Let's build <i>✦</i></span>
+    </div>
+  </div>
+
   <section id="about">
-    <div class="sec-head reveal l"><span class="num">02</span><h2>About</h2></div>
-    <p class="lede reveal">Hi, I'm Ayaan Assad, a 21-year-old <em>developer</em> from Kashmir.</p>
+    <div class="kicker reveal">02 — About</div>
+    <h2 class="reveal">About <em>me</em></h2>
+    <p class="lede reveal">I'm Ayaan Assad, 21, a <em>developer</em> from Kashmir.</p>
     <p class="body-txt reveal d1">I'm pursuing my BA in Political Science while teaching myself to build things for the web. I enjoy turning rough ideas into clean, working projects.</p>
     <p class="body-txt reveal d2">Every line of code is a step toward something bigger. I'm always learning and always building, and I'm open to freelance work and collaborations.</p>
-    <ul class="tl reveal d2">
-      <li><b>Studying</b><small>BA Political Science</small></li>
-      <li><b>Learning</b><small>Java, C and HTML</small></li>
-      <li><b>Building</b><small>Web projects, coming soon</small></li>
-    </ul>
+    <div class="chips reveal d2">
+      <span>Java</span><span>C</span><span>HTML</span>
+    </div>
   </section>
 
   <section id="services">
-    <div class="sec-head reveal r"><span class="num">03</span><h2>Services</h2></div>
+    <div class="kicker reveal r">03 — Services</div>
+    <h2 class="reveal r">What I <em>do</em></h2>
     <div class="svc reveal d1">
       <div><span class="n">01</span><h3>Websites</h3></div>
       <span class="soon">Coming soon</span>
@@ -317,7 +336,7 @@
       <div><span class="n">02</span><h3>Mobile apps</h3></div>
       <span class="soon">Coming soon</span>
     </div>
-    <div class="svc reveal d3">
+    <div class="svc reveal d2">
       <div><span class="n">03</span><h3>Web apps &amp; dashboards</h3></div>
       <span class="soon">Coming soon</span>
     </div>
@@ -328,11 +347,12 @@
   </section>
 
   <section id="contact">
-    <div class="sec-head reveal l"><span class="num">04</span><h2>Contact</h2></div>
+    <div class="kicker reveal l">04 — Contact</div>
+    <h2 class="reveal l">Let's talk</h2>
     <a class="big reveal" href="mailto:Sugarrdaddyyy111@gmail.com">Let's work <em>together</em> ↗</a>
-    <div class="btn-row reveal d1">
-      <a class="btn btn-dark" href="mailto:Sugarrdaddyyy111@gmail.com">Email me</a>
-      <a class="btn btn-line" href="https://instagram.com/sugarrdaddyyy111" target="_blank" rel="noopener">Instagram</a>
+    <div class="btns reveal d1" style="justify-content:flex-start">
+      <a class="btn btn-red magnet" href="mailto:Sugarrdaddyyy111@gmail.com">Email me</a>
+      <a class="btn btn-line magnet" href="https://instagram.com/sugarrdaddyyy111" target="_blank" rel="noopener">Instagram</a>
     </div>
   </section>
 
@@ -367,7 +387,7 @@
     tick();
     setInterval(tick, 1000);
 
-    // Reveal elements on scroll
+    // Reveal on scroll
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) {
@@ -378,17 +398,60 @@
     }, { threshold: 0.15 });
     document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
 
-    // Scroll progress bar
+    // Counting numbers
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target, end = parseInt(el.getAttribute('data-count'), 10), start = null;
+        function step(ts) {
+          if (!start) start = ts;
+          var p = Math.min((ts - start) / 1200, 1);
+          el.textContent = Math.floor(p * end);
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+        cio.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('[data-count]').forEach(function (el) { cio.observe(el); });
+
+    // Scroll progress and photo parallax
     var progress = document.getElementById('progress');
-    window.addEventListener('scroll', function () {
+    var photoWrap = document.getElementById('photoWrap');
+    var ticking = false;
+    function onScroll() {
       var h = document.documentElement;
       var max = h.scrollHeight - h.clientHeight;
       progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+      photoWrap.style.transform = 'translate(-50%, ' + (-h.scrollTop * 0.12) + 'px)';
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
     }, { passive: true });
 
-    // Highlight the active section in the bottom nav
+    // Cursor glow
+    var glow = document.getElementById('glow');
+    window.addEventListener('pointermove', function (e) {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+      glow.style.opacity = 1;
+    }, { passive: true });
+
+    // Magnetic buttons
+    document.querySelectorAll('.magnet').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        var x = e.clientX - r.left - r.width / 2;
+        var y = e.clientY - r.top - r.height / 2;
+        el.style.transform = 'translate(' + (x * 0.2) + 'px, ' + (y * 0.3) + 'px)';
+      });
+      el.addEventListener('pointerleave', function () { el.style.transform = ''; });
+    });
+
+    // Active section in bottom nav
     var links = document.querySelectorAll('#bnav a');
-    var secIo = new IntersectionObserver(function (entries) {
+    var sio = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) {
           links.forEach(function (a) {
@@ -399,7 +462,7 @@
     }, { rootMargin: '-45% 0px -50% 0px' });
     ['home', 'work', 'about', 'services', 'contact'].forEach(function (id) {
       var el = document.getElementById(id);
-      if (el) secIo.observe(el);
+      if (el) sio.observe(el);
     });
   })();
 </script>

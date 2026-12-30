@@ -74,13 +74,28 @@
 
   .hero {
     position: relative; z-index: 1; text-align: center;
-    padding: 48px 0 250px;
+    padding: 48px 0 260px; overflow: hidden; border-radius: 24px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  }
+  .hero-bg img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center 25%;
+    filter: grayscale(1) contrast(1.12) brightness(0.45);
+    transform: scale(1.04);
+  }
+  .hero-bg::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 50% 25%, rgba(255, 45, 61, 0.16), transparent 60%),
+      linear-gradient(to bottom, rgba(10, 10, 11, 0.65) 0%, rgba(10, 10, 11, 0.35) 50%, var(--bg) 100%);
   }
   .hero-in { position: relative; z-index: 2; }
   .role-tag {
     display: inline-block; font-family: 'Space Grotesk', sans-serif; text-transform: uppercase;
     letter-spacing: 0.24em; font-size: 0.78rem; font-weight: 700; color: var(--red);
-    border: 1px solid rgba(255, 45, 61, 0.4); padding: 6px 16px; border-radius: 999px;
+    border: 1px solid rgba(255, 45, 61, 0.45); background: rgba(10, 10, 11, 0.65);
+    padding: 6px 16px; border-radius: 999px;
   }
 
   .name-wrap { overflow: hidden; margin-top: 18px; padding: 4px 0; }
@@ -100,18 +115,18 @@
     to { transform: none; opacity: 1; }
   }
 
-  .tagline { color: var(--muted); margin-top: 20px; font-size: 1rem; }
+  .tagline { color: #d6d3cd; margin-top: 20px; font-size: 1rem; }
   .btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
   .btn { padding: 13px 22px; border-radius: 999px; font-weight: 600; font-size: 0.95rem; display: inline-block; }
   .btn-red { background: var(--red); color: #fff; }
-  .btn-line { border: 1px solid var(--line); background: var(--glass); }
+  .btn-line { border: 1px solid var(--line); background: rgba(10, 10, 11, 0.65); }
 
   .info {
     display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
     max-width: 340px; margin: 30px auto 0;
   }
   .card {
-    background: var(--glass); border: 1px solid var(--line); border-radius: 16px;
+    background: rgba(15, 15, 17, 0.72); border: 1px solid var(--line); border-radius: 16px;
     padding: 14px 16px; text-align: left; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   }
   .card b { display: block; font-size: 0.92rem; font-weight: 600; }
@@ -119,12 +134,12 @@
 
   .scene {
     position: absolute; left: 50%; transform: translateX(-50%);
-    bottom: 0; width: 100vw; height: 300px; z-index: 0; pointer-events: none;
+    bottom: 0; width: 100vw; height: 220px; z-index: 1; pointer-events: none;
   }
   .scene svg { width: 100%; height: 100%; display: block; }
   .scene::before {
     content: ""; position: absolute; inset: 0; z-index: 1;
-    background: linear-gradient(to bottom, var(--bg) 0%, rgba(10, 10, 11, 0) 45%);
+    background: linear-gradient(to bottom, transparent 0%, var(--bg) 95%);
   }
 
   .reveal {
@@ -245,7 +260,7 @@
     .nav .wrap { height: 72px; }
     .hero { padding: 72px 0 320px; }
     .name { font-size: clamp(5rem, 9.5vw, 7.6rem); }
-    .scene { height: 380px; }
+    .scene { height: 280px; }
     .info { max-width: 460px; }
     .lede { font-size: 2.1rem; }
     .body-txt { font-size: 1.05rem; max-width: 640px; }
@@ -286,25 +301,21 @@
 <main class="wrap">
 
   <section id="home" class="hero" style="padding-top:40px">
+    <div class="hero-bg" aria-hidden="true">
+      <img src="./16328.jpg?v=14" alt="" onerror="this.onerror=null;this.src='./kashmir.png?v=14';">
+    </div>
+
     <div class="scene" aria-hidden="true">
       <svg viewBox="0 0 1000 500" preserveAspectRatio="xMidYMax slice">
         <defs>
-          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#050a18"/>
-            <stop offset="0.6" stop-color="#0d2f78"/>
-            <stop offset="1" stop-color="#1f63d6"/>
-          </linearGradient>
           <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#8fb4ea"/>
             <stop offset="1" stop-color="#2c5ba8"/>
           </linearGradient>
         </defs>
-        <rect width="1000" height="500" fill="url(#sky)"/>
-        <path d="M0 330 L90 240 L160 290 L250 190 L340 280 L420 210 L520 300 L610 180 L700 280 L790 210 L880 290 L960 230 L1000 260 L1000 500 L0 500 Z" fill="url(#far)" opacity="0.55"/>
-        <path d="M0 380 L120 300 L210 350 L330 270 L450 360 L560 290 L680 370 L800 300 L920 360 L1000 320 L1000 500 L0 500 Z" fill="#14346e"/>
+        <path d="M0 330 L90 240 L160 290 L250 190 L340 280 L420 210 L520 300 L610 180 L700 280 L790 210 L880 290 L960 230 L1000 260 L1000 500 L0 500 Z" fill="url(#far)" opacity="0.35"/>
+        <path d="M0 380 L120 300 L210 350 L330 270 L450 360 L560 290 L680 370 L800 300 L920 360 L1000 320 L1000 500 L0 500 Z" fill="#14346e" opacity="0.7"/>
         <path d="M0 430 L140 380 L260 420 L400 370 L560 430 L700 385 L860 430 L1000 400 L1000 500 L0 500 Z" fill="#070b16"/>
-        <circle cx="500" cy="378" r="6" fill="#05070d"/>
-        <rect x="496" y="384" width="8" height="26" rx="3" fill="#05070d"/>
       </svg>
     </div>
 

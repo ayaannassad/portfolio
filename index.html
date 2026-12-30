@@ -63,7 +63,6 @@
   }
   @keyframes barFlow { to { background-position: -200% 0; } }
 
-  /* Header */
   .nav {
     position: sticky; top: 0; z-index: 30; width: 100%;
     background: rgba(12, 13, 16, 0.72);
@@ -95,7 +94,6 @@
   }
   .pill:hover { border-color: var(--red); transform: translateY(-1px); }
 
-  /* Telemetry Strip */
   .telemetry {
     border-bottom: 1px solid var(--line);
     background: rgba(14, 15, 19, 0.68);
@@ -122,7 +120,6 @@
     box-shadow: 0 0 8px rgba(255, 45, 61, 0.55); display: inline-block;
   }
 
-  /* Hero */
   .hero {
     position: relative; z-index: 1; text-align: center;
     min-height: min(74dvh, 640px);
@@ -254,30 +251,6 @@
   }
   @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,45,61,0.45); } 70% { box-shadow: 0 0 0 10px rgba(255,45,61,0); } 100% { box-shadow: 0 0 0 0 rgba(255,45,61,0); } }
 
-  /* Video Reel Card */
-  .reel-box {
-    margin-top: 16px;
-    background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(16,17,22,0.8));
-    backdrop-filter: blur(22px) saturate(150%);
-    -webkit-backdrop-filter: blur(22px) saturate(150%);
-    border: 1px solid rgba(255,255,255,0.16);
-    border-radius: 24px;
-    padding: 16px;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.18);
-  }
-  .reel-head {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    margin-bottom: 12px;
-  }
-  .reel-head b {
-    font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.02em;
-  }
-  .reel-box video {
-    width: 100%; max-height: 480px; display: block;
-    border-radius: 16px; background: #050507;
-    border: 1px solid rgba(255,255,255,0.12);
-  }
-
   .two-col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; align-items: start; width: 100%; }
   .lede { font-family: 'Inter', sans-serif; font-weight: 500; font-size: clamp(1.35rem, 4.5vw, 1.95rem); line-height: 1.28; }
   .lede em { font-style: normal; color: var(--red); }
@@ -330,7 +303,6 @@
     color: var(--muted); font-size: 0.82rem; margin-top: 38px; border-top: 1px solid var(--line); padding-top: 16px;
   }
 
-  /* Floating Glass Dock */
   .bnav {
     position: fixed; bottom: calc(12px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
     z-index: 40; display: flex; gap: 4px; padding: 6px; max-width: calc(100% - 16px);
@@ -447,16 +419,6 @@
           <p>10-minute Chess.com match notes (Ding_Walk) alongside dark-mode UI experiments.</p>
         </div>
       </div>
-    </div>
-
-    <div class="reel-box reveal">
-      <div class="reel-head">
-        <b>Showcase Reel</b>
-        <span class="work-tag">AUDIO ON</span>
-      </div>
-      <video controls playsinline preload="metadata" poster="./hero.jpg?v=33">
-        <source src="./video.mp4?v=1" type="video/mp4">
-      </video>
     </div>
   </section>
 

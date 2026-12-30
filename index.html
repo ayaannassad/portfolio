@@ -92,7 +92,7 @@
 
   .hero {
     position: relative; z-index: 1; text-align: center;
-    padding: 72px 0 320px; overflow: hidden; border-radius: 28px; margin-top: 24px;
+    padding: 78px 0 110px; overflow: hidden; border-radius: 28px; margin-top: 24px;
     border: 1px solid var(--line);
   }
   .hero-bg {
@@ -113,7 +113,7 @@
     content: ""; position: absolute; inset: 0;
     background:
       radial-gradient(circle at 50% 25%, rgba(255, 45, 61, 0.22), transparent 60%),
-      linear-gradient(to bottom, rgba(10, 10, 11, 0.65) 0%, rgba(10, 10, 11, 0.32) 50%, var(--bg) 100%);
+      linear-gradient(to bottom, rgba(10, 10, 11, 0.65) 0%, rgba(10, 10, 11, 0.35) 55%, var(--bg) 100%);
   }
   .hero-in { position: relative; z-index: 2; }
   .role-tag {
@@ -172,18 +172,6 @@
   .card:hover { transform: translateY(-4px); border-color: rgba(255,45,61,0.45); }
   .card b { display: block; font-size: 1rem; font-weight: 600; }
   .card small { color: var(--muted); font-size: 0.82rem; font-variant-numeric: tabular-nums; }
-
-  .scene {
-    position: absolute; left: 0; bottom: 0; width: 100%; height: 280px;
-    z-index: 1; pointer-events: none;
-    transform: translate3d(calc(var(--px, 0px) * -0.5), 0, 0);
-    transition: transform 0.25s ease-out;
-  }
-  .scene svg { width: 100%; height: 100%; display: block; }
-  .scene::before {
-    content: ""; position: absolute; inset: 0; z-index: 1;
-    background: linear-gradient(to bottom, transparent 0%, var(--bg) 95%);
-  }
 
   .reveal {
     opacity: 0; transform: translateY(38px) scale(0.98);
@@ -340,21 +328,7 @@
 
   <section id="home" class="hero">
     <div class="hero-bg" id="heroBg" aria-hidden="true">
-      <img src="./hero.jpg?v=20" alt="">
-    </div>
-
-    <div class="scene" id="scene" aria-hidden="true">
-      <svg viewBox="0 0 1000 500" preserveAspectRatio="xMidYMax slice">
-        <defs>
-          <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#8fb4ea"/>
-            <stop offset="1" stop-color="#2c5ba8"/>
-          </linearGradient>
-        </defs>
-        <path d="M0 330 L90 240 L160 290 L250 190 L340 280 L420 210 L520 300 L610 180 L700 280 L790 210 L880 290 L960 230 L1000 260 L1000 500 L0 500 Z" fill="url(#far)" opacity="0.35"/>
-        <path d="M0 380 L120 300 L210 350 L330 270 L450 360 L560 290 L680 370 L800 300 L920 360 L1000 320 L1000 500 L0 500 Z" fill="#14346e" opacity="0.7"/>
-        <path d="M0 430 L140 380 L260 420 L400 370 L560 430 L700 385 L860 430 L1000 400 L1000 500 L0 500 Z" fill="#070b16"/>
-      </svg>
+      <img src="./hero.jpg?v=21" alt="">
     </div>
 
     <div class="hero-in">
@@ -545,7 +519,6 @@
 
     var glow = document.getElementById('glow');
     var heroBg = document.getElementById('heroBg');
-    var scene = document.getElementById('scene');
     window.addEventListener('pointermove', function (e) {
       glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; glow.style.opacity = '1';
       var nx = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * 24;
@@ -554,12 +527,8 @@
         heroBg.style.setProperty('--px', (-nx).toFixed(1) + 'px');
         heroBg.style.setProperty('--py', (-ny).toFixed(1) + 'px');
       }
-      if (scene) {
-        scene.style.setProperty('--px', (nx * 0.6).toFixed(1) + 'px');
-      }
     }, { passive: true });
 
-    // 3D tilt on Work cards
     document.querySelectorAll('.work').forEach(function (card) {
       card.addEventListener('pointermove', function (e) {
         var r = card.getBoundingClientRect();

@@ -302,7 +302,7 @@
 
   <section id="home" class="hero" style="padding-top:40px">
     <div class="hero-bg" aria-hidden="true">
-      <img src="./Hero.jpg?v=15" alt="" onerror="this.onerror=null;this.src='./kashmir.png?v=15';">
+      <img src="./hero.jpg?v=16" alt="" onerror="this.onerror=null;this.src='./kashmir.png?v=16';">
     </div>
 
     <div class="scene" aria-hidden="true">
@@ -532,9 +532,13 @@
       if (bar) bar.style.width = pct + '%';
 
       var currentId = 'home';
-      var marker = window.scrollY + window.innerHeight * 0.35;
-      for (var i = 0; i < sections.length; i++) {
-        if (sections[i].offsetTop <= marker) currentId = sections[i].id;
+      if (window.scrollY + window.innerHeight >= doc.scrollHeight - 24) {
+        currentId = 'contact';
+      } else {
+        var marker = window.scrollY + window.innerHeight * 0.65;
+        for (var i = 0; i < sections.length; i++) {
+          if (sections[i].offsetTop <= marker) currentId = sections[i].id;
+        }
       }
       navLinks.forEach(function (a) {
         a.classList.toggle('active', a.getAttribute('data-s') === currentId);

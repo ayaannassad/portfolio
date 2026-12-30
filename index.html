@@ -27,9 +27,15 @@
   a { color: inherit; text-decoration: none; }
   .wrap { max-width: 520px; margin: 0 auto; padding: 0 22px; position: relative; z-index: 1; }
 
+  /* Starfield (full page background) */
+  #stars {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0;
+  }
+
   .glow {
     position: fixed; width: 420px; height: 420px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 45, 61, 0.2), transparent 65%);
+    background: radial-gradient(circle, rgba(255, 45, 61, 0.18), transparent 65%);
     pointer-events: none; transform: translate(-50%, -50%);
     left: -999px; top: -999px; z-index: 0; transition: opacity 0.3s;
   }
@@ -60,7 +66,7 @@
   /* Strip */
   .strip {
     overflow: hidden; white-space: nowrap; border-block: 1px solid var(--line);
-    padding: 14px 0; position: relative; z-index: 1;
+    padding: 14px 0; position: relative; z-index: 1; background: rgba(10, 10, 11, 0.6);
   }
   .track { display: inline-flex; animation: run 14s linear infinite; }
   .track span {
@@ -95,7 +101,7 @@
   }
   .card {
     background: var(--glass); border: 1px solid var(--line); border-radius: 16px;
-    padding: 14px 16px; text-align: left;
+    padding: 14px 16px; text-align: left; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   }
   .card b { display: block; font-size: 0.92rem; font-weight: 600; }
   .card small { color: var(--muted); font-size: 0.76rem; }
@@ -244,6 +250,7 @@
 </head>
 <body>
 
+<canvas id="stars" aria-hidden="true"></canvas>
 <div class="glow" id="glow"></div>
 <div class="grain"></div>
 <div class="progress" id="progress"></div>
@@ -373,6 +380,82 @@
     }
     tick();
     setInterval(tick, 1000);
+
+    // Starfield with twinkling stars and an occasional shooting star
+    var cv = document.getElementById('stars');
+    var ctx = cv.getContext('2d');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var W, H, DPR, stars = [], shoot = null, nextShoot = 0;
+
+    function build() {
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      cv.width = W * DPR;
+      cv.height = H * DPR;
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      var count = Math.min(200, Math.round((W * H) / 3500));
+      stars = [];
+      for (var i = 0; i < count; i++) {
+        stars.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: Math.random() * 1.3 + 0.2,
+          sp: Math.random() * 1.4 + 0.4,
+          p: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function newShot(t) {
+      shoot = {
+        x: Math.random() * W * 0.6 + W * 0.3,
+        y: Math.random() * H * 0.3,
+        vx: -7, vy: 4,
+        life: 0, t0: t
+      };
+      nextShoot = t + 5000 + Math.random() * 6000;
+    }
+
+    function draw(t) {
+      ctx.clearRect(0, 0, W, H);
+
+      for (var i = 0; i < stars.length; i++) {
+        var s = stars[i];
+        var a = 0.3 + 0.7 * Math.abs(Math.sin(t * 0.0006 * s.sp + s.p));
+        ctx.globalAlpha = a;
+        ctx.fillStyle = '#f5f3ee';
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (!shoot && t > nextShoot) newShot(t);
+      if (shoot) {
+        shoot.life++;
+        shoot.x += shoot.vx;
+        shoot.y += shoot.vy;
+        var fade = Math.max(0, 1 - shoot.life / 50);
+        var grad = ctx.createLinearGradient(shoot.x, shoot.y, shoot.x - 80, shoot.y - 46);
+        grad.addColorStop(0, 'rgba(255,255,255,' + fade + ')');
+        grad.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(shoot.x, shoot.y);
+        ctx.lineTo(shoot.x - 80, shoot.y - 46);
+        ctx.stroke();
+        if (shoot.life > 50) shoot = null;
+      }
+
+      ctx.globalAlpha = 1;
+      if (!reduce) requestAnimationFrame(draw);
+    }
+
+    build();
+    window.addEventListener('resize', build);
+    requestAnimationFrame(draw);
 
     // Reveal on scroll
     var io = new IntersectionObserver(function (entries) {

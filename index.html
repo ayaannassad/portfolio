@@ -77,36 +77,40 @@
   @keyframes mq { to { transform: translateX(-50%); } }
 
   /* Hero */
-  .hero { padding-top: 28px; text-align: center; position: relative; z-index: 1; }
+  .hero { padding-top: 28px; text-align: center; position: relative; z-index: 1; overflow: hidden; }
   .role-tag {
     display: inline-block; font-family: 'Anton', sans-serif; text-transform: uppercase;
     letter-spacing: 0.3em; font-size: 0.9rem; color: var(--red);
     border: 1px solid rgba(255, 45, 61, 0.4); padding: 6px 16px; border-radius: 999px;
   }
-  .name {
-    font-family: 'Anton', sans-serif; font-weight: 400; text-transform: uppercase;
-    font-size: clamp(3.6rem, 24vw, 7rem); line-height: 0.9; margin-top: 18px;
+
+  /* Slides: big name behind photo, like the reference */
+  .hero-slide {
+    position: relative; width: 100%; max-width: 340px; margin: 28px auto 0;
+    aspect-ratio: 4 / 5;
   }
-  .name .solid { display: block; }
-  .name .outline { display: block; color: transparent; -webkit-text-stroke: 1.5px rgba(245, 243, 238, 0.55); }
+  .ghost {
+    position: absolute; left: 50%; top: 2%; transform: translateX(-50%);
+    z-index: 0; font-family: 'Anton', sans-serif; text-transform: uppercase;
+    font-size: clamp(3.6rem, 26vw, 5.8rem); line-height: 0.86;
+    white-space: nowrap; text-align: center; pointer-events: none; color: var(--ink);
+  }
+  .ghost span { display: block; }
+  .ghost .o { color: transparent; -webkit-text-stroke: 1.5px rgba(245, 243, 238, 0.55); }
+  .hero-slide .me {
+    position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 92%;
+    object-fit: contain; object-position: bottom; z-index: 1;
+  }
+
   .tagline { color: var(--muted); margin-top: 18px; font-size: 1rem; }
   .btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
   .btn { padding: 14px 22px; border-radius: 999px; font-weight: 600; font-size: 0.95rem; display: inline-block; }
   .btn-red { background: var(--red); color: #fff; }
   .btn-line { border: 1px solid var(--line); background: var(--glass); }
 
-  .hero-media { margin-top: 30px; }
-  .photo-card {
-    width: 100%; max-width: 340px; margin: 0 auto;
-    aspect-ratio: 4 / 5; border-radius: 24px; overflow: hidden;
-    border: 1px solid var(--line); background: #e9e9e9;
-    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
-  }
-  .photo-card img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
-
   .info {
     display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-    max-width: 340px; margin: 14px auto 0;
+    max-width: 340px; margin: 16px auto 0;
   }
   .card {
     background: var(--glass); border: 1px solid var(--line); border-radius: 16px;
@@ -115,14 +119,27 @@
   .card b { display: block; font-size: 0.9rem; font-weight: 600; }
   .card small { color: var(--muted); font-size: 0.74rem; }
 
-  /* Art images */
-  .art {
-    margin: 26px 0 0; border-radius: 22px; overflow: hidden;
-    border: 1px solid var(--line); background: #0f0f11;
+  /* Gallery slides (alternate right / left) */
+  .gallery { position: relative; z-index: 1; padding: 60px 0 0; overflow: hidden; }
+  .slide {
+    opacity: 0;
+    transition: transform 1s cubic-bezier(.2, .7, .2, 1), opacity 0.8s ease;
   }
-  .art img { display: block; width: 100%; height: auto; }
-  .art.dark img { filter: invert(1) grayscale(1) contrast(1.1); }
-  .art.tall img { max-height: 380px; width: 100%; object-fit: contain; }
+  .slide.r { transform: translateX(110vw); }
+  .slide.l { transform: translateX(-110vw); }
+  .slide.in { opacity: 1; transform: none; }
+
+  .g-card {
+    position: relative; width: 100%; max-width: 340px; margin: 0 auto 22px;
+    border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: #0f0f11;
+  }
+  .g-card img { display: block; width: 100%; height: auto; }
+  .g-card.inv img { filter: invert(1) grayscale(1) contrast(1.1); }
+  .g-tag {
+    position: absolute; left: 12px; top: 12px; z-index: 2;
+    font-size: 0.68rem; letter-spacing: 0.14em; color: var(--ink);
+    background: rgba(10, 10, 11, 0.7); padding: 5px 10px; border-radius: 999px;
+  }
 
   /* Reveal */
   .reveal {
@@ -201,9 +218,7 @@
   }
   .svc:last-child { border-bottom: 1px solid var(--line); }
   .svc .n { font-size: 0.72rem; color: var(--muted); margin-right: 14px; letter-spacing: 0.1em; }
-  .svc h3 {
-    font-family: 'Anton', sans-serif; font-weight: 400; font-size: 1.6rem; text-transform: uppercase;
-  }
+  .svc h3 { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 1.6rem; text-transform: uppercase; }
   .soon {
     font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap;
     border: 1px solid var(--line); padding: 6px 11px; border-radius: 999px; color: var(--muted);
@@ -259,15 +274,11 @@
   @media (min-width: 900px) {
     .wrap { max-width: 1040px; }
     .nav .wrap { height: 72px; }
-    .hero {
-      display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center;
-      gap: 40px; text-align: left; padding-top: 40px;
-    }
-    .name { font-size: clamp(6rem, 11vw, 10rem); margin-top: 22px; }
-    .btns { justify-content: flex-start; }
-    .hero-media { margin-top: 0; }
-    .photo-card { margin: 0 0 0 auto; max-width: 420px; }
-    .info { margin: 14px 0 0 auto; max-width: 420px; }
+    .hero { padding-top: 40px; }
+    .hero-slide { max-width: 440px; }
+    .ghost { font-size: clamp(6rem, 14vw, 9rem); }
+    .info { max-width: 440px; }
+    .g-card { max-width: 440px; }
     .skills-row { gap: 16px; }
     .skill b { font-size: 3.6rem; }
     .lede { font-size: 2.6rem; }
@@ -281,7 +292,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
-    .reveal { opacity: 1; transform: none; }
+    .reveal, .slide { opacity: 1; transform: none; }
   }
 </style>
 </head>
@@ -313,29 +324,48 @@
 <main class="wrap">
 
   <section id="home" class="hero" style="padding-bottom:0">
-    <div class="hero-text">
-      <span class="role-tag">Developer</span>
-      <h1 class="name">
-        <span class="solid">Ayaan</span>
-        <span class="outline">Assad</span>
-      </h1>
-      <p class="tagline">Building websites and apps, one project at a time.</p>
-      <div class="btns">
-        <a class="btn btn-red" href="#work">View my work ↓</a>
-        <a class="btn btn-line" href="#about">About me</a>
+    <span class="role-tag">Developer</span>
+
+    <!-- Slide 1: photo from RIGHT, name behind it -->
+    <div class="hero-slide slide r" id="heroSlide">
+      <div class="ghost" aria-hidden="true">
+        <span>Ayaan</span>
+        <span class="o">Assad</span>
       </div>
+      <img class="me" src="./me.png" alt="Ayaan Assad">
     </div>
 
-    <div class="hero-media">
-      <div class="photo-card">
-        <img src="./me.png" alt="Ayaan Assad">
-      </div>
-      <div class="info">
-        <div class="card"><b>Developer</b><small>Web &amp; apps</small></div>
-        <div class="card"><b>Coding</b><small>Java · C · HTML</small></div>
-        <div class="card"><b>India</b><small id="clock">--:--:--</small></div>
-        <div class="card"><b>Build</b><small>Projects coming soon</small></div>
-      </div>
+    <p class="tagline">Building websites and apps, one project at a time.</p>
+    <div class="btns">
+      <a class="btn btn-red" href="#work">View my work ↓</a>
+      <a class="btn btn-line" href="#about">About me</a>
+    </div>
+
+    <div class="info">
+      <div class="card"><b>Developer</b><small>Web &amp; apps</small></div>
+      <div class="card"><b>Coding</b><small>Java · C · HTML</small></div>
+      <div class="card"><b>India</b><small id="clock">--:--:--</small></div>
+      <div class="card"><b>Build</b><small>Projects coming soon</small></div>
+    </div>
+  </section>
+
+  <!-- Gallery: alternating slides -->
+  <section class="gallery" aria-label="Gallery">
+    <div class="g-card slide l">
+      <span class="g-tag">02 / 05</span>
+      <img src="./art1.jpg" alt="Freedom and weight">
+    </div>
+    <div class="g-card slide r inv">
+      <span class="g-tag">03 / 05</span>
+      <img src="./art2.jpg" alt="Let's talk">
+    </div>
+    <div class="g-card slide l">
+      <span class="g-tag">04 / 05</span>
+      <img src="./art3.jpg" alt="Thinking and learning">
+    </div>
+    <div class="g-card slide r inv">
+      <span class="g-tag">05 / 05</span>
+      <img src="./art4.jpg" alt="Time pressure">
     </div>
   </section>
 
@@ -346,7 +376,6 @@
       <div class="skill reveal d1"><b>C</b><small>Programming</small></div>
       <div class="skill reveal d2"><b>HTML</b><small>Web structure</small></div>
     </div>
-    <figure class="art reveal"><img src="./art3.jpg" alt="Thinking and learning"></figure>
   </section>
 
   <section id="work">
@@ -359,7 +388,6 @@
         <p>Projects jald add honge.</p>
       </div>
     </div>
-    <figure class="art dark reveal"><img src="./art4.jpg" alt="Time pressure"></figure>
   </section>
 
   <div class="marquee hot" style="margin-top:80px">
@@ -374,7 +402,6 @@
     <h2 class="reveal">About <em>me</em></h2>
     <p class="lede reveal">I'm Ayaan Assad, a <em>developer</em>.</p>
     <p class="body-txt reveal d1">I build websites and apps using Java, C and HTML. I'm always learning and always building something new.</p>
-    <figure class="art dark reveal"><img src="./art1.jpg" alt="Freedom and weight"></figure>
   </section>
 
   <section id="services">
@@ -401,8 +428,7 @@
   <section id="contact">
     <div class="kicker reveal l">04 — Contact</div>
     <h2 class="reveal l">Let's talk</h2>
-    <figure class="art dark tall reveal"><img src="./art2.jpg" alt="Let's talk"></figure>
-    <a class="big reveal" href="mailto:Sugarrdaddyyy111@gmail.com" style="margin-top:26px;display:inline-block">Let's work <em>together</em> ↗</a>
+    <a class="big reveal" href="mailto:Sugarrdaddyyy111@gmail.com" style="margin-top:10px;display:inline-block">Let's work <em>together</em> ↗</a>
 
     <a class="crow reveal d1" href="mailto:Sugarrdaddyyy111@gmail.com">
       <span class="ico">
@@ -472,7 +498,22 @@
       }
     });
 
-    // Reveal on scroll
+    // Hero photo slides in as soon as the page opens
+    var heroSlide = document.getElementById('heroSlide');
+    setTimeout(function () { heroSlide.classList.add('in'); }, 150);
+
+    // Gallery slides come in from alternating sides when scrolled into view
+    var so = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          so.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.gallery .slide').forEach(function (el) { so.observe(el); });
+
+    // Reveal other sections on scroll
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) {
@@ -491,7 +532,7 @@
       progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
     }, { passive: true });
 
-    // Cursor glow (desktop only)
+    // Cursor glow (only on devices with a mouse)
     var glow = document.getElementById('glow');
     if (window.matchMedia('(pointer: fine)').matches) {
       window.addEventListener('pointermove', function (e) {

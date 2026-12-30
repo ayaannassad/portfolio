@@ -76,7 +76,7 @@
   .marquee.hot .mq span i { color: #0a0a0b; }
   @keyframes mq { to { transform: translateX(-50%); } }
 
-  /* Hero (normal flow, no absolute positioning) */
+  /* Hero */
   .hero { padding-top: 28px; text-align: center; position: relative; z-index: 1; }
   .role-tag {
     display: inline-block; font-family: 'Anton', sans-serif; text-transform: uppercase;
@@ -114,6 +114,15 @@
   }
   .card b { display: block; font-size: 0.9rem; font-weight: 600; }
   .card small { color: var(--muted); font-size: 0.74rem; }
+
+  /* Art images */
+  .art {
+    margin: 26px 0 0; border-radius: 22px; overflow: hidden;
+    border: 1px solid var(--line); background: #0f0f11;
+  }
+  .art img { display: block; width: 100%; height: auto; }
+  .art.dark img { filter: invert(1) grayscale(1) contrast(1.1); }
+  .art.tall img { max-height: 380px; width: 100%; object-fit: contain; }
 
   /* Reveal */
   .reveal {
@@ -246,7 +255,7 @@
   }
   .bnav a.active { background: var(--red); color: #fff; }
 
-  /* Desktop: name left, photo right */
+  /* Desktop */
   @media (min-width: 900px) {
     .wrap { max-width: 1040px; }
     .nav .wrap { height: 72px; }
@@ -254,7 +263,6 @@
       display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center;
       gap: 40px; text-align: left; padding-top: 40px;
     }
-    .hero-text { padding-left: 0; }
     .name { font-size: clamp(6rem, 11vw, 10rem); margin-top: 22px; }
     .btns { justify-content: flex-start; }
     .hero-media { margin-top: 0; }
@@ -338,6 +346,7 @@
       <div class="skill reveal d1"><b>C</b><small>Programming</small></div>
       <div class="skill reveal d2"><b>HTML</b><small>Web structure</small></div>
     </div>
+    <figure class="art reveal"><img src="./art3.jpg" alt="Thinking and learning"></figure>
   </section>
 
   <section id="work">
@@ -350,6 +359,7 @@
         <p>Projects jald add honge.</p>
       </div>
     </div>
+    <figure class="art dark reveal"><img src="./art4.jpg" alt="Time pressure"></figure>
   </section>
 
   <div class="marquee hot" style="margin-top:80px">
@@ -364,6 +374,7 @@
     <h2 class="reveal">About <em>me</em></h2>
     <p class="lede reveal">I'm Ayaan Assad, a <em>developer</em>.</p>
     <p class="body-txt reveal d1">I build websites and apps using Java, C and HTML. I'm always learning and always building something new.</p>
+    <figure class="art dark reveal"><img src="./art1.jpg" alt="Freedom and weight"></figure>
   </section>
 
   <section id="services">
@@ -390,7 +401,8 @@
   <section id="contact">
     <div class="kicker reveal l">04 — Contact</div>
     <h2 class="reveal l">Let's talk</h2>
-    <a class="big reveal" href="mailto:Sugarrdaddyyy111@gmail.com">Let's work <em>together</em> ↗</a>
+    <figure class="art dark tall reveal"><img src="./art2.jpg" alt="Let's talk"></figure>
+    <a class="big reveal" href="mailto:Sugarrdaddyyy111@gmail.com" style="margin-top:26px;display:inline-block">Let's work <em>together</em> ↗</a>
 
     <a class="crow reveal d1" href="mailto:Sugarrdaddyyy111@gmail.com">
       <span class="ico">
